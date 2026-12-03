@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ตลาดกลางบ้านบุ่งแก้ว</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root{
+    --green:#2e7d32; --green-d:#1b5e20; --green-l:#e8f5e9;
+    --ink:#1f2a1f; --muted:#6b776b; --line:#e3e8e3; --bg:#f6f8f5; --warn:#c62828;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+  header{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;padding:14px 16px 12px}
+  header h1{margin:0;font-size:20px;font-weight:700}
+  header p{margin:2px 0 10px;font-size:13px;opacity:.85}
+  .search{width:100%;border:0;border-radius:10px;padding:10px 12px;font-size:16px;font-family:inherit}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-family:inherit;color:var(--ink)}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  main{padding:8px 12px 110px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+  .pic{aspect-ratio:1/1;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:56px;overflow:hidden}
+  .pic img{width:100%;height:100%;object-fit:cover}
+  .info{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
+  .name{font-weight:700;font-size:16px;line-height:1.25}
+  .seller{font-size:13px;color:var(--muted)}
+  .price{font-size:17px;font-weight:700;color:var(--green-d);margin-top:2px}
+  .price small{font-size:13px;font-weight:400;color:var(--muted)}
+  .stock{font-size:12px;color:var(--muted)}
+  .stock.low{color:var(--warn)}
+  .step{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  .btn-r{width:38px;height:38px;border-radius:50%;border:0;font-size:22px;line-height:1;font-family:inherit;background:var(--green);color:#fff}
+  .btn-r.minus{background:#fff;color:var(--green);border:2px solid var(--green)}
+  .btn-r:disabled{opacity:.3}
+  .qty{min-width:36px;text-align:center;font-size:18px;font-weight:700}
+  .add{width:100%;margin-top:8px;border:0;border-radius:10px;padding:9px;background:var(--green);color:#fff;font-size:15px;font-family:inherit;font-weight:600}
+  .empty{text-align:center;color:var(--muted);padding:40px 0}
+  .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:none;z-index:6}
+  .bar.show{display:block}
+  .bar button{width:100%;border:0;border-radius:12px;padding:14px;background:var(--green);color:#fff;font-size:17px;font-weight:700;font-family:inherit;display:flex;justify-content:space-between}
+  .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;z-index:10}
+  .sheet-bg.show{display:block}
+  .sheet{position:fixed;left:0;right:0;bottom:0;max-height:85vh;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));z-index:11;transform:translateY(100%);transition:transform .25s}
+  .sheet.show{transform:none}
+  .sheet h2{margin:0 0 4px;font-size:19px}
+  .group{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+  .group h3{margin:0 0 6px;font-size:15px;color:var(--green-d)}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;gap:8px}
+  .row .rm{border:0;background:none;color:var(--warn);font-size:14px;font-family:inherit}
+  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:14px 0 4px}
+  .note{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;font-size:15px;margin-top:8px}
+  .confirm{width:100%;margin-top:12px;border:0;border-radius:12px;padding:14px;background:var(--green);color:#fff;font-size:17px;font-weight:700;font-family:inherit}
+  .ghost{width:100%;margin-top:8px;border:0;background:none;color:var(--muted);font-size:15px;font-family:inherit;padding:8px}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  .toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:24px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:20;display:none;width:80%;max-width:320px}
+  .toast.show{display:block}
+  .toast .big{font-size:48px}
+  .demo{background:#fff3e0;color:#8d5300;font-size:12px;text-align:center;padding:6px}
+</style>
+</head>
+<body>
+
+<div id="demo" class="demo" style="display:none">โหมดตัวอย่าง: ยังไม่ได้เชื่อมกับ Google Sheet</div>
+<header>
+  <h1>🌿 ตลาดกลางบ้านบุ่งแก้ว</h1>
+  <p id="hello">ของสดจากเพื่อนบ้าน ซื้อขายกันเองในหมู่บ้าน</p>
+  <input id="q" class="search" type="search" placeholder="ค้นหา เช่น มะนาว โหระพา ข้าว">
+</header>
+
+<div class="chips" id="chips"></div>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">ไม่พบสินค้า</div>
+</main>
+
+<div class="bar" id="bar">
+  <button onclick="openCart()"><span id="barCount">ตะกร้า</span><span id="barTotal">0 บาท</span></button>
+</div>
+
+<div class="sheet-bg" id="sheetBg" onclick="closeCart()"></div>
+<div class="sheet" id="sheet">
+  <h2>🧺 ตะกร้าของฉัน</h2>
+  <div class="hint">ระบบจะแจ้งคนขายแต่ละคนให้ทันที แล้วคนขายจะติดต่อกลับเพื่อนัดรับของ</div>
+  <div id="cartList"></div>
+  <div class="total"><span>รวมทั้งหมด</span><span id="cartTotal">0 บาท</span></div>
+  <div id="phoneBox" style="display:none">
+    <div class="hint" id="phoneMsg" style="color:var(--warn)">ขอเบอร์โทรครั้งแรกครั้งเดียว เพื่อให้คนขายติดต่อกลับได้</div>
+    <input id="phone" class="note" type="tel" inputmode="numeric" placeholder="เบอร์โทร เช่น 0812345678">
+  </div>
+  <textarea id="note" class="note" rows="2" placeholder="ฝากบอกคนขาย (ถ้ามี) เช่น ขอรับตอนเย็น"></textarea>
+  <button class="confirm" id="confirmBtn" onclick="submitOrder()">ยืนยันสั่งซื้อ</button>
+  <button class="ghost" onclick="closeCart()">เลือกซื้อต่อ</button>
+</div>
+
+<div class="toast" id="toast">
+  <div class="big">✅</div>
+  <h3>สั่งซื้อเรียบร้อย</h3>
+  <p>แจ้งคนขายแล้ว เมื่อคนขายกดรับ จะมีข้อความแจ้งในแชทไลน์ พร้อมนัดสถานที่และเวลารับของครับ</p>
+  <button class="confirm" onclick="doneOrder()">ตกลง</button>
+</div>
+
+<script>
+/* ===== ตั้งค่า (คุณกรอก 2 บรรทัดนี้ทีหลัง) ===== */
+const API_URL = "https://script.google.com/macros/s/AKfycbwRaEQJYAle2xIomgGR6PDUTrV4F2RwVAofVcAAic88c5WuvgR9ZL-FcXfA0D8b_bgl/exec";   // ⬅ ลิงก์ Web App ของ Apps Script (ลงท้ายด้วย /exec)
+const LIFF_ID = "";   // ⬅ LIFF ID จาก LINE Developers เช่น 1234567890-AbcdEfgh
+
+/* ===== ข้อมูลตัวอย่าง (ใช้ตอนยังไม่ได้เชื่อม) ===== */
+const SAMPLE = [
+  {id:"P1", name:"โหระพา", seller:"ฟาร์มโหระพาบุ่งแก้ว", price:20, unit:"กำ", stock:40, type:"ผัก", emoji:"🌿"},
+  {id:"P2", name:"มะนาว", seller:"ป้าแดง", price:5, unit:"ลูก", stock:500, type:"ผลไม้", emoji:"🍋"},
+  {id:"P3", name:"ข้าวเหนียว", seller:"ลุงบุญ", price:35, unit:"กก.", stock:120, type:"ข้าว", emoji:"🍚"},
+  {id:"P4", name:"ไข่ไก่บ้าน", seller:"น้องฝน", price:5, unit:"ฟอง", stock:8, type:"อื่นๆ", emoji:"🥚"},
+  {id:"P5", name:"พริกขี้หนู", seller:"ป้าแดง", price:60, unit:"กก.", stock:5, type:"ผัก", emoji:"🌶️"},
+  {id:"P6", name:"ผักบุ้ง", seller:"ลุงบุญ", price:10, unit:"กำ", stock:30, type:"ผัก", emoji:"🥬"}
+];
+
+let products = [], cart = {}, filter = "ทั้งหมด", profile = {userId:"", displayName:""};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const baht = n => n.toLocaleString("th-TH") + " บาท";
+
+async function start(){
+  if (LIFF_ID && window.liff){
+    try{
+      await liff.init({liffId: LIFF_ID});
+      if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
+      profile = await liff.getProfile();
+      $("hello").textContent = "สวัสดีคุณ " + profile.displayName + " เลือกของได้เลย";
+    }catch(e){ console.log("LIFF error", e); }
+  }
+  if (API_URL){
+    try{
+      const r = await fetch(API_URL + "?action=products");
+      products = await r.json();
+    }catch(e){ $("empty").textContent = "โหลดสินค้าไม่สำเร็จ ปิดแล้วเปิดใหม่อีกครั้ง"; products = []; }
+  } else {
+    products = SAMPLE; $("demo").style.display = "block";
+  }
+  drawChips(); draw();
+}
+
+function drawChips(){
+  const types = ["ทั้งหมด", ...new Set(products.map(p => p.type || "อื่นๆ"))];
+  $("chips").innerHTML = types.map(t =>
+    `<button class="chip ${t===filter?'on':''}" data-t="${esc(t)}" onclick="setFilter(this.dataset.t)">${esc(t)}</button>`).join("");
+}
+function setFilter(t){ filter = t; drawChips(); draw(); }
+
+function draw(){
+  const q = $("q").value.trim();
+  const list = products.filter(p =>
+    (filter==="ทั้งหมด" || (p.type||"อื่นๆ")===filter) &&
+    (!q || (p.name+p.seller).includes(q)));
+  $("empty").style.display = list.length ? "none" : "block";
+  $("grid").innerHTML = list.map(p => {
+    const n = cart[p.id] || 0;
+    const pic = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith('${p.emoji || "🧺"}')">` : (p.emoji || "🧺");
+    const low = p.stock <= 10;
+    const ctrl = n === 0
+      ? `<button class="add" onclick="change('${p.id}',1)" ${p.stock<=0?'disabled':''}>${p.stock<=0?'หมดแล้ว':'+ ใส่ตะกร้า'}</button>`
+      : `<div class="step">
+           <button class="btn-r minus" onclick="change('${p.id}',-1)">−</button>
+           <span class="qty">${n}</span>
+           <button class="btn-r" onclick="change('${p.id}',1)" ${n>=p.stock?'disabled':''}>+</button>
+         </div>`;
+    return `<div class="card">
+      <div class="pic">${pic}</div>
+      <div class="info">
+        <div class="name">${esc(p.name)}</div>
+        <div class="seller">👤 ${esc(p.seller)}</div>
+        <div class="price">${esc(p.price)} <small>บาท/${esc(p.unit)}</small></div>
+        <div class="stock ${low?'low':''}">เหลือ ${esc(p.stock)} ${esc(p.unit)}${low?' (ใกล้หมด)':''}</div>
+        ${ctrl}
+      </div></div>`;
+  }).join("");
+  drawBar();
+}
+
+function change(id, d){
+  const p = products.find(x => x.id===id);
+  const n = Math.max(0, Math.min(p.stock, (cart[id]||0) + d));
+  if (n===0) delete cart[id]; else cart[id] = n;
+  draw(); if ($("sheet").classList.contains("show")) drawCart();
+}
+
+function totals(){
+  let items = 0, money = 0;
+  for (const id in cart){ const p = products.find(x=>x.id===id); items += 1; money += p.price*cart[id]; }
+  return {items, money};
+}
+function drawBar(){
+  const t = totals();
+  $("bar").classList.toggle("show", t.items>0);
+  $("barCount").textContent = "🧺 ดูตะกร้า (" + t.items + " รายการ)";
+  $("barTotal").textContent = baht(t.money);
+}
+
+function openCart(){ drawCart(); $("sheetBg").classList.add("show"); $("sheet").classList.add("show"); }
+function closeCart(){ $("sheetBg").classList.remove("show"); $("sheet").classList.remove("show"); }
+
+function drawCart(){
+  const bySeller = {};
+  for (const id in cart){
+    const p = products.find(x=>x.id===id);
+    (bySeller[p.seller] = bySeller[p.seller] || []).push(p);
+  }
+  $("cartList").innerHTML = Object.keys(bySeller).map(s => `
+    <div class="group"><h3>👤 ${esc(s)}</h3>
+      ${bySeller[s].map(p => `<div class="row">
+        <span>${esc(p.name)} × ${cart[p.id]} ${esc(p.unit)}</span>
+        <span>${baht(p.price*cart[p.id])} <button class="rm" onclick="change('${p.id}',-${cart[p.id]})">ลบ</button></span>
+      </div>`).join("")}
+    </div>`).join("") || `<div class="empty">ยังไม่มีของในตะกร้า</div>`;
+  $("cartTotal").textContent = baht(totals().money);
+}
+
+async function submitOrder(){
+  if (!Object.keys(cart).length) return;
+  const btn = $("confirmBtn"); btn.disabled = true; btn.textContent = "กำลังส่ง...";
+  const order = {
+    action: "order",
+    idToken: (LIFF_ID && window.liff) ? liff.getIDToken() : "",
+    phone: $("phone").value.trim(),
+    note: $("note").value.trim(),
+    items: Object.keys(cart).map(id => ({id, qty: cart[id]}))
+  };
+  try{
+    if (API_URL){
+      const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(order)});
+      const res = await r.json();
+      if (res.needPhone){
+        $("phoneBox").style.display = "block"; $("phoneMsg").textContent = res.message; $("phone").focus();
+        btn.disabled = false; btn.textContent = "ยืนยันสั่งซื้อ"; return;
+      }
+      if (!res.ok) throw new Error(res.message || "ส่งไม่สำเร็จ");
+    }
+    closeCart(); $("toast").classList.add("show");
+  }catch(e){
+    alert("สั่งซื้อไม่สำเร็จ: " + e.message);
+  }
+  btn.disabled = false; btn.textContent = "ยืนยันสั่งซื้อ";
+}
+
+function doneOrder(){
+  $("toast").classList.remove("show"); cart = {}; $("note").value = ""; draw();
+  if (LIFF_ID && window.liff && liff.isInClient()) liff.closeWindow();
+}
+
+$("q").addEventListener("input", draw);
+start();
+</script>
+</body>
+</html>
