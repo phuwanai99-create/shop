@@ -104,7 +104,7 @@ const SAMPLE = {ok:true, quota:{limit:300,used:42}, maxPeople:100, trees:[
   {id:5,crop:"กล้วย",count:30,season:"ทั้งปี",months:[1,2,3,4,5,6,7,8,9,10,11,12],yq:40,yu:"หวี",lat:15.6545,lng:104.2507,name:"ตาเพิ่ม",proxy:true,phone:"",owner:4,at:"3/12/26"}],
   offers:[{id:1,at:"1/12/26 18:00",crop:"มะนาว",text:"รับซื้อมะนาว ลูกละ 3 บาท",sent:2,answers:[{name:"ลุงบุญ",yes:true,phone:"0811111111",owner:1}]}]};
 
-let D = null, crop = "ทั้งหมด", map = null, layer = null, idToken = "";
+let D = null, crop = "ทั้งหมด", map = null, layer = null, idToken = "", IN_LINE = false;
 const DEMO = !API_URL || /[?&]demo/.test(location.search);
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -120,13 +120,21 @@ async function start(){
   $("month").options[2].text = "ออกผลเดือนหน้า (" + MONTHS[now % 12 + 1] + ")";
   for (let m = 1; m <= 12; m++) $("month").add(new Option("เดือน " + MONTHS[m], m));
   if (DEMO){ $("demo").style.display = "block"; D = SAMPLE; return ready(); }
+  // เปิดผ่านหน้าร้าน: หน้าร้านยืนยันตัวตนกับไลน์แล้วส่งบัตรผ่านมาให้ (#t=...)
+  const H = new URLSearchParams(location.hash.slice(1));
+  if (H.get("t")) {
+    idToken = H.get("t"); IN_LINE = H.get("c") === "1";
+    history.replaceState(null, "", location.pathname);
+    try { await liff.init({liffId: LIFF_ID}); } catch(e) {}
+    return load();
+  }
   try{
     await liff.init({liffId: LIFF_ID});
     if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
     idToken = liff.getIDToken();
     const p = await liff.getProfile();
     $("hello").textContent = "สวัสดีคุณ " + p.displayName + " (ผู้ดูแล)";
-  }catch(e){ return show("เปิดแผนที่ไม่สำเร็จ ลองเปิดจากในแอป LINE ใหม่อีกครั้ง"); }
+  }catch(e){ return show("เปิดแผนที่ไม่สำเร็จ ปิดหน้านี้แล้วพิมพ์ \"แผนที่\" ในไลน์ แล้วกดลิงก์ใหม่"); }
   load();
 }
 
@@ -138,6 +146,7 @@ async function api(body){
 async function load(){
   try{
     const res = await api({op:"load"});
+    if (res.auth && IN_LINE) return show("หมดเวลาแล้ว ปิดหน้านี้ แล้วพิมพ์ \"แผนที่\" ในไลน์ แล้วกดลิงก์ใหม่");
     if (res.auth && !liff.isInClient() && !sessionStorage.getItem("relog")){
       sessionStorage.setItem("relog", "1"); liff.logout(); liff.login({redirectUri: location.href}); return;
     }
@@ -187,7 +196,7 @@ function popup(t){
     <div class="btns"><a class="go" href="${nav(t)}" onclick="return openExt(this.href)">🧭 นำทาง</a>${tel}</div></div>`;
 }
 function openExt(url){
-  if (window.liff && liff.isInClient && liff.isInClient()) { liff.openWindow({url, external:true}); return false; }
+  try { if (window.liff && liff.openWindow && (IN_LINE || liff.isInClient())) { liff.openWindow({url, external:true}); return false; } } catch(e) {}
   window.open(url, "_blank"); return false;
 }
 

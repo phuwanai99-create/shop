@@ -135,10 +135,24 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp
 const $ = id => document.getElementById(id);
 const baht = n => n.toLocaleString("th-TH") + " บาท";
 
+/* ===== เปิดแผนที่ผ่านหน้านี้ (ลิงก์ liff.line.me/.../map.html หรือ ?page=map) ===== */
+const P0 = new URLSearchParams(location.search);
+const WANT_MAP = P0.get("page") === "map" || /map/.test(P0.get("liff.state") || "");
+if (WANT_MAP && P0.has("liff.state")) {
+  // เอา liff.state ออก เพื่อไม่ให้ LIFF พาเด้งไปที่อื่น แล้วเราพาไปหน้าแผนที่เอง
+  P0.delete("liff.state"); P0.set("page", "map");
+  history.replaceState(null, "", location.pathname + "?" + P0.toString() + location.hash);
+}
+async function goMap(){
+  if (!liff.isLoggedIn()) { liff.login({redirectUri: location.origin + location.pathname + "?page=map"}); return; }
+  location.replace("map.html#t=" + encodeURIComponent(liff.getIDToken() || "") + (liff.isInClient() ? "&c=1" : ""));
+}
+
 async function start(){
   if (LIFF_ID && window.liff){
     try{
       await liff.init({liffId: LIFF_ID});
+      if (WANT_MAP) { document.body.innerHTML = '<p style="text-align:center;padding:40px">กำลังเปิดแผนที่...</p>'; return goMap(); }
       // เปิดนอกแอป LINE: ดูของได้เลย ยังไม่บังคับล็อกอิน (จะล็อกอินตอนกดสั่งซื้อ)
       if (liff.isLoggedIn()) {
         profile = await liff.getProfile();
