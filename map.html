@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แผนที่ผลผลิต บ้านบุ่งแก้ว</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  :root{--green:#2e7d32;--green-d:#1b5e20;--green-l:#e8f5e9;--ink:#1f2a1f;--muted:#6b776b;--line:#e3e8e3;--bg:#f6f8f5;--warn:#c62828;--hot:#f57c00}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Sarabun","Noto Sans Thai",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+  header{background:var(--green);color:#fff;padding:12px 16px}
+  header h1{margin:0;font-size:19px}
+  header p{margin:2px 0 0;font-size:13px;opacity:.85}
+  .bar{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 6px}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-family:inherit;color:var(--ink)}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  select{font-family:inherit;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff}
+  #map{height:52vh;min-height:300px;margin:4px 12px;border-radius:14px;border:1px solid var(--line)}
+  .pin{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+  .pin.proxy{border-color:#7b1fa2}
+  .pin.hot{border-color:var(--hot);box-shadow:0 0 0 4px rgba(245,124,0,.35)}
+  .pop b{font-size:16px}
+  .pop .r{margin:3px 0;font-size:14px}
+  .btns{display:flex;gap:6px;margin-top:8px}
+  .btns a{flex:1;text-align:center;text-decoration:none;border-radius:8px;padding:8px 6px;font-weight:700;font-size:14px}
+  .go{background:var(--green);color:#fff !important}
+  .tel{background:#fff;color:var(--green) !important;border:2px solid var(--green)}
+  section{margin:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  section h2{margin:0 0 8px;font-size:17px;color:var(--green-d)}
+  .sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .card .c{font-weight:700}
+  .card .n{font-size:22px;font-weight:700;color:var(--green-d)}
+  .card .m{font-size:13px;color:var(--muted)}
+  .muted{color:var(--muted);font-size:13px}
+  textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;font-size:15px;margin-top:6px}
+  .send{width:100%;margin-top:8px;border:0;border-radius:12px;padding:13px;background:var(--hot);color:#fff;font-size:16px;font-weight:700;font-family:inherit}
+  .send:disabled{opacity:.4}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+  .row:first-child{border-top:0}
+  .row a{white-space:nowrap;text-decoration:none;font-size:14px;font-weight:700;color:var(--green)}
+  .offer{border-top:1px solid var(--line);padding:8px 0}
+  .tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 6px;background:var(--green-l);color:var(--green-d)}
+  .tag.p{background:#f3e5f5;color:#7b1fa2}
+  .msg{text-align:center;padding:40px 20px;color:var(--muted)}
+  .demo{background:#fff3e0;color:#8d5300;font-size:12px;text-align:center;padding:6px}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" style="display:none">โหมดตัวอย่าง: ข้อมูลสมมติ</div>
+<header>
+  <h1>🗺️ แผนที่ผลผลิต บ้านบุ่งแก้ว</h1>
+  <p id="hello">สำหรับผู้ดูแลตลาดเท่านั้น</p>
+</header>
+<div id="app" style="display:none">
+  <div class="bar" id="chips"></div>
+  <div class="bar">
+    <select id="month">
+      <option value="0">📅 ทุกช่วง</option>
+      <option value="now">ออกผลเดือนนี้</option>
+      <option value="next">ออกผลเดือนหน้า</option>
+    </select>
+    <span class="muted" id="count" style="align-self:center"></span>
+  </div>
+  <div id="map"></div>
+  <div class="muted" style="margin:0 14px">🟢 เจ้าของใช้ไลน์ · 🟣 ลงแทน (โทรหาเอง) · 🟠 สนใจขายประกาศล่าสุด</div>
+
+  <section>
+    <h2>📊 สรุปผลผลิต</h2>
+    <div class="sum" id="sum"></div>
+  </section>
+
+  <section>
+    <h2>📢 ประกาศรับซื้อ</h2>
+    <div class="muted" id="offerWho"></div>
+    <textarea id="offerText" rows="3" placeholder="เช่น รับซื้อมะนาว ลูกละ 3 บาท เก็บวันเสาร์นี้"></textarea>
+    <button class="send" id="sendBtn" onclick="sendOffer()">ส่งประกาศ</button>
+    <div class="muted" id="quota" style="margin-top:6px"></div>
+    <div id="offers"></div>
+  </section>
+
+  <section>
+    <h2>📋 รายชื่อเจ้าของต้น</h2>
+    <div id="list"></div>
+  </section>
+</div>
+<div class="msg" id="msg">กำลังโหลด...</div>
+
+<script>
+/* ===== ตั้งค่า (เหมือนในหน้าร้าน index.html) ===== */
+const API_URL = "https://script.google.com/macros/s/AKfycbwRaEQJYAle2xIomgGR6PDUTrV4F2RwVAofVcAAic88c5WuvgR9ZL-FcXfA0D8b_bgl/exec";
+const LIFF_ID = "2012965622-wZyNKmxZ";
+
+const MONTHS = ["","ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const EMOJI = [["มะนาว","🍋"],["มะม่วง","🥭"],["กล้วย","🍌"],["มะพร้าว","🥥"],["ส้ม","🍊"],["ฝรั่ง","🍏"],["ขนุน","🍈"],["มะละกอ","🍈"],["แตงโม","🍉"],["สับปะรด","🍍"],["พริก","🌶️"],["ข้าว","🌾"]];
+const SAMPLE = {ok:true, quota:{limit:300,used:42}, maxPeople:100, trees:[
+  {id:1,crop:"มะนาว",count:12,season:"ทั้งปี",months:[1,2,3,4,5,6,7,8,9,10,11,12],yq:600,yu:"ลูก",lat:15.6505,lng:104.2501,name:"ลุงบุญ",proxy:false,phone:"0811111111",owner:1,at:"3/12/26"},
+  {id:2,crop:"มะนาว",count:20,season:"ทั้งปี",months:[1,2,3,4,5,6,7,8,9,10,11,12],yq:null,yu:"",lat:15.6531,lng:104.2468,name:"ยายสมร",proxy:true,phone:"0822222222",owner:2,at:"3/12/26"},
+  {id:3,crop:"มะม่วง",count:5,season:"มี.ค.-พ.ค.",months:[3,4,5],yq:200,yu:"กิโล",lat:15.6489,lng:104.2533,name:"ป้าแดง",proxy:false,phone:"0833333333",owner:3,at:"3/12/26"},
+  {id:4,crop:"มะนาว",count:8,season:"ต.ค.-ธ.ค.",months:[10,11,12],yq:300,yu:"ลูก",lat:15.6512,lng:104.2552,name:"ป้าแดง",proxy:false,phone:"0833333333",owner:3,at:"3/12/26"},
+  {id:5,crop:"กล้วย",count:30,season:"ทั้งปี",months:[1,2,3,4,5,6,7,8,9,10,11,12],yq:40,yu:"หวี",lat:15.6545,lng:104.2507,name:"ตาเพิ่ม",proxy:true,phone:"",owner:4,at:"3/12/26"}],
+  offers:[{id:1,at:"1/12/26 18:00",crop:"มะนาว",text:"รับซื้อมะนาว ลูกละ 3 บาท",sent:2,answers:[{name:"ลุงบุญ",yes:true,phone:"0811111111",owner:1}]}]};
+
+let D = null, crop = "ทั้งหมด", map = null, layer = null, idToken = "";
+const DEMO = !API_URL || /[?&]demo/.test(location.search);
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const emoji = c => (EMOJI.find(e => c.indexOf(e[0]) >= 0) || [0,"🌳"])[1];
+const nav = t => "https://www.google.com/maps/dir/?api=1&destination=" + t.lat + "," + t.lng;
+const fmt = n => Number(n).toLocaleString("th-TH");
+
+function show(text){ $("msg").textContent = text; $("msg").style.display = "block"; $("app").style.display = "none"; }
+
+async function start(){
+  const now = new Date().getMonth() + 1;
+  $("month").options[1].text = "ออกผลเดือนนี้ (" + MONTHS[now] + ")";
+  $("month").options[2].text = "ออกผลเดือนหน้า (" + MONTHS[now % 12 + 1] + ")";
+  for (let m = 1; m <= 12; m++) $("month").add(new Option("เดือน " + MONTHS[m], m));
+  if (DEMO){ $("demo").style.display = "block"; D = SAMPLE; return ready(); }
+  try{
+    await liff.init({liffId: LIFF_ID});
+    if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
+    idToken = liff.getIDToken();
+    const p = await liff.getProfile();
+    $("hello").textContent = "สวัสดีคุณ " + p.displayName + " (ผู้ดูแล)";
+  }catch(e){ return show("เปิดแผนที่ไม่สำเร็จ ลองเปิดจากในแอป LINE ใหม่อีกครั้ง"); }
+  load();
+}
+
+async function api(body){
+  const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(Object.assign({action:"map", idToken}, body))});
+  return r.json();
+}
+
+async function load(){
+  try{
+    const res = await api({op:"load"});
+    if (res.auth && !liff.isInClient() && !sessionStorage.getItem("relog")){
+      sessionStorage.setItem("relog", "1"); liff.logout(); liff.login({redirectUri: location.href}); return;
+    }
+    if (!res.ok) return show(res.message || "โหลดไม่สำเร็จ");
+    sessionStorage.removeItem("relog");
+    D = res; ready();
+  }catch(e){ show("โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+}
+
+function ready(){
+  $("msg").style.display = "none"; $("app").style.display = "block";
+  if (!map){
+    map = L.map("map");
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  }
+  drawChips(); draw(true);
+}
+
+function hotOwners(){
+  const o = D.offers[0];
+  return o ? o.answers.filter(a => a.yes).map(a => a.owner) : [];
+}
+
+function visible(){
+  const v = $("month").value, now = new Date().getMonth() + 1;
+  const m = v === "now" ? now : v === "next" ? now % 12 + 1 : Number(v);
+  return D.trees.filter(t => (crop === "ทั้งหมด" || t.crop === crop) && (!m || t.months.indexOf(m) >= 0));
+}
+
+function drawChips(){
+  const counts = {};
+  D.trees.forEach(t => counts[t.crop] = (counts[t.crop] || 0) + t.count);
+  const crops = Object.keys(counts).sort((a,b) => counts[b] - counts[a]);
+  $("chips").innerHTML = ["ทั้งหมด", ...crops].map(c =>
+    `<button class="chip ${c===crop?'on':''}" data-c="${esc(c)}" onclick="setCrop(this.dataset.c)">${c==="ทั้งหมด"?"🗺️":emoji(c)} ${esc(c)}</button>`).join("");
+}
+function setCrop(c){ crop = c; drawChips(); draw(true); }
+
+function popup(t){
+  const tel = t.phone ? `<a class="tel" href="tel:${esc(t.phone)}">📞 โทร</a>` : "";
+  return `<div class="pop"><b>${emoji(t.crop)} ${esc(t.crop)} ${t.count} ต้น</b>
+    <div class="r">👤 ${esc(t.name)} ${t.proxy ? '<span class="tag p">ลงแทน</span>' : ''}</div>
+    <div class="r">📅 ออกผล: ${esc(t.season)}</div>
+    ${t.yq != null ? `<div class="r">🧺 ~${fmt(t.yq)} ${esc(t.yu)}/รอบ</div>` : ""}
+    <div class="r">📞 ${t.phone ? esc(t.phone) : "ไม่มีเบอร์"}</div>
+    <div class="btns"><a class="go" href="${nav(t)}" onclick="return openExt(this.href)">🧭 นำทาง</a>${tel}</div></div>`;
+}
+function openExt(url){
+  if (window.liff && liff.isInClient && liff.isInClient()) { liff.openWindow({url, external:true}); return false; }
+  window.open(url, "_blank"); return false;
+}
+
+function draw(fit){
+  const list = visible(), hot = hotOwners();
+  layer.clearLayers();
+  list.forEach(t => {
+    const cls = "pin" + (t.proxy ? " proxy" : "") + (hot.indexOf(t.owner) >= 0 ? " hot" : "");
+    L.marker([t.lat, t.lng], {icon: L.divIcon({className:"", html:`<div class="${cls}">${emoji(t.crop)}</div>`, iconSize:[34,34], iconAnchor:[17,17], popupAnchor:[0,-14]})})
+      .bindPopup(popup(t)).addTo(layer);
+  });
+  if (fit){
+    if (list.length) map.fitBounds(L.latLngBounds(list.map(t => [t.lat, t.lng])).pad(0.2), {maxZoom:17});
+    else if (D.trees.length) map.fitBounds(L.latLngBounds(D.trees.map(t => [t.lat, t.lng])).pad(0.2), {maxZoom:17});
+    else map.setView([15.5, 104], 7);
+  }
+  const owners = new Set(list.map(t => t.owner)).size;
+  $("count").textContent = list.reduce((n,t) => n + t.count, 0) + " ต้น · " + owners + " เจ้าของ";
+  drawSum(list); drawList(list); drawOffer();
+}
+
+function drawSum(list){
+  const s = {};
+  list.forEach(t => {
+    const k = s[t.crop] = s[t.crop] || {trees:0, owners:new Set(), y:{}, unknown:0};
+    k.trees += t.count; k.owners.add(t.owner);
+    if (t.yq != null) k.y[t.yu] = (k.y[t.yu] || 0) + t.yq; else k.unknown++;
+  });
+  const keys = Object.keys(s).sort((a,b) => s[b].trees - s[a].trees);
+  $("sum").innerHTML = keys.map(c => {
+    const k = s[c], y = Object.keys(k.y).map(u => "~" + fmt(k.y[u]) + " " + esc(u)).join(" + ");
+    return `<div class="card"><div class="c">${emoji(c)} ${esc(c)}</div><div class="n">${fmt(k.trees)} ต้น</div>
+      <div class="m">${k.owners.size} เจ้าของ</div>
+      <div class="m">${y ? "ผลผลิต " + y + " /รอบ" : ""}${k.unknown ? (y ? "<br>" : "") + "ไม่ระบุผลผลิต " + k.unknown + " ราย" : ""}</div></div>`;
+  }).join("") || '<div class="muted">ยังไม่มีต้นไม้ในช่วงที่เลือก</div>';
+}
+
+function drawList(list){
+  const by = {};
+  list.forEach(t => { const k = by[t.owner] = by[t.owner] || {t, items:[]}; k.items.push(t.crop + " " + t.count + " ต้น"); });
+  $("list").innerHTML = Object.values(by).map(k => `<div class="row">
+      <div><b>${esc(k.t.name)}</b> ${k.t.proxy ? '<span class="tag p">ลงแทน</span>' : ''}<div class="muted">${esc(k.items.join(", "))}</div></div>
+      <div>${k.t.phone ? `<a href="tel:${esc(k.t.phone)}">📞 โทร</a> ` : ""}<a href="${nav(k.t)}" onclick="return openExt(this.href)">🧭 นำทาง</a></div>
+    </div>`).join("") || '<div class="muted">ไม่มีรายชื่อ</div>';
+}
+
+// คนที่จะได้รับประกาศ = เจ้าของที่ใช้ไลน์ (ไม่นับที่ลงแทน) ของพืชที่เลือก
+function offerTargets(){
+  return new Set(D.trees.filter(t => !t.proxy && (crop === "ทั้งหมด" || t.crop === crop)).map(t => t.owner)).size;
+}
+function drawOffer(){
+  const n = offerTargets();
+  const proxy = new Set(D.trees.filter(t => t.proxy && (crop === "ทั้งหมด" || t.crop === crop)).map(t => t.owner)).size;
+  $("offerWho").innerHTML = `ส่งถึงเจ้าของ<b>${crop === "ทั้งหมด" ? "ทุกพืช" : esc(crop)}</b>ที่ใช้ไลน์ <b>${n} คน</b> (ใช้โควตา ${n} ข้อความ)` +
+    (proxy ? `<br>อีก ${proxy} คนที่ลงแทน ต้องโทรหาเอง ดูรายชื่อด้านล่าง` : "");
+  const q = D.quota;
+  $("quota").textContent = q && q.limit != null ? `โควตาข้อความเดือนนี้ ใช้ไป ${q.used} / ${q.limit}` : "";
+  $("sendBtn").disabled = !n;
+  $("offers").innerHTML = D.offers.map(o => {
+    const yes = o.answers.filter(a => a.yes), no = o.answers.length - yes.length;
+    return `<div class="offer"><b>${emoji(o.crop)} ${esc(o.text)}</b>
+      <div class="muted">${esc(o.at)} · ส่งถึง ${o.sent} คน · สนใจ ${yes.length} · ไม่สะดวก ${no}</div>
+      ${yes.map(a => `<div class="row"><span>✅ ${esc(a.name)}</span>${a.phone ? `<a href="tel:${esc(a.phone)}">📞 ${esc(a.phone)}</a>` : '<span class="muted">ไม่มีเบอร์</span>'}</div>`).join("")}
+    </div>`;
+  }).join("");
+}
+
+async function sendOffer(){
+  const text = $("offerText").value.trim(), n = offerTargets();
+  if (!text) { $("offerText").focus(); return; }
+  if (!confirm(`ส่งประกาศถึง ${n} คน ใช้โควตา ${n} ข้อความ\n\n"${text}"\n\nยืนยันส่ง?`)) return;
+  const b = $("sendBtn"); b.disabled = true; b.textContent = "กำลังส่ง...";
+  try{
+    if (DEMO){ alert("โหมดตัวอย่าง ไม่ได้ส่งจริง"); }
+    else {
+      const res = await api({op:"offer", crop, text});
+      if (!res.ok) throw new Error(res.message);
+      alert("✅ ส่งแล้ว " + res.sent + " คน\nคนที่กด \"สนใจขาย\" จะขึ้นในรายการนี้");
+      $("offerText").value = ""; await load();
+    }
+  }catch(e){ alert("ส่งไม่สำเร็จ: " + e.message); }
+  b.textContent = "ส่งประกาศ"; drawOffer();
+}
+
+$("month").addEventListener("change", () => draw(true));
+start();
+</script>
+</body>
+</html>
