@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- เวอร์ชัน 10.6 — 2026-12-06 (index.html หน้าร้าน) — เพิ่ม: ชื่อในตลาด + รูปโปรไฟล์คนขาย (วงกลมเล็ก) + "ขายแทน ..." (ใช้คู่กับ Code v11.3 + Profile v11.3) — 10.5: ตัวโหลดจุดเขียวเด้งดึ๋ง — 10.4 เพิ่ม: ปุ่มแชร์ให้เพื่อน/กลุ่มไลน์ (สินค้า ร้าน ทั้งตลาด) + หน้า "ออเดอร์ของฉัน" + หน้าร้านอาหารแบบรูปใหญ่ (ปก, หมวด, หน้ารายละเอียดเมนู) (รวมทุกอย่างของ 10.3) — ใช้คู่กับ Code v11.2 + Orders v11.2 + Food v10.5 -->
+<!-- เวอร์ชัน 10.10 — 2026-12-06 (index.html หน้าร้าน) — 10.10: ออเดอร์ของฉัน มี 2 แท็บ "🛒 ที่ฉันสั่ง" / "📦 ต้องส่ง" (คนขายเห็นว่าต้องไปส่งใคร อะไร เท่าไหร่ ที่ไหน เมื่อไหร่ + ปุ่ม ✅ ส่งแล้ว ได้เงินแล้ว) + คนซื้อกด 👍 ถูกใจคนขาย + ใต้ชื่อคนขายขึ้น "👍 12 · ส่งแล้ว 40 ครั้ง" ใช้คู่กับ Code 11.5 + Orders 11.5 — 10.9.2: แท็บอยากได้ไม่งง (ของตัวเองขึ้นป้าย "ของคุณ · รอคนขาย" ไม่มีปุ่ม, ปุ่ม "📦 ฉันมีของนี้" + คำอธิบายบนแท็บ) ใช้คู่กับ Code 11.4.1 — 10.9.1: หน้าดูที่มา มีปุ่ม + − ย่อขยายแผนที่ และปุ่ม "🗺 เปิดใน Google Maps" (เปิดแค่พื้นที่คร่าวๆ ไม่ปักหมุดบ้าน) — 10.9 เพิ่ม: กรอบ "🌱 จากสวน... ดูที่มา" สำหรับสวนผักปลูกหมุนเวียน (ไฟล์ Garden) · 10.8: การ์ดที่แชร์มีป้าย "ขาย" หน้าชื่อสินค้า · 10.7: ชื่อคนขายยาวแสดงได้ 2 บรรทัด (ไม่ตัดเป็น ...) + ออเดอร์ค้างเกิน 24 ชม. ขึ้น ⌛ หมดเวลา — 10.6 เพิ่ม: ชื่อในตลาด + รูปโปรไฟล์คนขาย (วงกลมเล็ก) + "ขายแทน ..." (ใช้คู่กับ Code v11.3 + Profile v11.3) — 10.5: ตัวโหลดจุดเขียวเด้งดึ๋ง — 10.4 เพิ่ม: ปุ่มแชร์ให้เพื่อน/กลุ่มไลน์ (สินค้า ร้าน ทั้งตลาด) + หน้า "ออเดอร์ของฉัน" + หน้าร้านอาหารแบบรูปใหญ่ (ปก, หมวด, หน้ารายละเอียดเมนู) (รวมทุกอย่างของ 10.3) — ใช้คู่กับ Code v11.2 + Orders v11.2 + Food v10.5 -->
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -28,7 +28,9 @@
   .info{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
   .name{font-weight:700;font-size:16px;line-height:1.25}
   .seller{font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px;min-width:0}
-  .seller .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .seller{align-items:flex-start}
+  .seller .av{margin-top:1px}
+  .seller .sn{line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
   .av{flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
   .av img{width:100%;height:100%;object-fit:cover}
   .proxy{font-size:12px;color:var(--muted);margin-left:32px}
@@ -117,10 +119,14 @@
   /* v10.3: ป้ายเล็กหน้าชื่อ */
   .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:5px;vertical-align:2px}
   .tag.sell{background:var(--green-l);color:var(--green-d)}
+  .want .mine{flex:none;font-size:13px;color:#e65100;background:#fff3e0;border-radius:10px;padding:8px 10px;font-weight:700;text-align:center}
+  .whelp{font-size:14px;color:var(--ink);background:var(--green-l);border-radius:12px;padding:10px 12px;margin-bottom:10px;line-height:1.5}
   .tag.want{background:#fff3e0;color:#e65100}
   .lbl{font-size:14px;font-weight:700;margin-top:14px;color:var(--green-d)}
   .w-hint{font-size:13px;color:var(--muted);margin:4px 2px 10px}
-  #oMap{height:200px;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
+  .gmap{display:block;width:100%;margin-top:10px;padding:14px;border:2px solid var(--green);border-radius:12px;background:#fff;color:var(--green);font-size:17px;font-weight:700;font-family:inherit}
+  #oMap .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;font-size:22px}
+  #oMap{touch-action:none;height:240px;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
   /* v10.4: แชร์ + ออเดอร์ของฉัน */
   .htop{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .htop h1{min-width:0;font-size:19px}
@@ -182,6 +188,27 @@
   .bigstep .btn-r{width:54px;height:54px;font-size:28px}
   .bigstep .qty{font-size:28px;min-width:44px}
   .fs-note{font-size:13px;color:var(--muted);padding-left:10px}
+  /* v10.10: 👍 · ส่งแล้ว ใต้ชื่อคนขาย + แท็บ ต้องส่ง */
+  .sstat{font-size:12px;color:var(--green-d);margin-left:32px;font-weight:600}
+  .mytabs{display:flex;gap:8px;margin:10px 0 4px}
+  .mytabs button{flex:1;border:2px solid var(--green);background:#fff;color:var(--green-d);border-radius:12px;padding:10px 4px;font-size:16px;font-weight:700;font-family:inherit}
+  .mytabs button.on{background:var(--green);color:#fff}
+  .mytabs .badge{background:#e53935}
+  .sum{background:var(--green-l);border-radius:14px;padding:12px;margin-top:10px;font-size:15px;line-height:1.6}
+  .sum .big{font-size:20px;font-weight:700;color:var(--green-d)}
+  .grp{font-size:16px;font-weight:700;margin:16px 2px 0}
+  .grp.late{color:var(--warn)}
+  .ord.done{opacity:.6}
+  .ord .o-buyer{font-size:17px;font-weight:700}
+  .ord .o-total{font-size:17px;font-weight:700;color:var(--green-d);white-space:nowrap}
+  .orow{display:flex;gap:8px;margin-top:10px}
+  .orow > *{flex:1}
+  .call{display:flex;align-items:center;justify-content:center;border:2px solid var(--green);border-radius:12px;padding:10px;color:var(--green-d);font-size:16px;font-weight:700;text-decoration:none;background:#fff}
+  .sbtn{border:0;border-radius:12px;padding:12px 6px;background:var(--green);color:#fff;font-size:16px;font-weight:700;font-family:inherit}
+  .sbtn.line{background:#fff;border:2px solid var(--line);color:var(--muted);font-size:14px;padding:8px}
+  .sbtn.no{background:#fff;border:2px solid var(--warn);color:var(--warn)}
+  .like{width:100%;margin-top:8px;border:2px solid var(--green);background:#fff;color:var(--green-d);border-radius:12px;padding:10px;font-size:16px;font-weight:700;font-family:inherit}
+  .like.on{background:var(--green-l)}
 </style>
 </head>
 <body>
@@ -219,11 +246,12 @@
   </div>
   <div id="wantView" style="display:none">
     <div class="w-hint">คนในหมู่บ้านกำลังตามหาของพวกนี้ ใครมี กด "ฉันมีขาย" ได้เลย</div>
+    <div class="whelp">🙋 เพื่อนบ้านกำลังตามหาของพวกนี้<br>มีของ? กด <b>📦 ฉันมีของนี้</b> → บอกจำนวนกับราคาในแชท → ระบบส่งให้คนที่อยากได้ทันที</div>
     <div class="wlist" id="wlist"></div>
     <div class="empty" id="wempty" style="display:none">ตอนนี้ยังไม่มีคนตามหาของครับ<br>อยากได้อะไร พิมพ์ในแชทว่า "ซื้อ ข่า 2 กิโล"</div>
   </div>
   <button class="invite" onclick="shareMarket()">📤 ชวนเพื่อน / แชร์ตลาดเข้ากลุ่มไลน์</button>
-  <div style="text-align:center;color:#aaa;font-size:12px;padding:16px 0 0">v10.6</div>
+  <div style="text-align:center;color:#aaa;font-size:12px;padding:16px 0 0">v10.10</div>
 </main>
 
 <div class="bar" id="fbar">
@@ -250,10 +278,11 @@
 
 <div class="sheet-bg" id="oBg" onclick="closeOrigin()"></div>
 <div class="sheet" id="oSheet">
-  <h2>🌳 ที่มาของสินค้า</h2>
+  <h2 id="oTitle">🌳 ที่มาของสินค้า</h2>
   <div id="oBody"></div>
   <div id="oMap"></div>
-  <div class="hint">แสดงพื้นที่คร่าวๆ เพื่อความเป็นส่วนตัวของเจ้าของ · ข้อมูลลงทะเบียนโดยผู้ดูแลตลาด</div>
+  <button class="gmap" id="oGmap" onclick="openGmap()">🗺 เปิดใน Google Maps</button>
+  <div class="hint">แสดงพื้นที่คร่าวๆ (วงกลมประมาณ 1 กม.) ไม่ใช่บ้านจริง เพื่อความเป็นส่วนตัวของเจ้าของ · ใช้ 2 นิ้วถ่างหรือกด + − เพื่อย่อขยาย · ข้อมูลลงทะเบียนโดยผู้ดูแลตลาด</div>
   <button class="ghost" onclick="closeOrigin()">ปิด</button>
 </div>
 
@@ -284,7 +313,11 @@
 <div class="sheet-bg" id="myBg" onclick="closeMy()"></div>
 <div class="sheet" id="mySheet">
   <h2>🧾 ออเดอร์ของฉัน</h2>
-  <div class="hint">ของที่สั่งย้อนหลัง 30 วัน · พอร้าน/คนขายกดรับ จะมีข้อความแจ้งในแชทไลน์ด้วย</div>
+  <div class="mytabs" id="myTabs" style="display:none">
+    <button id="mtBuy" onclick="setMyTab('buy')">🛒 ที่ฉันสั่ง</button>
+    <button id="mtSell" onclick="setMyTab('sell')">📦 ต้องส่ง<span class="badge" id="sellN" style="display:none"></span></button>
+  </div>
+  <div class="hint" id="myHint">ของที่สั่งย้อนหลัง 30 วัน · พอร้าน/คนขายกดรับ จะมีข้อความแจ้งในแชทไลน์ด้วย</div>
   <div id="myList"></div>
   <button class="ghost" onclick="closeMy()">ปิด</button>
 </div>
@@ -322,7 +355,7 @@ const LIFF_ID = "2012965622-wZyNKmxZ";   // ⬅ LIFF ID จาก LINE Developer
 /* ===== ข้อมูลตัวอย่าง (ใช้ตอนยังไม่ได้เชื่อม) ===== */
 const SAMPLE = [
   {id:"P1", name:"โหระพา", seller:"ฟาร์มโหระพาบุ่งแก้ว", price:20, unit:"กำ", stock:40, type:"ผัก", emoji:"🌿"},
-  {id:"P2", name:"มะนาว", seller:"Daeng_99", sellerName:"ป้าแดง บ้านหลังวัด", pic:"face.jpg", price:5, unit:"ลูก", stock:500, type:"ผลไม้", emoji:"🍋"},
+  {id:"P2", name:"มะนาว", seller:"Daeng_99", sellerName:"ป้าแดง บ้านหลังวัด", pic:"face.jpg", price:5, unit:"ลูก", stock:500, type:"ผลไม้", emoji:"🍋", likes:12, sold:40},
   {id:"P3", name:"ข้าวเหนียว", seller:"ยายสมใจ (ฝากขายโดย Hi)", sellerName:"Hi", owner:"ยายสมใจ", price:35, unit:"กก.", stock:120, type:"ข้าว", emoji:"🍚"},
   {id:"P4", name:"ไข่ไก่บ้าน", seller:"น้องฝน", price:5, unit:"ฟอง", stock:8, type:"อื่นๆ", emoji:"🥚"},
   {id:"P5", name:"พริกขี้หนู", seller:"ป้าแดง", price:60, unit:"กก.", stock:5, type:"ผัก", emoji:"🌶️"},
@@ -338,6 +371,13 @@ const DOTS = '<span class="dots" role="status" aria-label="กำลังโห
 const LOADING = '<div class="loading">' + DOTS + '<div>กำลังโหลด</div></div>';
 // v10.6: ชื่อคนขาย (ชื่อในตลาด ถ้าตั้งไว้) + รูปโปรไฟล์วงกลม (ไม่มีรูป → วงกลมเขียวตัวอักษรแรก)
 const who = p => p.sellerName || p.seller || "";
+// v10.10: 👍 ถูกใจ · ส่งแล้วกี่ครั้ง (นับจากปุ่ม ✅ ส่งแล้ว ของคนขาย และ 👍 ของคนซื้อ)
+function statLine(p){
+  const a = [];
+  if (p.likes) a.push("👍 " + p.likes);
+  if (p.sold) a.push("ส่งแล้ว " + p.sold + " ครั้ง");
+  return a.length ? `<div class="sstat">${esc(a.join(" · "))}</div>` : "";
+}
 function avatar(p){
   const n = who(p), ch = (Array.from(n.replace(/^[เแโใไ\s]+/, ""))[0] || "?");
   return `<span class="av">${p.pic ? `<img src="${esc(p.pic)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ch)}'))">` : esc(ch)}</span>`;
@@ -366,7 +406,7 @@ async function start(){
       if (WANT_MAP) { document.body.innerHTML = '<div class="loading" style="padding:60px 0">' + DOTS + '<div>กำลังเปิดแผนที่</div></div>'; return goMap(); }
       // เปิดนอกแอป LINE: ดูของได้เลย ยังไม่บังคับล็อกอิน (จะล็อกอินตอนกดสั่งซื้อ)
       if (liff.isLoggedIn()) {
-        profile = await liff.getProfile();
+        profile = await liff.getProfile(); makeMyTag();
         $("hello").textContent = "สวัสดีคุณ " + profile.displayName + " เลือกของได้เลย";
       } else {
         $("hello").textContent = "ดูของได้เลย จะสั่งซื้อต้องล็อกอินไลน์ (หรือเปิดจากในแอป LINE)";
@@ -426,8 +466,8 @@ function draw(){
       <div class="pic">${pic}<button class="shr" onclick="shareProduct('${esc(p.id)}')">📤 แชร์</button></div>
       <div class="info">
         <div class="name"><span class="tag sell">ขาย</span>${esc(p.name)}</div>
-        <div class="seller">${avatar(p)}<span class="sn">${esc(who(p))}</span></div>${p.owner ? `<div class="proxy">🤝 ขายแทน ${esc(p.owner)}</div>` : ""}
-        ${p.origin ? `<button class="origin" onclick="openOrigin('${p.id}')">🌳 จากสวน${esc(p.origin.owner)} ${esc(p.origin.trees)} ต้น · ดูที่มา</button>` : ""}
+        <div class="seller">${avatar(p)}<span class="sn">${esc(who(p))}</span></div>${p.owner ? `<div class="proxy">🤝 ขายแทน ${esc(p.owner)}</div>` : ""}${statLine(p)}
+        ${p.origin ? `<button class="origin" onclick="openOrigin('${p.id}')">${originLabel(p.origin)} · ดูที่มา</button>` : ""}
         <div class="price">${esc(p.price)} <small>บาท/${esc(p.unit)}</small></div>
         <div class="stock ${low?'low':''}">เหลือ ${esc(p.stock)} ${esc(p.unit)}${low?' (ใกล้หมด)':''}</div>
         ${ctrl}
@@ -525,7 +565,8 @@ function doneOrder(){
   if (LIFF_ID && window.liff && liff.isInClient()) liff.closeWindow();
 }
 
-/* ===== ที่มาของสินค้า (ต้นไม้ที่ลงทะเบียนไว้ในแผนที่ผลผลิต) ===== */
+/* ===== ที่มาของสินค้า (ต้นไม้ที่ลงทะเบียนไว้ในแผนที่ผลผลิต / v10.9: หรือสวนผักหมุนเวียน) ===== */
+const originLabel = o => o.kind === "garden" ? "🌱 จากสวน" + o.owner : "🌳 จากสวน" + o.owner + " " + o.trees + " ต้น";
 let oMap = null;
 function loadLeaflet(){
   if (window.L) return Promise.resolve();
@@ -540,23 +581,38 @@ function loadLeaflet(){
 async function openOrigin(id){
   const p = products.find(x => x.id === id), o = p && p.origin;
   if (!o) return;
+  $("oTitle").textContent = o.kind === "garden" ? "🌱 ที่มาของสินค้า" : "🌳 ที่มาของสินค้า";
+  if (o.kind === "garden") { // v10.9: สวนผักปลูกหมุนเวียน
+    $("oBody").innerHTML = (o.photo ? `<img class="o-photo" src="${esc(o.photo)}" alt="สวน${esc(o.owner)}" onerror="this.remove()">` : "") +
+      `<div class="o-row">👤 เจ้าของสวน: <b>${esc(o.owner)}</b></div>
+       <div class="o-row">🌱 สวนผักปลูกหมุนเวียนตามฤดู เก็บจากสวนส่งตรง</div>
+       <div class="o-row">📝 ลงทะเบียนสวนเมื่อ ${esc(o.since)}</div>`;
+  } else
   $("oBody").innerHTML =
     (o.photo ? `<img class="o-photo" src="${esc(o.photo)}" alt="ต้น${esc(o.crop)}" onerror="this.remove()">` : "") +
     `<div class="o-row">👤 เจ้าของ: <b>${esc(o.owner)}</b></div>
      <div class="o-row">🌳 ${esc(o.crop)} ${esc(o.trees)} ต้น</div>
      <div class="o-row">📅 ออกผล: ${esc(o.season)}</div>
      <div class="o-row">📝 ลงทะเบียนต้นไม้เมื่อ ${esc(o.since)}</div>`;
+  oLoc = [o.lat, o.lng];
   $("oBg").classList.add("show"); $("oSheet").classList.add("show");
   try{
     await loadLeaflet();
     if (!oMap){
-      oMap = L.map("oMap", {zoomControl:false, attributionControl:true});
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution:'&copy; OpenStreetMap'}).addTo(oMap);
+      oMap = L.map("oMap", {zoomControl:true, attributionControl:true, minZoom:11, maxZoom:17}); // v10.9.1: ปุ่ม + − และถ่าง 2 นิ้วได้
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:17, attribution:'&copy; OpenStreetMap'}).addTo(oMap);
       oMap._area = L.circle([0,0], {radius:700, color:"#2e7d32", fillOpacity:.15}).addTo(oMap);
     }
     oMap._area.setLatLng([o.lat, o.lng]);
     setTimeout(() => { oMap.invalidateSize(); oMap.setView([o.lat, o.lng], 14); }, 300);
   }catch(e){ $("oMap").style.display = "none"; }
+}
+/* v10.9.1: เปิด Google Maps ที่พิกัดปัดเศษ (~1 กม.) แบบดูพื้นที่ ไม่ปักหมุด (Google วาดวงกลมของเราไม่ได้ ปักหมุดจะดูเหมือนบ้านจริง) */
+let oLoc = null;
+function openGmap(){
+  if (!oLoc) return;
+  const url = "https://www.google.com/maps/@?api=1&map_action=map&center=" + oLoc[0].toFixed(2) + "," + oLoc[1].toFixed(2) + "&zoom=14";
+  if (window.liff && liff.isInClient && liff.isInClient()) liff.openWindow({url, external:true}); else window.open(url, "_blank");
 }
 function closeOrigin(){ $("oBg").classList.remove("show"); $("oSheet").classList.remove("show"); }
 
@@ -579,6 +635,16 @@ function setTab(t){
   if (t === "food") backShops(true); // v10.1: กดแท็บร้านอาหาร → กลับหน้ารวมร้าน
   drawWant(); drawShops(); drawBar(); window.scrollTo(0, 0);
 }
+// v10.9.2: รู้ว่ารายการไหนเป็นของตัวเอง (เทียบรหัสแฮชของ userId กับที่ Code 11.4.1 ส่งมา)
+let myTag = "";
+async function makeMyTag(){
+  try{
+    if (!profile || !profile.userId || !crypto.subtle) return;
+    const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(profile.userId)));
+    myTag = Array.from(h.slice(0, 5)).map(b => b.toString(16).padStart(2, "0")).join("");
+    drawWant();
+  }catch(e){}
+}
 function drawWant(){
   $("wantCount").textContent = wanted.length; $("wantCount").style.display = wanted.length ? "" : "none";
   const q = $("q").value.trim();
@@ -590,7 +656,7 @@ function drawWant(){
         <div class="w-item"><span class="tag want">ต้องการ</span>${esc(w.item)} ${esc(w.qty)} ${esc(w.unit)}</div>
         <div class="w-meta">👤 ${esc(w.name || "เพื่อนบ้าน")} อยากได้ · ${esc(w.ago)}</div>
       </div>
-      <button class="have" data-item="${esc(w.item)}" onclick="iHave(this.dataset.item)">📦 ฉันมีขาย</button>
+      ${w.u && w.u === myTag ? `<div class="mine">🙋 ของคุณ<br>รอคนขาย</div>` : `<button class="have" data-item="${esc(w.item)}" onclick="iHave(this.dataset.item)">📦 ฉันมีของนี้</button>`}
     </div>`).join("");
 }
 // กด "ฉันมีขาย" → ส่งคำว่า "ขาย <ของ>" เข้าแชทบอท แล้วบอทจะถามจำนวนกับราคาต่อ และแจ้งว่ามีคนรออยู่
@@ -858,7 +924,7 @@ async function sendFood(){
   busy(btn, false); drawFood();
 }
 
-/* ===== v10.4: ลิงก์จากการ์ดที่แชร์ (?item=R12&n=มะนาว / ?shop=S1 / ?tab=orders) ===== */
+/* ===== v10.4: ลิงก์จากการ์ดที่แชร์ (?item=R12&n=มะนาว / ?shop=S1 / ?tab=orders / ?tab=sales) ===== */
 const LIFF_URL = "https://liff.line.me/" + LIFF_ID;
 const DEEP = (() => {
   const q = new URLSearchParams(location.search);
@@ -869,6 +935,7 @@ const DEEP = (() => {
 })();
 function applyDeep(){
   if (DEEP.tab === "orders") return openMy();
+  if (DEEP.tab === "sales") return openMy("sell"); // v10.10
   if (DEEP.shop){
     setTab("food");
     if (shops.some(s => s.id === DEEP.shop)) openShop(DEEP.shop); else snack("ไม่พบร้านนี้แล้ว ดูร้านอื่นได้เลยครับ");
@@ -914,11 +981,14 @@ function shareProduct(id){
   const p = products.find(x => x.id === id); if (!p) return;
   const link = LIFF_URL + "?item=" + encodeURIComponent(p.id) + "&n=" + encodeURIComponent(p.name);
   const rows = [
-    T(p.name, {size:"xl", weight:"bold"}),
+    {type:"box", layout:"horizontal", spacing:"md", alignItems:"center", contents:[ // v10.8: ป้าย "ขาย" เหมือนหน้าตลาด
+      {type:"box", layout:"vertical", flex:0, backgroundColor:"#e8f5e9", cornerRadius:"6px", paddingStart:"8px", paddingEnd:"8px", paddingTop:"2px", paddingBottom:"2px",
+        contents:[T("ขาย", {size:"sm", weight:"bold", color: G, wrap:false})]},
+      T(p.name, {size:"xl", weight:"bold", flex:1})]},
     T(p.price + " บาท / " + p.unit, {size:"lg", weight:"bold", color: G}),
     T("👤 " + who(p) + (p.owner ? " · ขายแทน " + p.owner : ""), {size:"sm", color:"#555555"})
   ];
-  if (p.origin) rows.push(T("🌳 จากสวน" + p.origin.owner + " " + p.origin.trees + " ต้น", {size:"sm", color:"#555555"}));
+  if (p.origin) rows.push(T(originLabel(p.origin), {size:"sm", color:"#555555"}));
   rows.push(T("เหลือ " + p.stock + " " + p.unit + " · ของสดจากเพื่อนบ้าน", {size:"xs", color:"#888888"}));
   share({type:"flex", altText: ("🌿 ขาย " + p.name + " " + p.price + " บาท/" + p.unit + " · " + MARKET).slice(0, 400),
     contents: bubble(p.image, p.emoji, rows, "🛒 ดูในตลาดบุ่งแก้ว", link)},
@@ -965,23 +1035,31 @@ async function share(msg, text){
 }
 
 /* ===== v10.4: ออเดอร์ของฉัน ===== */
-let myOrders = [];
-async function fetchMy(){
+let myOrders = [], mySales = null, myTab = "buy";
+async function fetchMy(extra){
   const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"},
-    body: JSON.stringify({action:"myorders", idToken: liff.getIDToken()})});
+    body: JSON.stringify(Object.assign({action:"myorders", idToken: liff.getIDToken()}, extra || {}))});
   const j = await r.json();
   if (!j.ok) throw new Error(j.message || "โหลดไม่สำเร็จ");
   myOrders = Array.isArray(j.orders) ? j.orders : [];
-  const wait = myOrders.filter(o => o.status === "รอร้านรับ").length;
+  mySales = j.sales && Array.isArray(j.sales.list) ? j.sales : null; // v10.10
+  myBadge();
+  return j;
+}
+// v10.10: วงกลมบนปุ่ม = ของที่สั่งรอร้านรับ + (คนขาย) งานที่ต้องส่ง/รอตอบ
+function sellNeed(){ return mySales ? mySales.sum.todo + mySales.sum.ask : 0; }
+function myBadge(){
+  const wait = myOrders.filter(o => o.status === "รอร้านรับ").length + sellNeed();
   $("myCount").textContent = wait; $("myCount").style.display = wait ? "" : "none";
 }
 async function loadMyCount(){
   try{ if (LIFF_ID && window.liff && liff.isLoggedIn() && liff.getIDToken()) await fetchMy(); }catch(e){}
 }
-async function openMy(){
+async function openMy(want){
   if (LIFF_ID && window.liff){
-    try{ if (!liff.isLoggedIn()) { liff.login({redirectUri: location.origin + location.pathname + "?tab=orders"}); return; } }catch(e){}
+    try{ if (!liff.isLoggedIn()) { liff.login({redirectUri: location.origin + location.pathname + "?tab=" + (want === "sell" ? "sales" : "orders")}); return; } }catch(e){}
   }
+  $("myTabs").style.display = "none";
   $("myBg").classList.add("show"); $("mySheet").classList.add("show");
   $("myList").innerHTML = LOADING;
   if (!API_URL){
@@ -989,13 +1067,34 @@ async function openMy(){
       {kind:"food", id:"F12", shop:"ก๋วยเตี๋ยวป้าแดง", shopId:"S1", lines:["ก๋วยเตี๋ยวหมู (พิเศษ) × 2 = 100 บาท"], total:100, status:"รอร้านรับ", appt:"🥡 ใส่ห่อ · ถึงร้าน อีก 15 นาที", ago:"เมื่อสักครู่"},
       {kind:"produce", id:"7", shop:"ป้าแดง", lines:["มะนาว × 10 ลูก"], total:50, status:"รับแล้ว", appt:"📍 หน้าวัด · 🕐 เย็นนี้", ago:"3 ชม.ที่แล้ว", item:"R3", name:"มะนาว", qty:10},
       {kind:"food", id:"F9", shop:"น้ำหวานหน้าวัด", shopId:"S2", lines:["ชาเย็น × 1 = 20 บาท"], total:20, status:"เสร็จแล้ว", appt:"🥡 ใส่ห่อ · ถึงร้าน อีก 10 นาที", ago:"1 วันที่แล้ว"},
-      {kind:"produce", id:"5", shop:"ลุงบุญ", lines:["ข้าวเหนียว × 5 กก."], total:175, status:"ไม่รับ", appt:"", ago:"2 วันที่แล้ว", name:"ข้าวเหนียว", qty:5}
+      {kind:"produce", id:"5", shop:"ลุงบุญ", lines:["ข้าวเหนียว × 5 กก."], total:175, status:"ไม่รับ", appt:"", ago:"2 วันที่แล้ว", name:"ข้าวเหนียว", qty:5},
+      {kind:"produce", id:"3", shop:"ป้าแดง", lines:["มะม่วง × 2 กก."], total:80, status:"ส่งแล้ว", appt:"", ago:"1 วันที่แล้ว", name:"มะม่วง", qty:2, liked:false}
     ];
+    mySales = {sum:{todo:3, todoBaht:230, ask:1, noappt:1, doneToday:1, doneTodayBaht:40, prep:["มะม่วง 4 กก.", "มะนาว 20 ลูก"]}, list:[
+      {id:"21", group:"ask", buyer:"สมศรี", item:"มะนาว", qty:10, unit:"ลูก", total:50, phone:"", owner:"", place:"", when:"", ago:"เมื่อสักครู่"},
+      {id:"20", group:"noappt", buyer:"ลุงบุญ", item:"มะนาว", qty:20, unit:"ลูก", total:100, phone:"0812345678", owner:"", place:"", when:"", ago:"1 ชม.ที่แล้ว"},
+      {id:"18", group:"todo", buyer:"ชัดชัย", item:"มะม่วง", qty:2, unit:"กก.", total:80, phone:"0898765432", owner:"", place:"ส่งถึงบ้านคนซื้อ", when:"วันนี้ เย็น", day:"วันนี้", ago:"2 ชม.ที่แล้ว"},
+      {id:"19", group:"todo", buyer:"ป้าแดง", item:"มะม่วง", qty:2, unit:"กก.", total:50, phone:"0811111111", owner:"ยายสมใจ", place:"หน้าวัด", when:"พรุ่งนี้ เช้า", day:"พรุ่งนี้", wait:true, ago:"1 ชม.ที่แล้ว"},
+      {id:"15", group:"done", buyer:"น้องเมย์", item:"มะม่วง", qty:1, unit:"กก.", total:40, phone:"", owner:"", place:"ที่บ้านคนขาย", when:"วันนี้ เช้า", doneAgo:"3 ชม.ที่แล้ว"}
+    ]};
+    myBadge();
   } else {
     try{ await fetchMy(); }
     catch(e){ $("myList").innerHTML = `<div class="empty">${esc(e.message)}<br>ปิดแล้วเปิดหน้าตลาดใหม่อีกครั้ง</div>`; return; }
   }
-  drawMy();
+  // v10.10: คนขายที่มีงานค้าง เปิดแท็บ ต้องส่ง ให้ก่อน
+  setMyTab(mySales && (want === "sell" || (want !== "buy" && sellNeed() > 0)) ? "sell" : "buy");
+}
+function setMyTab(t){
+  myTab = t === "sell" && mySales ? "sell" : "buy";
+  $("myTabs").style.display = mySales ? "" : "none";
+  $("mtBuy").className = myTab === "buy" ? "on" : "";
+  $("mtSell").className = myTab === "sell" ? "on" : "";
+  const n = sellNeed(); $("sellN").textContent = n; $("sellN").style.display = n ? "" : "none";
+  $("myHint").textContent = myTab === "sell"
+    ? "ของที่คุณขาย ต้องไปส่งใครบ้าง เรียงตามเวลานัด · ส่งของ+ได้เงินแล้ว กดปุ่มเขียว รายการจะย้ายไปส่งแล้ว"
+    : "ของที่สั่งย้อนหลัง 30 วัน · พอร้าน/คนขายกดรับ จะมีข้อความแจ้งในแชทไลน์ด้วย";
+  if (myTab === "sell") drawSales(); else drawMy();
 }
 function closeMy(){ $("myBg").classList.remove("show"); $("mySheet").classList.remove("show"); }
 function drawMy(){
@@ -1003,17 +1102,96 @@ function drawMy(){
     const w = o.kind === "food" ? "ร้าน" : "คนขาย";
     if (o.status === "รับแล้ว") return `<span class="pill ok">✅ ${w}รับแล้ว</span>`;
     if (o.status === "เสร็จแล้ว") return `<span class="pill done">🔔 เสร็จแล้ว มารับได้</span>`;
+    if (o.status === "ส่งแล้ว") return `<span class="pill done">📦 ได้รับของแล้ว</span>`; // v10.10
     if (o.status === "ไม่รับ") return `<span class="pill no">❌ ${w}ไม่รับ</span>`;
+    if (o.status === "หมดเวลา") return `<span class="pill no" style="background:#eceff1;color:#546e7a">⌛ หมดเวลา ${w}ไม่ได้ตอบ</span>`; // v10.7
     return `<span class="pill wait">⏳ รอ${w}รับ</span>`;
   };
   $("myList").innerHTML = myOrders.map((o, i) => `<div class="ord">
       <div class="o-top"><div class="o-shop">${o.kind === "food" ? "🍜" : "👤"} ${esc(o.shop)}</div>${label(o)}</div>
       <div class="o-items">${o.lines.map(l => "• " + esc(l)).join("<br>")}</div>
-      ${o.appt && o.status !== "ไม่รับ" ? `<div class="o-meta">${esc(o.appt)}</div>` : ""}
+      ${o.appt && o.status !== "ไม่รับ" && o.status !== "หมดเวลา" ? `<div class="o-meta">${esc(o.appt)}</div>` : ""}
       <div class="o-foot">รวม <b>${esc(o.total)} บาท</b> · ${esc(o.ago)} · รหัส ${esc(o.id)}</div>
+      ${o.status === "ส่งแล้ว" ? `<button class="like ${o.liked ? "on" : ""}" onclick="likeOrder(this,'${esc(o.id)}')">${o.liked ? "👍 ถูกใจแล้ว (กดอีกครั้งเพื่อยกเลิก)" : "👍 ถูกใจคนขาย"}</button>` : ""}
       <button class="again" onclick="reorder(${i})">🔁 สั่งเพิ่ม</button>
     </div>`).join("") ||
     `<div class="empty">ยังไม่มีออเดอร์ครับ<br>เลือกของในตลาด แล้วกดสั่งได้เลย</div>`;
+}
+/* ===== v10.10: แท็บ 📦 ต้องส่ง (ฝั่งคนขาย) ===== */
+function drawSales(){
+  const S = mySales; if (!S) return drawMy();
+  const m = S.sum;
+  let h = `<div class="sum">
+    <div class="big">📦 ต้องส่ง ${m.todo} ราย · รวม ${esc(m.todoBaht)} บาท</div>
+    ${m.prep.length ? `<div>🧺 ต้องเตรียม: <b>${m.prep.map(esc).join(" · ")}</b></div>` : ""}
+    ${m.ask ? `<div>⏳ มีคนสั่งรอคุณตอบ <b>${m.ask}</b> ราย</div>` : ""}
+    ${m.doneToday ? `<div>✅ ส่งแล้ววันนี้ ${m.doneToday} ราย · ได้ ${esc(m.doneTodayBaht)} บาท</div>` : ""}
+  </div>`;
+  let last = "";
+  S.list.forEach(x => {
+    const g = x.group === "ask" ? "⏳ รอคุณตอบ" : x.group === "noappt" ? "📍 ตกลงขายแล้ว ยังไม่ได้นัด" : x.group === "done" ? "✅ ส่งแล้ว (3 วันล่าสุด)" : x.late ? "⚠️ เลยเวลานัดแล้ว" : "🕐 " + (x.day || "นัดเอง");
+    if (g !== last){ h += `<div class="grp ${x.late && x.group === "todo" ? "late" : ""}">${esc(g)}</div>`; last = g; }
+    h += saleCard(x);
+  });
+  if (!S.list.length) h += `<div class="empty">ตอนนี้ยังไม่มีออเดอร์ที่ต้องส่งครับ</div>`;
+  $("myList").innerHTML = h;
+}
+function saleCard(x){
+  const items = `${esc(x.item)} ${esc(x.qty)} ${esc(x.unit)}${x.owner ? ` <span style="color:var(--muted);font-size:13px">(ของ${esc(x.owner)})</span>` : ""}`;
+  const call = x.phone ? `<a class="call" href="tel:${esc(x.phone)}">📞 โทร</a>` : "";
+  let body = "", btns = "";
+  if (x.group === "ask"){
+    body = `<div class="o-foot">สั่งมา ${esc(x.ago)} · รหัส ${esc(x.id)}</div>`;
+    btns = `<div class="orow"><button class="sbtn" data-msg="✅ ตกลงขาย ${esc(x.item)} · รหัส ${esc(x.id)}" onclick="sendChat(this.dataset.msg)">✅ ตกลงขาย</button><button class="sbtn no" data-msg="❌ ไม่ขาย ${esc(x.item)} · รหัส ${esc(x.id)}" onclick="sendChat(this.dataset.msg)">❌ ไม่ขาย</button></div>`;
+  } else if (x.group === "noappt"){
+    body = `<div class="o-meta">📍 ยังไม่ได้นัดที่/เวลาส่ง</div><div class="o-foot">รหัส ${esc(x.id)}</div>`;
+    btns = `<div class="orow">${call}<button class="sbtn" data-msg="นัด ${esc(x.id)}" onclick="sendChat(this.dataset.msg)">📍 นัดเลย</button></div>
+      <button class="sbtn line" style="width:100%;margin-top:8px" onclick="markDone(this,'${esc(x.id)}')">ส่งแล้ว ได้เงินแล้ว (ไม่ต้องนัด)</button>`;
+  } else if (x.group === "todo"){
+    body = `<div class="o-meta">📍 ${esc(x.place)}<br>🕐 ${esc(x.when)}${x.wait ? ` <span style="color:#e65100">(รอ${esc(x.buyer)}กดตกลงนัด)</span>` : ""}</div><div class="o-foot">รหัส ${esc(x.id)}</div>`;
+    btns = `<div class="orow">${call}<button class="sbtn" style="flex:2" onclick="markDone(this,'${esc(x.id)}')">✅ ส่งแล้ว ได้เงินแล้ว</button></div>`;
+  } else {
+    body = `<div class="o-foot">ส่งแล้ว ${esc(x.doneAgo)} · รหัส ${esc(x.id)}</div>`;
+    btns = `<button class="sbtn line" style="width:100%;margin-top:8px" onclick="markDone(this,'${esc(x.id)}',true)">↩ กดผิด ยังไม่ได้ส่ง</button>`;
+  }
+  return `<div class="ord ${x.group === "done" ? "done" : ""}">
+    <div class="o-top"><div class="o-buyer">👤 ${esc(x.buyer)}</div><div class="o-total">${esc(x.total)} บาท</div></div>
+    <div class="o-items">🧺 ${items}</div>${body}${btns}</div>`;
+}
+// กด ✅ ส่งแล้ว ได้เงินแล้ว (undo = ย้อนกลับ)
+async function markDone(btn, id, undo){
+  if (!API_URL){ // โหมดตัวอย่าง
+    const x = mySales.list.find(y => y.id === id); if (!x) return;
+    if (undo){ x.group = "todo"; mySales.sum.todo++; mySales.sum.doneToday--; }
+    else { if (x.group === "noappt") mySales.sum.noappt--; x.group = "done"; x.doneAgo = "เมื่อสักครู่"; mySales.sum.todo--; mySales.sum.doneToday++; }
+    myBadge(); setMyTab("sell"); return snack(undo ? "↩ ย้ายกลับไปที่ต้องส่งแล้ว" : "✅ ส่ง" + x.item + "ให้ " + x.buyer + " แล้ว");
+  }
+  busy(btn, true);
+  try{
+    const j = await fetchMy(undo ? {undo: id} : {done: id});
+    if (j.message) snack(j.message);
+  }catch(e){ snack(e.message || "บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+  setMyTab("sell");
+}
+// คนซื้อกด 👍 ถูกใจคนขาย (กดซ้ำ = ยกเลิก)
+async function likeOrder(btn, id){
+  if (!API_URL){ const o = myOrders.find(y => y.id === id); if (o) o.liked = !o.liked; drawMy(); return snack(o && o.liked ? "👍 ถูกใจแล้ว ขอบคุณครับ" : "ยกเลิกถูกใจแล้ว"); }
+  busy(btn, true);
+  try{ const j = await fetchMy({like: id}); if (j.message) snack(j.message); }
+  catch(e){ snack(e.message || "บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+  setMyTab("buy");
+}
+// ปุ่มที่ต้องคุยต่อในแชท (ตกลงขาย / ไม่ขาย / นัด) → ส่งข้อความเข้าแชทบอท แล้วปิดหน้าตลาด บอทจะถามต่อในแชท
+async function sendChat(msg){
+  if (LIFF_ID && window.liff && liff.isInClient()){
+    try{ await liff.sendMessages([{type:"text", text: msg}]); liff.closeWindow(); return; }catch(e){ console.log("sendMessages", e); }
+  }
+  if (/^@\w/.test(OA)){
+    const url = "https://line.me/R/oaMessage/" + encodeURIComponent(OA) + "/?" + encodeURIComponent(msg);
+    if (window.liff && liff.isInClient()) liff.openWindow({url, external:false}); else location.href = url;
+    return;
+  }
+  snack("พิมพ์ในแชทว่า: " + msg);
 }
 function reorder(i){
   const o = myOrders[i]; if (!o) return;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- เวอร์ชัน 10.5 — 2026-12-05 (map.html) — แก้: ตัวโหลดเป็นจุดเขียวเด้งดึ๋ง 3 จุด (ที่เหลือเหมือน v9) -->
+<!-- เวอร์ชัน 10.9 — 2026-12-06 (map.html) — เพิ่ม: หมุดสวนผัก 🌱 (สี่เหลี่ยมขอบฟ้า) · 10.5: ตัวโหลดจุดเขียวเด้งดึ๋ง -->
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -22,6 +22,7 @@
   #map{height:52vh;min-height:300px;margin:4px 12px;border-radius:14px;border:1px solid var(--line)}
   .pin{width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
   .pin.proxy{border-color:#7b1fa2}
+  .pin.garden{border-radius:10px;border-color:#0288d1;background:#e1f5fe}
   .pin.hot{border-color:var(--hot);box-shadow:0 0 0 4px rgba(245,124,0,.35)}
   .pop b{font-size:16px}
   .pop img{display:block;width:200px;height:140px;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#e8f5e9}
@@ -219,13 +220,24 @@ function draw(fit){
     L.marker([t.lat, t.lng], {icon: L.divIcon({className:"", html:`<div class="${cls}">${emoji(t.crop)}</div>`, iconSize:[34,34], iconAnchor:[17,17], popupAnchor:[0,-14]})})
       .bindPopup(popup(t)).addTo(layer);
   });
+  // v10.9: หมุดสวนผัก 🌱 (แสดงตอนเลือก "ทั้งหมด")
+  const gs = crop === "ทั้งหมด" ? (D.gardens || []) : [];
+  gs.forEach(g => {
+    L.marker([g.lat, g.lng], {icon: L.divIcon({className:"", html:`<div class="pin garden">🌱</div>`, iconSize:[34,34], iconAnchor:[17,17], popupAnchor:[0,-14]})})
+      .bindPopup(`<div class="pop">${g.photo ? `<img src="${esc(g.photo)}" alt="" onerror="this.remove()">` : ""}<b>🌱 สวนผัก (ปลูกหมุนเวียน)</b>
+        <div class="r" style="color:#6b776b;font-size:12px">รหัสสวน ${esc(g.id)} · ลงเมื่อ ${esc(g.at)}</div>
+        <div class="r">👤 ${esc(g.name)} ${g.proxy ? '<span class="tag p">ลงแทน</span>' : ''}</div>
+        <div class="r">📞 ${g.phone ? esc(g.phone) : "ไม่มีเบอร์"}</div>
+        <div class="btns"><a class="go" href="${nav(g)}" onclick="return openExt(this.href)">🧭 นำทาง</a>${g.phone ? `<a class="tel" href="tel:${esc(g.phone)}">📞 โทร</a>` : ""}</div></div>`).addTo(layer);
+  });
   if (fit){
+    if (list.length || gs.length) { map.fitBounds(L.latLngBounds(list.concat(gs).map(t => [t.lat, t.lng])).pad(0.2), {maxZoom:17}); } else
     if (list.length) map.fitBounds(L.latLngBounds(list.map(t => [t.lat, t.lng])).pad(0.2), {maxZoom:17});
     else if (D.trees.length) map.fitBounds(L.latLngBounds(D.trees.map(t => [t.lat, t.lng])).pad(0.2), {maxZoom:17});
     else map.setView([15.5, 104], 7);
   }
   const owners = new Set(list.map(t => t.owner)).size;
-  $("count").textContent = list.reduce((n,t) => n + t.count, 0) + " ต้น · " + owners + " เจ้าของ";
+  $("count").textContent = list.reduce((n,t) => n + t.count, 0) + " ต้น · " + owners + " เจ้าของ" + (gs.length ? " · 🌱 " + gs.length + " สวน" : "");
   drawSum(list); drawList(list); drawOffer();
 }
 
@@ -295,6 +307,6 @@ async function sendOffer(){
 $("month").addEventListener("change", () => draw(true));
 start();
 </script>
-<div class="ver">v10.5</div>
+<div class="ver">v10.9</div>
 </body>
 </html>
