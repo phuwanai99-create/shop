@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- เวอร์ชัน 10.5 — 2026-12-05 (map.html) — แก้: ตัวโหลดเป็นจุดเขียวเด้งดึ๋ง 3 จุด (ที่เหลือเหมือน v9) -->
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -23,6 +24,8 @@
   .pin.proxy{border-color:#7b1fa2}
   .pin.hot{border-color:var(--hot);box-shadow:0 0 0 4px rgba(245,124,0,.35)}
   .pop b{font-size:16px}
+  .pop img{display:block;width:200px;height:140px;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#e8f5e9}
+  .ver{text-align:center;color:#aaa;font-size:12px;padding:12px}
   .pop .r{margin:3px 0;font-size:14px}
   .btns{display:flex;gap:6px;margin-top:8px}
   .btns a{flex:1;text-align:center;text-decoration:none;border-radius:8px;padding:8px 6px;font-weight:700;font-size:14px}
@@ -47,6 +50,13 @@
   .tag.p{background:#f3e5f5;color:#7b1fa2}
   .msg{text-align:center;padding:40px 20px;color:var(--muted)}
   .demo{background:#fff3e0;color:#8d5300;font-size:12px;text-align:center;padding:6px}
+  /* v10.5: ตัวโหลดแบบจุดเด้งดึ๋ง (กฎ: ห้ามใช้แบบหมุน) — 3 จุด สีเขียว LINE 12px ห่าง 8px เด้ง 16px จังหวะ 0.6 วิ เหลื่อมกัน 0.2 วิ */
+  .dots{display:inline-flex;gap:8px;align-items:flex-end;justify-content:center;height:30px;padding-top:16px;vertical-align:middle}
+  .dots i{display:block;width:12px;height:12px;border-radius:50%;background:#06C755;animation:dotbounce .6s ease-in-out infinite}
+  .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+  @keyframes dotbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  .loading{text-align:center;color:#6b776b;font-size:14px;padding:30px 0;grid-column:1/-1}
+  button.busy{background:#fff !important;border:2px solid #06C755 !important;box-shadow:none !important;padding-top:4px !important;padding-bottom:4px !important;justify-content:center !important}
 </style>
 </head>
 <body>
@@ -87,7 +97,7 @@
     <div id="list"></div>
   </section>
 </div>
-<div class="msg" id="msg">กำลังโหลด...</div>
+<div class="msg" id="msg"><span class="dots" role="status" aria-label="กำลังโหลด"><i></i><i></i><i></i></span><div>กำลังโหลด</div></div>
 
 <script>
 /* ===== ตั้งค่า (เหมือนในหน้าร้าน index.html) ===== */
@@ -188,7 +198,8 @@ function setCrop(c){ crop = c; drawChips(); draw(true); }
 
 function popup(t){
   const tel = t.phone ? `<a class="tel" href="tel:${esc(t.phone)}">📞 โทร</a>` : "";
-  return `<div class="pop"><b>${emoji(t.crop)} ${esc(t.crop)} ${t.count} ต้น</b>
+  return `<div class="pop">${t.photo ? `<img src="${esc(t.photo)}" alt="" onerror="this.remove()">` : ""}<b>${emoji(t.crop)} ${esc(t.crop)} ${t.count} ต้น</b>
+    <div class="r" style="color:#6b776b;font-size:12px">รหัส ${esc(t.id)}</div>
     <div class="r">👤 ${esc(t.name)} ${t.proxy ? '<span class="tag p">ลงแทน</span>' : ''}</div>
     <div class="r">📅 ออกผล: ${esc(t.season)}</div>
     ${t.yq != null ? `<div class="r">🧺 ~${fmt(t.yq)} ${esc(t.yu)}/รอบ</div>` : ""}
@@ -268,7 +279,7 @@ async function sendOffer(){
   const text = $("offerText").value.trim(), n = offerTargets();
   if (!text) { $("offerText").focus(); return; }
   if (!confirm(`ส่งประกาศถึง ${n} คน ใช้โควตา ${n} ข้อความ\n\n"${text}"\n\nยืนยันส่ง?`)) return;
-  const b = $("sendBtn"); b.disabled = true; b.textContent = "กำลังส่ง...";
+  const b = $("sendBtn"); b.disabled = true; b.classList.add("busy"); b.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
   try{
     if (DEMO){ alert("โหมดตัวอย่าง ไม่ได้ส่งจริง"); }
     else {
@@ -278,11 +289,12 @@ async function sendOffer(){
       $("offerText").value = ""; await load();
     }
   }catch(e){ alert("ส่งไม่สำเร็จ: " + e.message); }
-  b.textContent = "ส่งประกาศ"; drawOffer();
+  b.classList.remove("busy"); b.textContent = "ส่งประกาศ"; drawOffer();
 }
 
 $("month").addEventListener("change", () => draw(true));
 start();
 </script>
+<div class="ver">v10.5</div>
 </body>
 </html>

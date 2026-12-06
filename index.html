@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- เวอร์ชัน 10 — 2026-12-04 (index.html หน้าร้าน) -->
+<!-- เวอร์ชัน 10.6 — 2026-12-06 (index.html หน้าร้าน) — เพิ่ม: ชื่อในตลาด + รูปโปรไฟล์คนขาย (วงกลมเล็ก) + "ขายแทน ..." (ใช้คู่กับ Code v11.3 + Profile v11.3) — 10.5: ตัวโหลดจุดเขียวเด้งดึ๋ง — 10.4 เพิ่ม: ปุ่มแชร์ให้เพื่อน/กลุ่มไลน์ (สินค้า ร้าน ทั้งตลาด) + หน้า "ออเดอร์ของฉัน" + หน้าร้านอาหารแบบรูปใหญ่ (ปก, หมวด, หน้ารายละเอียดเมนู) (รวมทุกอย่างของ 10.3) — ใช้คู่กับ Code v11.2 + Orders v11.2 + Food v10.5 -->
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -27,17 +27,22 @@
   .pic img{width:100%;height:100%;object-fit:cover}
   .info{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
   .name{font-weight:700;font-size:16px;line-height:1.25}
-  .seller{font-size:13px;color:var(--muted)}
+  .seller{font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px;min-width:0}
+  .seller .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .av{flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;background:var(--green);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+  .av img{width:100%;height:100%;object-fit:cover}
+  .proxy{font-size:12px;color:var(--muted);margin-left:32px}
+  .group h3{display:flex;align-items:center;gap:8px}
   .price{font-size:17px;font-weight:700;color:var(--green-d);margin-top:2px}
   .price small{font-size:13px;font-weight:400;color:var(--muted)}
   .stock{font-size:12px;color:var(--muted)}
   .stock.low{color:var(--warn)}
   .step{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
-  .btn-r{width:38px;height:38px;border-radius:50%;border:0;font-size:22px;line-height:1;font-family:inherit;background:var(--green);color:#fff}
+  .btn-r{width:44px;height:44px;border-radius:50%;border:0;font-size:22px;line-height:1;font-family:inherit;background:var(--green);color:#fff}
   .btn-r.minus{background:#fff;color:var(--green);border:2px solid var(--green)}
   .btn-r:disabled{opacity:.3}
   .qty{min-width:36px;text-align:center;font-size:18px;font-weight:700}
-  .add{width:100%;margin-top:8px;border:0;border-radius:10px;padding:9px;background:var(--green);color:#fff;font-size:15px;font-family:inherit;font-weight:600}
+  .add{width:100%;margin-top:8px;border:0;border-radius:12px;padding:12px 6px;background:var(--green);color:#fff;font-size:16px;font-family:inherit;font-weight:700;box-shadow:0 2px 0 var(--green-d)} /* v10.2: ใหญ่ขึ้น */
   .empty{text-align:center;color:var(--muted);padding:40px 0}
   .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:none;z-index:6}
   .bar.show{display:block}
@@ -97,16 +102,93 @@
   .pick button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-family:inherit;color:var(--ink)}
   .pick button.on{background:var(--green);border-color:var(--green);color:#fff}
   #fBtn{position:sticky;bottom:0;box-shadow:0 -6px 12px rgba(255,255,255,.9)}
+  /* v10.1: หน้าเมนูร้าน แบบการ์ดมีรูป */
+  .back{border:0;background:none;color:var(--green-d);font-size:15px;font-family:inherit;padding:4px 0 8px;font-weight:600}
+  .shead{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .shead .em{font-size:34px;width:58px;height:58px;border-radius:14px;background:var(--green-l);display:flex;align-items:center;justify-content:center;flex:none}
+  .card.out{opacity:.55}
+  .optrow{margin-top:8px;border:2px solid var(--green);border-radius:12px;padding:4px 6px 6px;background:var(--green-l)}
+  .optrow .ol{font-size:13px;font-weight:600;text-align:center;color:var(--green-d)}
+  .optrow .step{margin-top:2px}
+  .optrow .qty{font-size:22px}
+  .add.sm{margin-top:8px;padding:11px 6px;font-size:16px;font-weight:700;border-radius:12px;box-shadow:0 2px 0 var(--green-d)}
+  .add.sm small{display:block;font-size:13px;font-weight:500;opacity:.9}
+  .fsum{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:15px;border-bottom:1px dashed var(--line)}
+  /* v10.3: ป้ายเล็กหน้าชื่อ */
+  .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:5px;vertical-align:2px}
+  .tag.sell{background:var(--green-l);color:var(--green-d)}
+  .tag.want{background:#fff3e0;color:#e65100}
   .lbl{font-size:14px;font-weight:700;margin-top:14px;color:var(--green-d)}
   .w-hint{font-size:13px;color:var(--muted);margin:4px 2px 10px}
   #oMap{height:200px;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
+  /* v10.4: แชร์ + ออเดอร์ของฉัน */
+  .htop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .htop h1{min-width:0;font-size:19px}
+  .mybtn{flex:none;border:0;border-radius:999px;background:#fff;color:var(--green-d);font-size:14px;font-weight:700;font-family:inherit;padding:8px 12px;position:relative}
+  .mybtn .badge{position:absolute;top:-6px;right:-4px;margin:0}
+  .pic{position:relative}
+  .shr{position:absolute;top:8px;right:8px;border:0;border-radius:999px;background:rgba(255,255,255,.92);color:var(--green-d);font-size:13px;font-weight:700;font-family:inherit;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  .shr-shop{flex:none;margin-left:auto;border:2px solid var(--green);background:#fff;color:var(--green-d);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:700;font-family:inherit}
+  .invite{width:100%;margin-top:18px;border:2px dashed var(--green);background:#fff;color:var(--green-d);border-radius:14px;padding:14px;font-size:16px;font-weight:700;font-family:inherit}
+  .card.hl{outline:3px solid #ef6c00;outline-offset:-3px}
+  .ord{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#fff}
+  .ord .o-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .ord .o-shop{font-size:16px;font-weight:700}
+  .ord .o-items{font-size:15px;margin-top:6px;line-height:1.5}
+  .ord .o-meta{font-size:14px;color:var(--ink);margin-top:4px}
+  .ord .o-foot{font-size:13px;color:var(--muted);margin-top:6px}
+  .pill{flex:none;font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .pill.wait{background:#fff3e0;color:#e65100}
+  .pill.ok{background:var(--green-l);color:var(--green-d)}
+  .pill.done{background:#e3f2fd;color:#1565c0}
+  .pill.no{background:#fdecea;color:var(--warn)}
+  .again{width:100%;margin-top:10px;border:0;border-radius:12px;padding:12px;background:var(--green);color:#fff;font-size:16px;font-weight:700;font-family:inherit}
+  .snack{position:fixed;left:12px;right:12px;bottom:90px;background:#263238;color:#fff;border-radius:12px;padding:12px 14px;font-size:15px;text-align:center;z-index:30;display:none}
+  .snack.show{display:block}
+  /* v10.5: ตัวโหลดแบบจุดเด้งดึ๋ง (กฎ: ห้ามใช้แบบหมุน) — 3 จุด สีเขียว LINE 12px ห่าง 8px เด้ง 16px จังหวะ 0.6 วิ เหลื่อมกัน 0.2 วิ */
+  .dots{display:inline-flex;gap:8px;align-items:flex-end;justify-content:center;height:30px;padding-top:16px;vertical-align:middle}
+  .dots i{display:block;width:12px;height:12px;border-radius:50%;background:#06C755;animation:dotbounce .6s ease-in-out infinite}
+  .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+  @keyframes dotbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  .loading{text-align:center;color:#6b776b;font-size:14px;padding:30px 0;grid-column:1/-1}
+  button.busy{background:#fff !important;border:2px solid #06C755 !important;box-shadow:none !important;padding-top:4px !important;padding-bottom:4px !important;justify-content:center !important}
+  /* v10.4: ร้านอาหารแบบรูปใหญ่ */
+  .scard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;width:100%;padding:0;text-align:left;font-family:inherit;color:inherit;display:block}
+  .scard .cv{position:relative;aspect-ratio:16/9;background:var(--green-l)}
+  .scard .cv img{width:100%;height:100%;object-fit:cover;display:block}
+  .scard .st{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.95);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+  .scard .sb{display:flex;gap:12px;align-items:center;padding:12px}
+  .logo{flex:none;width:56px;height:56px;border-radius:50%;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .logo img{width:100%;height:100%;object-fit:cover}
+  .scard .s-name{font-size:19px;font-weight:700}
+  .scard .s-meta{font-size:13px;color:var(--muted);margin-top:2px}
+  .hot{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+  .hot span{background:#fff3e0;color:#8d3b00;border-radius:999px;padding:5px 10px;font-size:14px;font-weight:600}
+  .banner{border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--green-l)}
+  .banner img{width:100%;height:100%;object-fit:cover;display:block}
+  .shead.ov{margin-top:-34px;position:relative;margin-left:8px;margin-right:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;margin:0 -12px 6px;padding-left:12px;padding-right:12px;position:sticky;top:calc(var(--hh,0px) + var(--tb,0px));z-index:3;background:var(--bg)}
+  .cats button{flex:none;border:2px solid var(--green);background:#fff;color:var(--green-d);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:700;font-family:inherit}
+  .cats button.on{background:var(--green);color:#fff}
+  .sec{font-size:18px;font-weight:700;margin:14px 2px 8px}
+  .card .tap{border:0;background:none;padding:0;text-align:left;font-family:inherit;color:inherit;display:block;width:100%}
+  .card .nopic{padding:12px 10px 0;font-size:30px}
+  .star{display:inline-block;background:#ef6c00;color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+  .i-photo{width:100%;aspect-ratio:16/10;max-height:34vh;object-fit:cover;border-radius:14px;display:block;margin-bottom:10px;background:var(--green-l)}
+  .ifoot{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:#fff;padding:4px 0 10px;margin-top:6px;box-shadow:0 -8px 10px rgba(255,255,255,.95)}
+  .ifoot .bigstep{margin:6px 0 2px}
+  .i-name{font-size:22px;font-weight:700}
+  .bigstep{display:flex;align-items:center;justify-content:center;gap:24px;margin:16px 0 4px}
+  .bigstep .btn-r{width:54px;height:54px;font-size:28px}
+  .bigstep .qty{font-size:28px;min-width:44px}
+  .fs-note{font-size:13px;color:var(--muted);padding-left:10px}
 </style>
 </head>
 <body>
 
 <div id="demo" class="demo" style="display:none">โหมดตัวอย่าง: ยังไม่ได้เชื่อมกับ Google Sheet</div>
 <header>
-  <h1>🌿 ตลาดกลางบ้านบุ่งแก้ว</h1>
+  <div class="htop"><h1>🌿 ตลาดกลางบ้านบุ่งแก้ว</h1><button class="mybtn" onclick="openMy()">🧾 ออเดอร์ของฉัน<span class="badge" id="myCount" style="display:none"></span></button></div>
   <p id="hello">ของสดจากเพื่อนบ้าน ซื้อขายกันเองในหมู่บ้าน</p>
   <input id="q" class="search" type="search" placeholder="ค้นหา เช่น มะนาว โหระพา ข้าว">
 </header>
@@ -123,17 +205,30 @@
     <div class="empty" id="empty" style="display:none">ไม่พบสินค้า</div>
   </div>
   <div id="foodView" style="display:none">
-    <div class="shops" id="shops"></div>
-    <div class="empty" id="fempty" style="display:none">ยังไม่มีร้านอาหารครับ</div>
+    <div id="shopsBox">
+      <div class="shops" id="shops" style="gap:14px"></div>
+      <div class="empty" id="fempty" style="display:none">ยังไม่มีร้านอาหารครับ</div>
+    </div>
+    <div id="menuBox" style="display:none">
+      <button class="back" onclick="backShops()">‹ ร้านอาหารทั้งหมด</button>
+      <div id="mBanner"></div>
+      <div class="shead" id="mHead"><div class="logo" id="mEm"></div><div style="min-width:0;flex:1"><div class="s-name" id="mName" style="font-size:19px;font-weight:700"></div><div class="s-meta" id="mMeta" style="font-size:13px;color:var(--muted)"></div></div><button class="shr-shop" onclick="shareShop()">📤 แชร์ร้าน</button></div>
+      <div class="cats" id="mCats"></div>
+      <div id="mgrid"></div>
+    </div>
   </div>
   <div id="wantView" style="display:none">
     <div class="w-hint">คนในหมู่บ้านกำลังตามหาของพวกนี้ ใครมี กด "ฉันมีขาย" ได้เลย</div>
     <div class="wlist" id="wlist"></div>
     <div class="empty" id="wempty" style="display:none">ตอนนี้ยังไม่มีคนตามหาของครับ<br>อยากได้อะไร พิมพ์ในแชทว่า "ซื้อ ข่า 2 กิโล"</div>
   </div>
-  <div style="text-align:center;color:#aaa;font-size:12px;padding:16px 0 0">v10</div>
+  <button class="invite" onclick="shareMarket()">📤 ชวนเพื่อน / แชร์ตลาดเข้ากลุ่มไลน์</button>
+  <div style="text-align:center;color:#aaa;font-size:12px;padding:16px 0 0">v10.6</div>
 </main>
 
+<div class="bar" id="fbar">
+  <button onclick="openFood()"><span id="fbarCount">🧾 ดูรายการสั่ง</span><span id="fbarTotal">0 บาท</span></button>
+</div>
 <div class="bar" id="bar">
   <button onclick="openCart()"><span id="barCount">ตะกร้า</span><span id="barTotal">0 บาท</span></button>
 </div>
@@ -165,21 +260,51 @@
 <div class="sheet-bg" id="fBg" onclick="closeFood()"></div>
 <div class="sheet" id="fSheet">
   <h2 id="fTitle"></h2>
-  <div class="hint" id="fSub"></div>
+  <div class="hint" id="fSub">ตรวจรายการ แล้วกดสั่งได้เลย</div>
   <div id="fMenu"></div>
+  <div class="total"><span>รวม</span><span id="fTotalTxt">0 บาท</span></div>
   <div id="fOrder" style="display:none">
     <div class="lbl">รับแบบไหน</div>
     <div class="pick" id="fMode"></div>
     <div class="lbl">จะถึงร้าน</div>
     <div class="pick" id="fTime"></div>
-    <textarea id="fNote" class="note" rows="2" placeholder="ฝากบอกร้าน เช่น ไม่ใส่ผัก หวานน้อย"></textarea>
+    <div class="lbl">คำสั่งพิเศษ (แตะเพื่อเพิ่ม หรือพิมพ์เองก็ได้)</div>
+    <div class="pick" id="fChips"></div>
+    <textarea id="fNote" class="note" rows="2" placeholder="เช่น แก้ว 1 หวานปกติ แก้ว 2 หวานมาก"></textarea>
     <div id="fPhoneBox" style="display:none">
       <div class="hint" id="fPhoneMsg" style="color:var(--warn)"></div>
       <input id="fPhone" class="note" type="tel" inputmode="numeric" placeholder="เบอร์โทร เช่น 0812345678">
     </div>
     <button class="confirm" id="fBtn" onclick="sendFood()">สั่งเลย</button>
   </div>
-  <button class="ghost" onclick="closeFood()">ปิด</button>
+  <button class="ghost" onclick="closeFood()">เลือกเมนูต่อ</button>
+</div>
+
+<!-- v10.4: ออเดอร์ของฉัน -->
+<div class="sheet-bg" id="myBg" onclick="closeMy()"></div>
+<div class="sheet" id="mySheet">
+  <h2>🧾 ออเดอร์ของฉัน</h2>
+  <div class="hint">ของที่สั่งย้อนหลัง 30 วัน · พอร้าน/คนขายกดรับ จะมีข้อความแจ้งในแชทไลน์ด้วย</div>
+  <div id="myList"></div>
+  <button class="ghost" onclick="closeMy()">ปิด</button>
+</div>
+<div class="snack" id="snack"></div>
+
+<!-- v10.4: รายละเอียดเมนู (กดที่รูป/ชื่อเมนู) -->
+<div class="sheet-bg" id="iBg" onclick="closeItem()"></div>
+<div class="sheet" id="iSheet">
+  <div id="iPhoto"></div>
+  <div class="i-name" id="iName"></div>
+  <div class="hint" id="iSub"></div>
+  <div id="iOptBox"><div class="lbl">เลือก</div><div class="pick" id="iOpts"></div></div>
+  <div class="lbl">คำสั่งพิเศษ (แตะเพื่อเพิ่ม)</div>
+  <div class="pick" id="iChips"></div>
+  <textarea id="iNote" class="note" rows="2" placeholder="ฝากบอกร้าน เช่น ไม่ใส่ผัก"></textarea>
+  <button class="ghost" onclick="closeItem()">ปิด</button>
+  <div class="ifoot">
+    <div class="bigstep"><button class="btn-r minus" onclick="iStep(-1)">−</button><span class="qty" id="iQty">1</span><button class="btn-r" onclick="iStep(1)">+</button></div>
+    <button class="confirm" id="iBtn" onclick="iAdd()" style="margin-top:6px">เพิ่ม</button>
+  </div>
 </div>
 
 <div class="toast" id="toast">
@@ -197,8 +322,8 @@ const LIFF_ID = "2012965622-wZyNKmxZ";   // ⬅ LIFF ID จาก LINE Developer
 /* ===== ข้อมูลตัวอย่าง (ใช้ตอนยังไม่ได้เชื่อม) ===== */
 const SAMPLE = [
   {id:"P1", name:"โหระพา", seller:"ฟาร์มโหระพาบุ่งแก้ว", price:20, unit:"กำ", stock:40, type:"ผัก", emoji:"🌿"},
-  {id:"P2", name:"มะนาว", seller:"ป้าแดง", price:5, unit:"ลูก", stock:500, type:"ผลไม้", emoji:"🍋"},
-  {id:"P3", name:"ข้าวเหนียว", seller:"ลุงบุญ", price:35, unit:"กก.", stock:120, type:"ข้าว", emoji:"🍚"},
+  {id:"P2", name:"มะนาว", seller:"Daeng_99", sellerName:"ป้าแดง บ้านหลังวัด", pic:"face.jpg", price:5, unit:"ลูก", stock:500, type:"ผลไม้", emoji:"🍋"},
+  {id:"P3", name:"ข้าวเหนียว", seller:"ยายสมใจ (ฝากขายโดย Hi)", sellerName:"Hi", owner:"ยายสมใจ", price:35, unit:"กก.", stock:120, type:"ข้าว", emoji:"🍚"},
   {id:"P4", name:"ไข่ไก่บ้าน", seller:"น้องฝน", price:5, unit:"ฟอง", stock:8, type:"อื่นๆ", emoji:"🥚"},
   {id:"P5", name:"พริกขี้หนู", seller:"ป้าแดง", price:60, unit:"กก.", stock:5, type:"ผัก", emoji:"🌶️"},
   {id:"P6", name:"ผักบุ้ง", seller:"ลุงบุญ", price:10, unit:"กำ", stock:30, type:"ผัก", emoji:"🥬"}
@@ -209,11 +334,20 @@ let wanted = [], OA = "", tab = "sell"; // v10: แท็บอยากได�
 let toastFood = false, shops = [], fShop = null, fCart = {}, fMode = "ใส่ห่อ", fTime = "อีก 15 นาที"; // v10: ร้านอาหาร
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $ = id => document.getElementById(id);
+const DOTS = '<span class="dots" role="status" aria-label="กำลังโหลด"><i></i><i></i><i></i></span>'; // v10.5
+const LOADING = '<div class="loading">' + DOTS + '<div>กำลังโหลด</div></div>';
+// v10.6: ชื่อคนขาย (ชื่อในตลาด ถ้าตั้งไว้) + รูปโปรไฟล์วงกลม (ไม่มีรูป → วงกลมเขียวตัวอักษรแรก)
+const who = p => p.sellerName || p.seller || "";
+function avatar(p){
+  const n = who(p), ch = (Array.from(n.replace(/^[เแโใไ\s]+/, ""))[0] || "?");
+  return `<span class="av">${p.pic ? `<img src="${esc(p.pic)}" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(ch)}'))">` : esc(ch)}</span>`;
+}
+function busy(btn, on){ btn.disabled = on; btn.classList.toggle("busy", on); if (on) btn.innerHTML = DOTS; }
 const baht = n => n.toLocaleString("th-TH") + " บาท";
 
 /* ===== เปิดแผนที่ผ่านหน้านี้ (ลิงก์ liff.line.me/.../map.html หรือ ?page=map) ===== */
 const P0 = new URLSearchParams(location.search);
-const WANT_MAP = P0.get("page") === "map" || /map/.test(P0.get("liff.state") || "");
+const WANT_MAP = P0.get("page") === "map" || /map/.test((P0.get("liff.state") || "").split("?")[0]); // v10.4: ดูเฉพาะส่วนหน้า ? (ไม่ให้ชื่อสินค้าที่แชร์มาชน)
 if (WANT_MAP && P0.has("liff.state")) {
   // เอา liff.state ออก เพื่อไม่ให้ LIFF พาเด้งไปที่อื่น แล้วเราพาไปหน้าแผนที่เอง
   P0.delete("liff.state"); P0.set("page", "map");
@@ -225,10 +359,11 @@ async function goMap(){
 }
 
 async function start(){
+  $("grid").innerHTML = LOADING; $("shops").innerHTML = LOADING; $("wlist").innerHTML = LOADING; // v10.5
   if (LIFF_ID && window.liff){
     try{
       await liff.init({liffId: LIFF_ID});
-      if (WANT_MAP) { document.body.innerHTML = '<p style="text-align:center;padding:40px">กำลังเปิดแผนที่...</p>'; return goMap(); }
+      if (WANT_MAP) { document.body.innerHTML = '<div class="loading" style="padding:60px 0">' + DOTS + '<div>กำลังเปิดแผนที่</div></div>'; return goMap(); }
       // เปิดนอกแอป LINE: ดูของได้เลย ยังไม่บังคับล็อกอิน (จะล็อกอินตอนกดสั่งซื้อ)
       if (liff.isLoggedIn()) {
         profile = await liff.getProfile();
@@ -239,12 +374,14 @@ async function start(){
     }catch(e){ console.log("LIFF error", e); }
   }
   if (API_URL){
-    loadShops(); // v10: ร้านอาหาร
+    const shopsP = loadShops(); // v10: ร้านอาหาร
     loadWanted(); // v10: โหลดรายการ "อยากได้" ไปพร้อมกัน (ถ้าโค้ดหลังบ้านยังเก่า แท็บนี้จะขึ้นว่าว่าง ส่วนอื่นใช้ได้ปกติ)
     try{
       const r = await fetch(API_URL + "?action=products");
       products = await r.json();
     }catch(e){ $("empty").textContent = "โหลดสินค้าไม่สำเร็จ ปิดแล้วเปิดใหม่อีกครั้ง"; products = []; }
+    if (DEEP.shop) await shopsP;
+    loadMyCount(); // v10.4: ตัวเลขออเดอร์ที่ยังรอร้านรับ
   } else {
     products = SAMPLE; $("demo").style.display = "block";
     wanted = [{item:"ข่า", qty:2, unit:"กิโล", name:"ป้าแดง", ago:"2 ชม.ที่แล้ว", emoji:"🥬"}]; drawWant();
@@ -258,6 +395,7 @@ async function start(){
     ]; drawShops();
   }
   drawChips(); draw();
+  applyDeep(); // v10.4: เปิดจากการ์ดที่เพื่อนแชร์มา → ไปที่สินค้า/ร้านนั้นเลย
 }
 
 function drawChips(){
@@ -271,24 +409,24 @@ function draw(){
   const q = $("q").value.trim();
   const list = products.filter(p =>
     (filter==="ทั้งหมด" || (p.type||"อื่นๆ")===filter) &&
-    (!q || (p.name+p.seller).includes(q)));
+    (!q || (p.name + p.seller + who(p) + (p.owner || "")).includes(q)));
   $("empty").style.display = list.length ? "none" : "block";
   $("grid").innerHTML = list.map(p => {
     const n = cart[p.id] || 0;
     const pic = p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.replaceWith('${p.emoji || "🧺"}')">` : (p.emoji || "🧺");
     const low = p.stock <= 10;
     const ctrl = n === 0
-      ? `<button class="add" onclick="change('${p.id}',1)" ${p.stock<=0?'disabled':''}>${p.stock<=0?'หมดแล้ว':'+ ใส่ตะกร้า'}</button>`
+      ? `<button class="add" onclick="change('${p.id}',1)" ${p.stock<=0?'disabled':''}>${p.stock<=0?'หมดแล้ว':'➕ ใส่ตะกร้า'}</button>`
       : `<div class="step">
            <button class="btn-r minus" onclick="change('${p.id}',-1)">−</button>
            <span class="qty">${n}</span>
            <button class="btn-r" onclick="change('${p.id}',1)" ${n>=p.stock?'disabled':''}>+</button>
          </div>`;
-    return `<div class="card">
-      <div class="pic">${pic}</div>
+    return `<div class="card" id="c-${esc(p.id)}">
+      <div class="pic">${pic}<button class="shr" onclick="shareProduct('${esc(p.id)}')">📤 แชร์</button></div>
       <div class="info">
-        <div class="name">${esc(p.name)}</div>
-        <div class="seller">👤 ${esc(p.seller)}</div>
+        <div class="name"><span class="tag sell">ขาย</span>${esc(p.name)}</div>
+        <div class="seller">${avatar(p)}<span class="sn">${esc(who(p))}</span></div>${p.owner ? `<div class="proxy">🤝 ขายแทน ${esc(p.owner)}</div>` : ""}
         ${p.origin ? `<button class="origin" onclick="openOrigin('${p.id}')">🌳 จากสวน${esc(p.origin.owner)} ${esc(p.origin.trees)} ต้น · ดูที่มา</button>` : ""}
         <div class="price">${esc(p.price)} <small>บาท/${esc(p.unit)}</small></div>
         <div class="stock ${low?'low':''}">เหลือ ${esc(p.stock)} ${esc(p.unit)}${low?' (ใกล้หมด)':''}</div>
@@ -313,6 +451,7 @@ function totals(){
 function drawBar(){
   const t = totals();
   $("bar").classList.toggle("show", t.items>0 && tab==="sell"); // v10: ตะกร้าผักผลไม้แสดงเฉพาะแท็บมีขาย
+  if (typeof drawFbar === "function") drawFbar(); // v10.1
   $("barCount").textContent = "🧺 ดูตะกร้า (" + t.items + " รายการ)";
   $("barTotal").textContent = baht(t.money);
 }
@@ -327,7 +466,7 @@ function drawCart(){
     (bySeller[p.seller] = bySeller[p.seller] || []).push(p);
   }
   $("cartList").innerHTML = Object.keys(bySeller).map(s => `
-    <div class="group"><h3>👤 ${esc(s)}</h3>
+    <div class="group"><h3>${avatar(bySeller[s][0])}${esc(who(bySeller[s][0]))}${bySeller[s][0].owner ? " · ขายแทน " + esc(bySeller[s][0].owner) : ""}</h3>
       ${bySeller[s].map(p => `<div class="row">
         <span>${esc(p.name)} × ${cart[p.id]} ${esc(p.unit)}</span>
         <span>${baht(p.price*cart[p.id])} <button class="rm" onclick="change('${p.id}',-${cart[p.id]})">ลบ</button></span>
@@ -339,7 +478,7 @@ function drawCart(){
 async function submitOrder(){
   if (!Object.keys(cart).length) return;
   if (LIFF_ID && window.liff && !liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
-  const btn = $("confirmBtn"); btn.disabled = true; btn.textContent = "กำลังส่ง...";
+  const btn = $("confirmBtn"); busy(btn, true);
   const order = {
     action: "order",
     idToken: (LIFF_ID && window.liff) ? liff.getIDToken() : "",
@@ -353,17 +492,31 @@ async function submitOrder(){
       const res = await r.json();
       if (res.needPhone){
         $("phoneBox").style.display = "block"; $("phoneMsg").textContent = res.message; $("phone").focus();
-        btn.disabled = false; btn.textContent = "ยืนยันสั่งซื้อ"; return;
+        busy(btn, false); btn.textContent = "ยืนยันสั่งซื้อ"; return;
       }
       if (!res.ok) throw new Error(res.message || "ส่งไม่สำเร็จ");
     }
     closeCart(); toastFood = false;
-    $("toastMsg").textContent = "แจ้งคนขายแล้ว เมื่อคนขายกดรับ จะมีข้อความแจ้งในแชทไลน์ พร้อมนัดสถานที่และเวลารับของครับ";
+    const lines = Object.keys(cart).map(id => { const p = products.find(x => x.id === id); return "• " + p.name + " × " + cart[id] + " " + p.unit + " (" + who(p) + ")"; });
+    await notifyChat("🧾 สั่งซื้อแล้ว\n" + lines.join("\n") + "\nรวม " + baht(totals().money)); // v10.2
+    $("toastMsg").textContent = "แจ้งคนขายแล้ว ⏳ รอคนขายกดรับ ดูข้อความยืนยันในแชทไลน์ได้เลยครับ";
     $("toast").classList.add("show");
   }catch(e){
     alert("สั่งซื้อไม่สำเร็จ: " + e.message);
   }
-  btn.disabled = false; btn.textContent = "ยืนยันสั่งซื้อ";
+  busy(btn, false); btn.textContent = "ยืนยันสั่งซื้อ";
+}
+
+/* ===== v10.2: สั่งแล้ว ส่งข้อความสรุปเข้าแชทไลน์ของคนสั่ง ให้รู้ว่ากำลังรอยืนยัน ===== */
+async function notifyChat(text, foodId){
+  if (LIFF_ID && window.liff && liff.isInClient()){
+    try{ await liff.sendMessages([{type:"text", text: text.slice(0, 4900)}]); return; }catch(e){ console.log("sendMessages", e); }
+  }
+  // ส่งแทนไม่ได้ (เปิดนอกแอป LINE หรือยังไม่เปิดสิทธิ์ส่งข้อความ) → ให้บอทส่งข้อความยืนยันแทน (เฉพาะร้านอาหาร)
+  if (foodId && API_URL){
+    try{ await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"},
+      body: JSON.stringify({action:"foodorder", ack: foodId, idToken: (LIFF_ID && window.liff) ? liff.getIDToken() : ""})}); }catch(e){}
+  }
 }
 
 function doneOrder(){
@@ -423,6 +576,7 @@ function setTab(t){
   $("foodView").style.display = t==="food" ? "" : "none";
   $("wantView").style.display = t==="want" ? "" : "none";
   $("chips").style.display = t==="sell" ? "" : "none";
+  if (t === "food") backShops(true); // v10.1: กดแท็บร้านอาหาร → กลับหน้ารวมร้าน
   drawWant(); drawShops(); drawBar(); window.scrollTo(0, 0);
 }
 function drawWant(){
@@ -433,7 +587,7 @@ function drawWant(){
   $("wlist").innerHTML = list.map((w, i) => `<div class="want">
       <div class="em">${esc(w.emoji || "🧺")}</div>
       <div class="w-body">
-        <div class="w-item">${esc(w.item)} ${esc(w.qty)} ${esc(w.unit)}</div>
+        <div class="w-item"><span class="tag want">ต้องการ</span>${esc(w.item)} ${esc(w.qty)} ${esc(w.unit)}</div>
         <div class="w-meta">👤 ${esc(w.name || "เพื่อนบ้าน")} อยากได้ · ${esc(w.ago)}</div>
       </div>
       <button class="have" data-item="${esc(w.item)}" onclick="iHave(this.dataset.item)">📦 ฉันมีขาย</button>
@@ -452,7 +606,7 @@ async function iHave(item){
   }
   alert('พิมพ์ในแชทตลาดว่า "' + msg + '" ได้เลยครับ');
 }
-function fixTabsTop(){ document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px"); }
+function fixTabsTop(){ document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px"); document.documentElement.style.setProperty("--tb", $("tabs").offsetHeight + "px"); }
 window.addEventListener("resize", fixTabsTop); fixTabsTop();
 
 /* ===== v10: ร้านอาหาร (ก๋วยเตี๋ยว / ตามสั่ง / น้ำ-กาแฟ) ===== */
@@ -464,57 +618,195 @@ async function loadShops(){
   }catch(e){ shops = []; }
   drawShops();
 }
+function shopBest(s){ // v10.4: เมนูขายดี = ร้านติดดาว ⭐ ก่อน แล้วตามที่ลูกค้าสั่งบ่อย 14 วัน
+  const live = s.menu.filter(m => !m.soldout);
+  const hot = live.filter(m => m.star || m.sold > 0).sort((a, b) => (b.star - a.star) || (b.sold - a.sold));
+  return hot;
+}
+const minPrice = m => Math.min(...m.opts.map(o => o.price));
+function shopCover(s){ const b = shopBest(s).find(m => m.image); return s.cover || (b && b.image) || (s.menu.find(m => m.image) || {}).image || ""; }
+function logoHtml(s){ return `<div class="logo">${s.logo ? `<img src="${esc(s.logo)}" alt="" onerror="this.replaceWith('${esc(s.emoji || "🍽️")}')">` : esc(s.emoji || "🍽️")}</div>`; }
 function drawShops(){
   const q = $("q").value.trim();
   const list = shops.filter(s => !q || (s.name + s.type + s.menu.map(m => m.name).join(" ")).includes(q));
   $("fempty").style.display = list.length ? "none" : "block";
   $("shops").innerHTML = list.map(s => {
-    const show = s.menu.filter(m => !m.soldout).slice(0, 3).map(m => m.name + " " + Math.min(...m.opts.map(o => o.price))).join(" · ");
-    return `<button class="shop" data-id="${esc(s.id)}" onclick="openFood(this.dataset.id)">
-      <div class="em">${esc(s.emoji || "🍽️")}</div>
-      <div class="s-body">
-        <div class="s-name">${esc(s.name)}</div>
-        <div class="s-meta">${s.open ? '<span class="st-open">🟢 เปิดอยู่</span>' : '<span class="st-close">🔴 ปิดอยู่</span>'} · ${esc(s.type)} · ${s.menu.length} เมนู</div>
-        <div class="s-meta">${esc(show)}</div>
-      </div><div class="go">›</div></button>`;
+    const cover = shopCover(s);
+    const top = (shopBest(s).length ? shopBest(s) : s.menu.filter(m => !m.soldout)).slice(0, 2);
+    const st = s.open ? '<span class="st-open">🟢 เปิดอยู่</span>' : '<span class="st-close">🔴 ปิดอยู่</span>';
+    return `<button class="scard" data-id="${esc(s.id)}" onclick="openShop(this.dataset.id)">
+      ${cover ? `<div class="cv"><img src="${esc(cover)}" alt="${esc(s.name)}" loading="lazy" onerror="this.parentNode.remove()"><span class="st">${st}</span></div>` : ""}
+      <div class="sb">${logoHtml(s)}
+        <div style="flex:1;min-width:0"><div class="s-name">${esc(s.name)}</div>
+        <div class="s-meta">${cover ? "" : st + " · "}${esc(s.type)} · ${s.menu.length} เมนู</div></div>
+        <div class="go" style="color:var(--green);font-size:24px">›</div></div>
+      ${top.length ? `<div class="hot">${top.map(m => `<span>${shopBest(s).includes(m) ? "🔥 " : ""}${esc(m.name)} ${minPrice(m)}.-</span>`).join("")}</div>` : ""}
+    </button>`;
   }).join("");
 }
 const fKey = (m, o) => m + "|" + o;
-function openFood(id){
+let fNotes = {}; // v10.4: คำสั่งพิเศษรายเมนู {key: "ไม่ใส่ผัก"}
+// v10.1/10.4: กดร้าน → หน้าร้าน: รูปปก + โลโก้ + แถบหมวด + เมนูการ์ดรูป 2 คอลัมน์
+function openShop(id){
   const s = shops.find(x => x.id === id);
   if (!s) return;
-  if (!fShop || fShop.id !== id) fCart = {};
+  if (!fShop || fShop.id !== id) { fCart = {}; fNotes = {}; }
   fShop = s;
-  $("fTitle").textContent = (s.emoji || "🍽️") + " " + s.name;
-  $("fSub").textContent = s.open ? "แตะเมนูเพื่อใส่ แตะอีกครั้งเพิ่มจำนวน" : "🔴 ร้านปิดอยู่ตอนนี้ ดูเมนูได้ แต่ยังสั่งไม่ได้";
+  $("shopsBox").style.display = "none"; $("menuBox").style.display = "";
+  const cover = shopCover(s);
+  $("mBanner").innerHTML = cover ? `<div class="banner"><img src="${esc(cover)}" alt="" onerror="this.parentNode.remove()"></div>` : "";
+  $("mHead").classList.toggle("ov", !!cover);
+  $("mEm").outerHTML = logoHtml(s).replace('class="logo"', 'class="logo" id="mEm"');
+  $("mName").textContent = s.name;
+  $("mMeta").innerHTML = (s.open ? '<span class="st-open">🟢 เปิดอยู่</span>' : '<span class="st-close">🔴 ปิดอยู่ ดูเมนูได้ แต่ยังสั่งไม่ได้</span>') + " · " + esc(s.type);
+  drawMenu(); window.scrollTo(0, 0);
+}
+function backShops(keep){
+  $("shopsBox").style.display = ""; $("menuBox").style.display = "none";
+  if (!keep) window.scrollTo(0, 0);
+  drawFbar();
+}
+// เดาหมวดจากชื่อเมนู (ร้านไม่ต้องตั้งเอง) — หมวดแรกตามประเภทร้าน
+const CATS = [["🍜 ก๋วยเตี๋ยว", /เตี๋ยว|เกาเหลา|บะหมี่|ขนมจีน|ราดหน้า|ผัดไทย|มาม่า|เย็นตาโฟ|สุกี้/],
+  ["🥗 ส้มตำ/ยำ", /ตำ|ยำ|ลาบ|น้ำตก|ก้อย|ซุบ/],
+  ["🥤 เครื่องดื่ม", /ชา(?!ม)|กาแฟ|โกโก้|นม|โซดา|ปั่น|ลาเต้|อเมริกาโน|คาปู|มอคค่า|มัทฉะ|โค้ก|เป๊ปซี่|^น้ำ(?!ตก|ซุป|ใส|ข้น|พริก|จิ้ม)/],
+  ["🍛 ข้าว/กับข้าว", /ข้าว|กะเพรา|กระเพรา|ผัด|ทอด|แกง|ต้ม|ไข่|หมูกระทะ/]];
+function catOf(m, s){
+  const def = /เตี๋ยว/.test(s.type) ? CATS[0][0] : /น้ำ|กาแฟ/.test(s.type) ? CATS[2][0] : CATS[3][0];
+  if (/ต้มยำ/.test(m.name)) return def;
+  const c = CATS.find(x => x[1].test(m.name));
+  return c ? c[0] : "🍽️ อื่นๆ";
+}
+function drawMenu(){
+  const s = fShop; if (!s) return;
+  const best = shopBest(s).slice(0, 4);
+  const groups = {};
+  s.menu.forEach((m, i) => { const c = catOf(m, s); (groups[c] = groups[c] || []).push(i); });
+  const def = catOf({name: ""}, s);
+  const names = Object.keys(groups).sort((a, b) => (b === def) - (a === def) || CATS.findIndex(x => x[0] === a) - CATS.findIndex(x => x[0] === b));
+  const secs = [];
+  if (best.length) secs.push(["🔥 ขายดี", best.map(m => s.menu.indexOf(m))]);
+  if (names.length === 1) secs.push([best.length ? "📋 เมนูทั้งหมด" : "", groups[names[0]]]);
+  else names.forEach(n => secs.push([n, groups[n]]));
+  $("mCats").innerHTML = secs.length > 1 ? secs.map((x, k) => `<button class="${k ? "" : "on"}" onclick="goSec(${k})">${esc(x[0])}</button>`).join("") : "";
+  $("mCats").style.display = secs.length > 1 ? "" : "none";
+  $("mgrid").innerHTML = secs.map((x, k) => `${x[0] ? `<div class="sec" id="sec${k}">${esc(x[0])}</div>` : `<div id="sec${k}"></div>`}
+    <div class="grid">${x[1].map(i => menuCard(s, i, best.includes(s.menu[i]))).join("")}</div>`).join("") || `<div class="empty">ร้านนี้ยังไม่มีเมนู</div>`;
+  drawFbar();
+}
+function menuCard(s, i, hot){
+  const m = s.menu[i];
+  const pic = m.image ? `<div class="pic"><img src="${esc(m.image)}" alt="${esc(m.name)}" loading="lazy" onerror="this.parentNode.remove()"></div>` : "";
+  const price = m.opts.length > 1 ? "เริ่ม " + minPrice(m) : esc(m.opts[0].price);
+  const ctrl = (m.soldout || !s.open) ? `<button class="add sm" disabled>${m.soldout ? "หมดแล้ว" : "ร้านปิด"}</button>` :
+    m.opts.map((o, j) => {
+      const n = fCart[fKey(m.name, o.label)] || 0;
+      return n === 0
+        ? `<button class="add sm" onclick="fAdd(${i},${j},1)">➕ เพิ่ม${o.label ? " " + esc(o.label) : ""}<small>${esc(o.price)} บาท</small></button>`
+        : `<div class="optrow"><div class="ol">${o.label ? esc(o.label) + " · " : ""}${esc(o.price)} บาท</div>
+             <div class="step"><button class="btn-r minus" onclick="fAdd(${i},${j},-1)">−</button>
+             <span class="qty">${n}</span>
+             <button class="btn-r" onclick="fAdd(${i},${j},1)">+</button></div></div>`;
+    }).join("");
+  return `<div class="card ${m.soldout ? "out" : ""}">
+    <button class="tap" onclick="openItem(${i})">${pic}
+      <div class="info" style="padding-bottom:0"><div class="name">${esc(m.name)}${hot ? '<span class="star">ขายดี</span>' : ""}</div>
+      <div class="price">${price} <small>บาท</small></div></div></button>
+    <div class="info" style="padding-top:0">${ctrl}</div></div>`;
+}
+function goSec(k){
+  const el = $("sec" + k); if (!el) return;
+  const off = $("tabs").offsetHeight + document.querySelector("header").offsetHeight + $("mCats").offsetHeight + 6;
+  window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth"});
+  [...$("mCats").children].forEach((b, j) => b.classList.toggle("on", j === k));
+}
+window.addEventListener("scroll", () => { // ไฮไลต์หมวดที่กำลังดูอยู่
+  if (!fShop || $("menuBox").style.display === "none" || $("mCats").style.display === "none") return;
+  const off = $("tabs").offsetHeight + document.querySelector("header").offsetHeight + $("mCats").offsetHeight + 20;
+  let cur = 0; [...$("mCats").children].forEach((b, k) => { const el = $("sec" + k); if (el && el.getBoundingClientRect().top - off <= 0) cur = k; });
+  [...$("mCats").children].forEach((b, j) => b.classList.toggle("on", j === cur));
+}, {passive: true});
+
+/* ===== v10.4: หน้ารายละเอียดเมนู (รูปใหญ่ + เลือกธรรมดา/พิเศษ + คำสั่งพิเศษ + จำนวน) ===== */
+let iM = -1, iO = 0, iN = 1;
+function noteChips(){
+  return /น้ำ|กาแฟ/.test(fShop.type) ? ["หวานน้อย", "หวานปกติ", "หวานมาก"]
+    : /เตี๋ยว/.test(fShop.type) ? ["ไม่ใส่ผัก", "ไม่ใส่ถั่วงอก", "เผ็ดน้อย", "เผ็ดมาก", "เส้นเล็ก", "เส้นใหญ่", "หมี่ขาว"]
+    : ["ไม่ใส่ผัก", "เผ็ดน้อย", "เผ็ดมาก", "ไข่ดาวไม่สุก", "ไข่ดาวสุก", "แยกข้าว"];
+}
+function openItem(i){
+  const m = fShop.menu[i]; if (!m) return;
+  iM = i; iO = 0; iN = 1;
+  $("iPhoto").innerHTML = m.image ? `<img class="i-photo" src="${esc(m.image.replace("sz=w600", "sz=w1000"))}" alt="" onerror="this.remove()">` : "";
+  $("iName").innerHTML = esc(m.name) + (shopBest(fShop).includes(m) ? '<span class="star">ขายดี</span>' : "");
+  $("iSub").textContent = fShop.name + (m.soldout ? " · หมดแล้ว" : !fShop.open ? " · ร้านปิดอยู่" : "");
+  $("iNote").value = "";
+  $("iChips").innerHTML = noteChips().map(c => `<button data-c="${esc(c)}" onclick="iChip(this.dataset.c)">+ ${esc(c)}</button>`).join("");
+  drawItem();
+  $("iBg").classList.add("show"); $("iSheet").classList.add("show");
+}
+function drawItem(){
+  const m = fShop.menu[iM], o = m.opts[iO];
+  $("iOptBox").style.display = m.opts.length > 1 ? "" : "none";
+  $("iOpts").innerHTML = m.opts.map((x, j) => `<button class="${j === iO ? "on" : ""}" onclick="iO=${j};drawItem()">${esc(x.label || "ปกติ")} ${esc(x.price)} บาท</button>`).join("");
+  $("iQty").textContent = iN;
+  const can = !m.soldout && fShop.open;
+  $("iBtn").disabled = !can;
+  $("iBtn").textContent = can ? "➕ เพิ่ม " + iN + " · " + baht(o.price * iN) : (m.soldout ? "หมดแล้ว" : "ร้านปิดอยู่");
+}
+function iStep(d){ iN = Math.max(1, Math.min(50, iN + d)); drawItem(); }
+function iChip(c){ const n = $("iNote"), v = n.value.trim(); n.value = v ? v + " " + c : c; }
+function closeItem(){ $("iBg").classList.remove("show"); $("iSheet").classList.remove("show"); }
+function iAdd(){
+  const m = fShop.menu[iM], o = m.opts[iO], k = fKey(m.name, o.label);
+  fCart[k] = Math.min(50, (fCart[k] || 0) + iN);
+  const note = $("iNote").value.trim();
+  if (note) fNotes[k] = fNotes[k] ? fNotes[k] + " " + note : note;
+  closeItem(); drawMenu();
+  snack("➕ เพิ่ม " + m.name + (o.label ? " (" + o.label + ")" : "") + " × " + iN + " แล้ว");
+}
+function drawFbar(){
+  const show = tab === "food" && fShop && $("menuBox").style.display !== "none" && fTotal().n > 0;
+  $("fbar").classList.toggle("show", !!show);
+  if (show){ const t = fTotal(); $("fbarCount").textContent = "🧾 สั่ง " + t.n + " รายการ"; $("fbarTotal").textContent = baht(t.money); }
+}
+// แผ่นสรุปก่อนสั่ง: รายการ + ใส่ห่อ/กินที่ร้าน + เวลาถึงร้าน
+function openFood(){
+  if (!fShop || !fTotal().n) return;
+  $("fTitle").textContent = "🧾 สั่ง " + fShop.name;
   $("fPhoneBox").style.display = "none";
   drawFood();
   $("fBg").classList.add("show"); $("fSheet").classList.add("show");
 }
-function closeFood(){ $("fBg").classList.remove("show"); $("fSheet").classList.remove("show"); }
+function closeFood(){ $("fBg").classList.remove("show"); $("fSheet").classList.remove("show"); drawMenu(); }
 function drawFood(){
-  const s = fShop;
-  $("fMenu").innerHTML = s.menu.map((m, i) => `<div class="mitem">
-      <div class="m-name ${m.soldout ? "out" : ""}">${esc(m.name)}${m.soldout ? " (หมด)" : ""}</div>
-      ${m.soldout || !s.open ? `<div class="hint">${m.opts.map(o => (o.label ? esc(o.label) + " " : "") + esc(o.price) + " บาท").join(" · ")}</div>` :
-      `<div class="opts">${m.opts.map((o, j) => {
-        const n = fCart[fKey(m.name, o.label)] || 0;
-        return `<button class="opt ${n ? "on" : ""}" onclick="fAdd(${i},${j},1)">${o.label ? esc(o.label) + " " : ""}${esc(o.price)} บาท${n ? `<span class="n">${n}</span><span class="minus" onclick="event.stopPropagation();fAdd(${i},${j},-1)">−</span>` : ""}</button>`;
-      }).join("")}</div>`}
-    </div>`).join("");
   const t = fTotal();
+  $("fMenu").innerHTML = Object.keys(fCart).map(k => {
+    const [mn, ol] = k.split("|");
+    const m = fShop.menu.find(x => x.name === mn), o = m && m.opts.find(x => x.label === ol);
+    if (!o) return "";
+    return `<div class="fsum"><span>${esc(mn)}${ol ? " (" + esc(ol) + ")" : ""} × ${fCart[k]}${fNotes[k] ? `<br><span class="fs-note">📝 ${esc(fNotes[k])}</span>` : ""}</span><span>${baht(o.price * fCart[k])}</span></div>`;
+  }).join("");
+  $("fTotalTxt").textContent = baht(t.money);
   $("fOrder").style.display = t.n ? "block" : "none";
   $("fMode").innerHTML = ["ใส่ห่อ", "กินที่ร้าน"].map(x =>
     `<button class="${x === fMode ? "on" : ""}" onclick="fMode='${x}';drawFood()">${x === "ใส่ห่อ" ? "🥡 ใส่ห่อกลับบ้าน" : "🍽️ กินที่ร้าน"}</button>`).join("");
   $("fTime").innerHTML = ["อีก 10 นาที", "อีก 15 นาที", "อีก 30 นาที", "อีก 1 ชม."].map(x =>
     `<button class="${x === fTime ? "on" : ""}" onclick="fTime='${x}';drawFood()">${x}</button>`).join("");
-  $("fBtn").textContent = "สั่งเลย · " + t.n + " รายการ · " + baht(t.money);
+  $("fBtn").textContent = "ยืนยันสั่ง · " + baht(t.money);
+  // v10.2: ปุ่มคำสั่งพิเศษตามประเภทร้าน
+  const chips = noteChips(); // v10.4
+  $("fChips").innerHTML = chips.map(c => `<button data-c="${esc(c)}" onclick="addNote(this.dataset.c)">+ ${esc(c)}</button>`).join("");
+}
+function addNote(c){
+  const n = $("fNote"), v = n.value.trim();
+  n.value = v ? v + " " + c : c;
 }
 function fAdd(i, j, d){
   const m = fShop.menu[i], o = m.opts[j], k = fKey(m.name, o.label);
   const n = Math.max(0, Math.min(50, (fCart[k] || 0) + d));
-  if (n) fCart[k] = n; else delete fCart[k];
-  drawFood();
+  if (n) fCart[k] = n; else { delete fCart[k]; delete fNotes[k]; }
+  drawMenu();
 }
 function fTotal(){
   let n = 0, money = 0;
@@ -525,33 +817,233 @@ function fTotal(){
   }
   return {n, money};
 }
+// v10.4: รวมคำสั่งพิเศษรายเมนู + ช่องฝากบอกรวม (ร้านเห็นในข้อความเดียว)
+function allNote(){
+  const per = Object.keys(fNotes).filter(k => fCart[k]).map(k => { const [mn, ol] = k.split("|"); return mn + (ol ? " (" + ol + ")" : "") + ": " + fNotes[k]; });
+  return per.concat($("fNote").value.trim() ? [$("fNote").value.trim()] : []).join(" / ").slice(0, 200);
+}
 async function sendFood(){
   if (!fTotal().n) return;
   if (LIFF_ID && window.liff && !liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
-  const btn = $("fBtn"); btn.disabled = true; btn.textContent = "กำลังส่ง...";
+  const btn = $("fBtn"); busy(btn, true);
   const body = {
     action: "foodorder", shop: fShop.id,
     idToken: (LIFF_ID && window.liff) ? liff.getIDToken() : "",
-    phone: $("fPhone").value.trim(), note: $("fNote").value.trim(), mode: fMode, time: fTime,
+    phone: $("fPhone").value.trim(), note: allNote(), mode: fMode, time: fTime,
     items: Object.keys(fCart).map(k => { const [menu, opt] = k.split("|"); return {menu, opt, qty: fCart[k]}; })
   };
+  let res = null;
   try{
     if (API_URL){
       const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(body)});
-      const res = await r.json();
+      res = await r.json();
       if (res.needPhone){
         $("fPhoneBox").style.display = "block"; $("fPhoneMsg").textContent = res.message; $("fPhone").focus();
-        btn.disabled = false; drawFood(); return;
+        busy(btn, false); drawFood(); return;
       }
       if (!res.ok) throw new Error(res.message || "ส่งไม่สำเร็จ");
     }
-    closeFood(); fCart = {}; $("fNote").value = "";
-    $("toastMsg").textContent = "ส่งออเดอร์ให้ " + fShop.name + " แล้ว เมื่อร้านกดรับ จะมีข้อความแจ้งในแชทไลน์ครับ";
+    const t0 = fTotal();
+    const lines = Object.keys(fCart).map(k => { const [mn, ol] = k.split("|"); return "• " + mn + (ol ? " (" + ol + ")" : "") + " × " + fCart[k]; });
+    const fid = (API_URL && res && res.id) ? res.id : "";
+    await notifyChat("🧾 สั่งอาหารแล้ว " + fid + " · " + fShop.name + "\n" + lines.join("\n") + "\nรวม " + baht(t0.money) +
+      " · " + (fMode === "ใส่ห่อ" ? "🥡 ใส่ห่อ" : "🍽️ กินที่ร้าน") + " · ถึงร้าน" + fTime +
+      (allNote() ? "\n📝 " + allNote() : ""), fid); // v10.2
+    fCart = {}; fNotes = {}; closeFood(); $("fNote").value = "";
+    $("toastMsg").textContent = "ส่งออเดอร์ให้ " + fShop.name + " แล้ว ⏳ รอร้านกดรับ ดูข้อความยืนยันในแชทไลน์ได้เลยครับ";
     toastFood = true; $("toast").classList.add("show");
   }catch(e){
     alert("สั่งไม่สำเร็จ: " + e.message);
   }
-  btn.disabled = false; drawFood();
+  busy(btn, false); drawFood();
+}
+
+/* ===== v10.4: ลิงก์จากการ์ดที่แชร์ (?item=R12&n=มะนาว / ?shop=S1 / ?tab=orders) ===== */
+const LIFF_URL = "https://liff.line.me/" + LIFF_ID;
+const DEEP = (() => {
+  const q = new URLSearchParams(location.search);
+  const st = q.get("liff.state") || "", i = st.indexOf("?");
+  const q2 = new URLSearchParams(i >= 0 ? st.slice(i + 1) : "");
+  const g = k => q.get(k) || q2.get(k) || "";
+  return {item: g("item"), n: g("n"), shop: g("shop"), tab: g("tab")};
+})();
+function applyDeep(){
+  if (DEEP.tab === "orders") return openMy();
+  if (DEEP.shop){
+    setTab("food");
+    if (shops.some(s => s.id === DEEP.shop)) openShop(DEEP.shop); else snack("ไม่พบร้านนี้แล้ว ดูร้านอื่นได้เลยครับ");
+    return;
+  }
+  if (DEEP.item || DEEP.n){
+    setTab("sell");
+    let p = products.find(x => x.id === DEEP.item && (!DEEP.n || x.name === DEEP.n));
+    if (!p && DEEP.n) p = products.find(x => x.name === DEEP.n);
+    if (p) return focusCard(p.id);
+    if (DEEP.n){ $("q").value = DEEP.n; draw(); drawWant(); drawShops(); }
+    snack("ตอนนี้ " + (DEEP.n || "สินค้านี้") + " ขายหมดแล้วครับ ดูของอื่นได้เลย");
+  }
+}
+function focusCard(id){
+  const el = $("c-" + id); if (!el) return;
+  setTimeout(() => {
+    el.scrollIntoView({behavior: "smooth", block: "center"});
+    el.classList.add("hl"); setTimeout(() => el.classList.remove("hl"), 3500);
+  }, 200);
+}
+let snackT = 0;
+function snack(t){ const s = $("snack"); s.textContent = t; s.classList.add("show"); clearTimeout(snackT); snackT = setTimeout(() => s.classList.remove("show"), 3500); }
+
+/* ===== v10.4: แชร์ให้เพื่อน / กลุ่มไลน์ (คนแชร์เป็นคนส่งเอง ไม่ใช้โควตาข้อความของ OA) ===== */
+const MARKET = "ตลาดกลางบ้านบุ่งแก้ว";
+const G = "#2e7d32";
+function heroOf(img, emoji, link){
+  if (img) return {type:"image", url: img, size:"full", aspectRatio:"4:3", aspectMode:"cover", action:{type:"uri", uri: link}};
+  return {type:"box", layout:"vertical", backgroundColor:"#e8f5e9", paddingAll:"20px",
+    contents:[{type:"text", text: emoji || "🧺", size:"5xl", align:"center"}]};
+}
+function bubble(img, emoji, rows, btnLabel, link){
+  return {type:"bubble", hero: heroOf(img, emoji, link),
+    body:{type:"box", layout:"vertical", spacing:"sm", contents:
+      [{type:"text", text:"🌿 " + MARKET, size:"xs", color: G, weight:"bold"}].concat(rows)},
+    footer:{type:"box", layout:"vertical", contents:[
+      {type:"button", style:"primary", color: G, height:"md", action:{type:"uri", label: btnLabel.slice(0, 40), uri: link}}]}};
+}
+const T = (text, o) => Object.assign({type:"text", text: String(text).slice(0, 300) || " ", wrap:true}, o || {});
+
+function shareProduct(id){
+  const p = products.find(x => x.id === id); if (!p) return;
+  const link = LIFF_URL + "?item=" + encodeURIComponent(p.id) + "&n=" + encodeURIComponent(p.name);
+  const rows = [
+    T(p.name, {size:"xl", weight:"bold"}),
+    T(p.price + " บาท / " + p.unit, {size:"lg", weight:"bold", color: G}),
+    T("👤 " + who(p) + (p.owner ? " · ขายแทน " + p.owner : ""), {size:"sm", color:"#555555"})
+  ];
+  if (p.origin) rows.push(T("🌳 จากสวน" + p.origin.owner + " " + p.origin.trees + " ต้น", {size:"sm", color:"#555555"}));
+  rows.push(T("เหลือ " + p.stock + " " + p.unit + " · ของสดจากเพื่อนบ้าน", {size:"xs", color:"#888888"}));
+  share({type:"flex", altText: ("🌿 ขาย " + p.name + " " + p.price + " บาท/" + p.unit + " · " + MARKET).slice(0, 400),
+    contents: bubble(p.image, p.emoji, rows, "🛒 ดูในตลาดบุ่งแก้ว", link)},
+    "🌿 " + MARKET + "\nขาย " + p.name + " " + p.price + " บาท/" + p.unit + " (" + who(p) + ")\nดู/สั่งได้ที่ " + link);
+}
+function shareShop(){
+  const s = fShop; if (!s) return;
+  const link = LIFF_URL + "?shop=" + encodeURIComponent(s.id);
+  const menu = s.menu.filter(m => !m.soldout).slice(0, 5);
+  const rows = [T((s.emoji || "🍽️") + " " + s.name, {size:"xl", weight:"bold"}),
+    T(s.type + " · " + (s.open ? "🟢 เปิดอยู่" : "🔴 ตอนนี้ปิด"), {size:"sm", color:"#555555"}),
+    {type:"separator", margin:"md"}]
+    .concat(menu.map(m => ({type:"box", layout:"horizontal", margin:"sm", contents:[
+      T(m.name, {size:"md", flex:5}), T((m.opts.length > 1 ? "เริ่ม " : "") + Math.min(...m.opts.map(o => o.price)) + " บาท", {size:"md", align:"end", color: G, weight:"bold", flex:3})]})));
+  rows.push(T("สั่งก่อน ไปถึงได้เลย ไม่ต้องรอ", {size:"xs", color:"#888888", margin:"md"}));
+  const img = (s.menu.find(m => m.image) || {}).image;
+  share({type:"flex", altText: ((s.emoji || "🍽️") + " " + s.name + " · สั่งผ่าน" + MARKET).slice(0, 400),
+    contents: bubble(img, s.emoji, rows, "🍜 ดูเมนู สั่งเลย", link)},
+    (s.emoji || "🍽️") + " " + s.name + "\n" + menu.map(m => m.name + " " + Math.min(...m.opts.map(o => o.price))).join(" · ") + "\nสั่งได้ที่ " + link);
+}
+function shareMarket(){
+  const top = products.slice(0, 4);
+  const rows = [T("ของสดจากเพื่อนบ้าน ซื้อขายกันเองในหมู่บ้าน", {size:"md", weight:"bold"}),
+    T("🛒 มีของขาย " + products.length + " รายการ" + (shops.length ? " · 🍜 ร้านอาหาร " + shops.length + " ร้าน" : ""), {size:"sm", color:"#555555"})]
+    .concat(top.map(p => T("• " + p.name + " " + p.price + " บาท/" + p.unit, {size:"sm"})));
+  const img = (products.find(p => p.image) || {}).image;
+  share({type:"flex", altText: "🌿 " + MARKET + " ของสดจากเพื่อนบ้าน",
+    contents: bubble(img, "🌿", rows, "🛒 เปิดตลาดบุ่งแก้ว", LIFF_URL)},
+    "🌿 " + MARKET + "\nของสดจากเพื่อนบ้าน ซื้อขายกันเองในหมู่บ้าน\nเปิดดูได้ที่ " + LIFF_URL);
+}
+async function share(msg, text){
+  try{
+    if (!(LIFF_ID && window.liff)) throw new Error("no liff");
+    if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
+    if (!liff.isApiAvailable("shareTargetPicker")) throw new Error("not available");
+    const r = await liff.shareTargetPicker([msg], {isMultiple: true});
+    if (r) snack("📤 แชร์แล้ว ขอบคุณที่ช่วยบอกต่อครับ");
+  }catch(e){
+    console.log("share", e);
+    // แชร์การ์ดไม่ได้ (เช่น ยังไม่ได้เปิดสิทธิ์ใน LINE Developers) → แชร์เป็นข้อความ + ลิงก์แทน
+    const url = "https://line.me/R/share?text=" + encodeURIComponent(text);
+    if (window.liff && liff.isInClient && liff.isInClient()) liff.openWindow({url, external:false}); else location.href = url;
+  }
+}
+
+/* ===== v10.4: ออเดอร์ของฉัน ===== */
+let myOrders = [];
+async function fetchMy(){
+  const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"},
+    body: JSON.stringify({action:"myorders", idToken: liff.getIDToken()})});
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.message || "โหลดไม่สำเร็จ");
+  myOrders = Array.isArray(j.orders) ? j.orders : [];
+  const wait = myOrders.filter(o => o.status === "รอร้านรับ").length;
+  $("myCount").textContent = wait; $("myCount").style.display = wait ? "" : "none";
+}
+async function loadMyCount(){
+  try{ if (LIFF_ID && window.liff && liff.isLoggedIn() && liff.getIDToken()) await fetchMy(); }catch(e){}
+}
+async function openMy(){
+  if (LIFF_ID && window.liff){
+    try{ if (!liff.isLoggedIn()) { liff.login({redirectUri: location.origin + location.pathname + "?tab=orders"}); return; } }catch(e){}
+  }
+  $("myBg").classList.add("show"); $("mySheet").classList.add("show");
+  $("myList").innerHTML = LOADING;
+  if (!API_URL){
+    myOrders = [
+      {kind:"food", id:"F12", shop:"ก๋วยเตี๋ยวป้าแดง", shopId:"S1", lines:["ก๋วยเตี๋ยวหมู (พิเศษ) × 2 = 100 บาท"], total:100, status:"รอร้านรับ", appt:"🥡 ใส่ห่อ · ถึงร้าน อีก 15 นาที", ago:"เมื่อสักครู่"},
+      {kind:"produce", id:"7", shop:"ป้าแดง", lines:["มะนาว × 10 ลูก"], total:50, status:"รับแล้ว", appt:"📍 หน้าวัด · 🕐 เย็นนี้", ago:"3 ชม.ที่แล้ว", item:"R3", name:"มะนาว", qty:10},
+      {kind:"food", id:"F9", shop:"น้ำหวานหน้าวัด", shopId:"S2", lines:["ชาเย็น × 1 = 20 บาท"], total:20, status:"เสร็จแล้ว", appt:"🥡 ใส่ห่อ · ถึงร้าน อีก 10 นาที", ago:"1 วันที่แล้ว"},
+      {kind:"produce", id:"5", shop:"ลุงบุญ", lines:["ข้าวเหนียว × 5 กก."], total:175, status:"ไม่รับ", appt:"", ago:"2 วันที่แล้ว", name:"ข้าวเหนียว", qty:5}
+    ];
+  } else {
+    try{ await fetchMy(); }
+    catch(e){ $("myList").innerHTML = `<div class="empty">${esc(e.message)}<br>ปิดแล้วเปิดหน้าตลาดใหม่อีกครั้ง</div>`; return; }
+  }
+  drawMy();
+}
+function closeMy(){ $("myBg").classList.remove("show"); $("mySheet").classList.remove("show"); }
+function drawMy(){
+  const label = o => {
+    const w = o.kind === "food" ? "ร้าน" : "คนขาย";
+    if (o.status === "รับแล้ว") return `<span class="pill ok">✅ ${w}รับแล้ว</span>`;
+    if (o.status === "เสร็จแล้ว") return `<span class="pill done">🔔 เสร็จแล้ว มารับได้</span>`;
+    if (o.status === "ไม่รับ") return `<span class="pill no">❌ ${w}ไม่รับ</span>`;
+    return `<span class="pill wait">⏳ รอ${w}รับ</span>`;
+  };
+  $("myList").innerHTML = myOrders.map((o, i) => `<div class="ord">
+      <div class="o-top"><div class="o-shop">${o.kind === "food" ? "🍜" : "👤"} ${esc(o.shop)}</div>${label(o)}</div>
+      <div class="o-items">${o.lines.map(l => "• " + esc(l)).join("<br>")}</div>
+      ${o.appt && o.status !== "ไม่รับ" ? `<div class="o-meta">${esc(o.appt)}</div>` : ""}
+      <div class="o-foot">รวม <b>${esc(o.total)} บาท</b> · ${esc(o.ago)} · รหัส ${esc(o.id)}</div>
+      <button class="again" onclick="reorder(${i})">🔁 สั่งเพิ่ม</button>
+    </div>`).join("") ||
+    `<div class="empty">ยังไม่มีออเดอร์ครับ<br>เลือกของในตลาด แล้วกดสั่งได้เลย</div>`;
+}
+function reorder(i){
+  const o = myOrders[i]; if (!o) return;
+  closeMy();
+  if (o.kind === "food"){
+    const s = shops.find(x => x.id === o.shopId);
+    if (!s){ setTab("food"); return snack("ตอนนี้ไม่พบร้าน " + o.shop + " แล้วครับ"); }
+    setTab("food"); openShop(s.id);
+    const cart2 = {}; let miss = 0;
+    o.lines.forEach(l => {
+      const m = l.match(/^(.*?)(?: \(([^()]*)\))? × (\d+)/);
+      if (!m) return;
+      const tries = [[m[1], m[2] || ""], [m[2] ? m[1] + " (" + m[2] + ")" : m[1], ""]];
+      const hit = tries.find(([mn, ol]) => { const mi = s.menu.find(x => x.name === mn); return mi && !mi.soldout && mi.opts.some(x => x.label === ol); });
+      if (hit) cart2[fKey(hit[0], hit[1])] = parseInt(m[3], 10); else miss++;
+    });
+    fCart = cart2; drawMenu();
+    if (!s.open) return snack(s.name + " ปิดอยู่ตอนนี้ครับ");
+    if (miss) snack("บางเมนูหมดแล้ว เลือกเพิ่มได้เลยครับ");
+    if (fTotal().n) openFood();
+    return;
+  }
+  setTab("sell");
+  let p = products.find(x => x.id === o.item && x.name === o.name) || products.find(x => x.name === o.name && (x.seller === o.shop || who(x) === o.shop)) || products.find(x => x.name === o.name);
+  if (!p || p.stock <= 0){
+    $("q").value = o.name || ""; draw(); drawWant(); drawShops();
+    return snack("ตอนนี้ " + (o.name || "สินค้านี้") + " ของ" + o.shop + " หมดแล้วครับ");
+  }
+  cart[p.id] = Math.max(1, Math.min(p.stock, Number(o.qty) || 1));
+  draw(); openCart();
 }
 
 $("q").addEventListener("input", () => { draw(); drawWant(); drawShops(); });
