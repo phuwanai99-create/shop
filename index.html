@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- เวอร์ชัน 10.18.15 — 2026-12-08 (index.html หน้าร้าน) — 10.18.15: บัตรยืนยันตัวตน LINE หมดอายุ (เปิดหน้าตลาดค้างนาน) → ขอบัตรใหม่ให้เอง ตะกร้าไม่หาย ไม่ต้องปิด LINE เปิดใหม่ — 10.18.14: ความปลอดภัย กันโค้ดแปลกปลอมที่แฝงมากับชื่อ/หน่วย/ชื่อสวน (ใส่ตัวกัน esc ทุกจุดที่เหลือ) — 10.18.13: เปิดหน้าตลาด → แจ้งหลังบ้านจดเวลาเข้าล่าสุด (ใช้คู่กับ Seen 12.3 + Orders 11.9.3) — 10.18.12: ปุ่มซื้อใช้คำว่า "ซื้อ" (แบบ Shopee) — 10.18.11: ปุ่ม "ใส่ตะกร้า" เปลี่ยนเป็น "เอาอันนี้" (ภาษาชาวบ้าน) · ปุ่มเคยขาย อยากได้อีก = ส้มอ่อน, ลงขายอีก = ฟ้าอ่อน — 10.18.10: ใช้คำว่า "มี 20 ลูก" แทน "เหลือ 20 ลูก" (ภาษาที่คนอีสานใช้ถาม "มีบักนาวขายบ่") — 10.18.9: อัปเดตอัตโนมัติ เปิดหน้าแล้วเช็กไฟล์ล่าสุดบน GitHub ถ้าใหม่กว่า โหลดใหม่ให้เอง (ไม่ต้องล้างแคช LINE) — 10.18.8: ตัวเลขจำนวนที่เหลือ ใหญ่ขึ้น (21px หนา) — 10.18.7: ปุ่ม ลงขายอีก / อยากได้อีก (การ์ดเคยขาย) เป็นแคปซูลเขียวอ่อน + วงกลมเขียว + ขาว แบบเดียวกับใส่ตะกร้า — 10.18.6: การ์ดหมดแล้วของตัวเอง ปุ่มเป็น "➕ ลงขายอีก" (เปิดฟอร์มในหน้าเดิม ชื่อ/หน่วย/ราคาเดิมใส่ให้) คนอื่นยังเห็น "🔔 อยากได้อีก" — 10.18.5: การ์ดสินค้าเรียงใหม่ รูป → ขาย+ชื่อของ → ราคา → เหลือกี่ → (เส้นคั่น) คนขาย ถูกใจ จากสวน เวลาลงขาย — 10.18.4: ราคา + จำนวนที่เหลือ ตัวใหญ่ขึ้น · การ์ดบอกวัน-เวลาที่ลงขาย "ลงเมื่อ วันนี้ 19:55" (ต้องแก้ Code 1 บรรทัดให้ส่งเวลามา) — 10.18.3: ของที่ตัวเองลงขาย ไม่มีปุ่มใส่ตะกร้า (ขึ้นป้าย "ของคุณเอง") · ปุ่มใส่ตะกร้าแบบเดียวกับปุ่มลงขาย (แคปซูลเขียวอ่อน + วงกลมเขียว + ขาว) — 10.18.2: ปุ่มลงขายเล็กลง พื้นเขียวอ่อน + วงกลมเขียวเครื่องหมาย + สีขาว (แท็บต้องส่งเด่นกว่า) · อยากได้ของตัวเอง กด 🗑 ไม่เอาแล้ว ได้ · ฉันมีของนี้ แต่เขาสั่งจากเราไว้แล้ว → บอกรหัส + ปุ่มตกลงขาย/ไม่ขาย (ใช้คู่กับ ShopChat 12.1.1 + WebSell 12.1.1) — 10.18.1: ลงขายสำเร็จ → พาไปหน้าร้านของตัวเอง (มีขายตอนนี้) เห็นของที่เพิ่งลงทันที มีกรอบเขียวกระพริบ — 10.18: ขายจบในหน้าตลาด (ใช้คู่กับ WebSell 12.1 + Orders 11.9.2): ปุ่ม ➕ ลงขาย มุมขวาบนของออเดอร์ของฉัน (เหนือแท็บ 📦 ต้องส่ง) + คนยังไม่เคยขายเห็น "➕ ลงขายของชิ้นแรก" ในแท็บต้องส่ง (ใส่รูปได้ · มีปุ่ม "ในตลาดตอนนี้" กดแล้วใส่ชื่อ/หน่วย/ราคาให้ ขายตามคนอื่นได้ง่าย · ไม่ใส่ปุ่มบนการ์ดสินค้า กันรก), แท็บต้องส่ง กด ✅ ตกลงขาย / ❌ ไม่ขาย / 📍 นัดเลย ในหน้าเดิม, 🔔 อยากได้อีก บันทึกในหน้าเดิม — 10.17: กด "📦 ฉันมีของนี้" ทำจบในหน้าตลาด (ไม่เด้งไปแชท): จำนวนใส่ให้แล้วตามที่เขาอยากได้ เลือกราคา กด ✅ ขายให้เขา (ใช้คู่กับ ShopChat 12.0.4 + Orders 11.9.1) — 10.16: กล่องสรุปเดือนนี้ สลับข้าง ซ้าย 🛒 ซื้อไป (ตรงกับแท็บที่ฉันซื้อ) ขวา 💰 ขายได้ (ตรงกับแท็บต้องส่ง) ใช้คู่กับชุด v12.0 — 10.15.3: แท็บ "🛒 ที่ฉันสั่ง" เปลี่ยนชื่อเป็น "🛒 ที่ฉันซื้อ" (อ่านง่ายกว่า) — 10.15.2: ออเดอร์ของฉัน แท็บ 🛒 ที่ฉันสั่ง / 📦 ต้องส่ง อยู่บนสุด กล่องสรุปเดือนนี้ (ขายได้/ซื้อไป) ย้ายไปไว้ล่างสุด — 10.15.1: กดปุ่มย้อนกลับของมือถือ = ถอยทีละขั้น (ปิดหน้าต่าง/กลับแท็บมีขาย) ไม่เด้งกลับแชทบอท — 10.15: ของหมดแล้วไม่หายไป เป็นการ์ดสีเทา "หมดแล้ว" ท้ายแท็บมีขาย 7 วัน + แตะชื่อ/รูปคนขาย = หน้าร้านคนขาย (มีขายตอนนี้ + เคยขาย) + ค้นหาชื่อคนขายเห็นของที่หมดแล้วด้วย + ปุ่ม 🔔 อยากได้อีก + ลิงก์ ?seller= (ปุ่ม 👀 ดูของฉันในตลาด) ใช้คู่กับชุด v11.9 — 10.14: ออเดอร์ของฉัน มีกล่อง "📊 สรุปเดือนนี้" ขายได้ ฿ / ซื้อไป ฿ (นับเฉพาะที่คนขายกดส่งแล้ว ได้เงินแล้ว) ใช้คู่กับ Orders 11.7 — 10.13: เปิดเร็วขึ้น (โชว์ของที่มือถือจำไว้ทันที แล้วอัปเดตเบื้องหลัง + ถามหลังบ้านครั้งเดียว ใช้คู่กับ Code 11.6) + หมวดเรียงใหม่ (ผัก ผลไม้ ไก่ ปลา เครื่องปรุง ข้าว อื่นๆ) + รูปโปรไฟล์อีกฝ่ายในการ์ดออเดอร์ — 10.12.1: ท้ายหน้ามีบรรทัดเดียว "พัฒนาโดย AGKO เทคโนโลยี เพื่อคนบุ่งแก้ว" (ไม่มีลิงก์) — 10.11: ออเดอร์ของฉัน ทั้ง 2 แท็บ ออเดอร์ที่ยังไม่จบอยู่บนสุด ส่วนที่จบแล้ว (ได้รับของแล้ว / หมดเวลา / ไม่รับ / ส่งแล้ว) พับรวมเป็นแถบ "จบแล้ว (N)" แตะเพื่อดู — 10.10: ออเดอร์ของฉัน มี 2 แท็บ "🛒 ที่ฉันสั่ง" / "📦 ต้องส่ง" (คนขายเห็นว่าต้องไปส่งใคร อะไร เท่าไหร่ ที่ไหน เมื่อไหร่ + ปุ่ม ✅ ส่งแล้ว ได้เงินแล้ว) + คนซื้อกด 👍 ถูกใจคนขาย + ใต้ชื่อคนขายขึ้น "👍 12 · ส่งแล้ว 40 ครั้ง" ใช้คู่กับ Code 11.5 + Orders 11.5 — 10.9.2: แท็บอยากได้ไม่งง (ของตัวเองขึ้นป้าย "ของคุณ · รอคนขาย" ไม่มีปุ่ม, ปุ่ม "📦 ฉันมีของนี้" + คำอธิบายบนแท็บ) ใช้คู่กับ Code 11.4.1 — 10.9.1: หน้าดูที่มา มีปุ่ม + − ย่อขยายแผนที่ และปุ่ม "🗺 เปิดใน Google Maps" (เปิดแค่พื้นที่คร่าวๆ ไม่ปักหมุดบ้าน) — 10.9 เพิ่ม: กรอบ "🌱 จากสวน... ดูที่มา" สำหรับสวนผักปลูกหมุนเวียน (ไฟล์ Garden) · 10.8: การ์ดที่แชร์มีป้าย "ขาย" หน้าชื่อสินค้า · 10.7: ชื่อคนขายยาวแสดงได้ 2 บรรทัด (ไม่ตัดเป็น ...) + ออเดอร์ค้างเกิน 24 ชม. ขึ้น ⌛ หมดเวลา — 10.6 เพิ่ม: ชื่อในตลาด + รูปโปรไฟล์คนขาย (วงกลมเล็ก) + "ขายแทน ..." (ใช้คู่กับ Code v11.3 + Profile v11.3) — 10.5: ตัวโหลดจุดเขียวเด้งดึ๋ง — 10.4 เพิ่ม: ปุ่มแชร์ให้เพื่อน/กลุ่มไลน์ (สินค้า ร้าน ทั้งตลาด) + หน้า "ออเดอร์ของฉัน" + หน้าร้านอาหารแบบรูปใหญ่ (ปก, หมวด, หน้ารายละเอียดเมนู) (รวมทุกอย่างของ 10.3) — ใช้คู่กับ Code v11.2 + Orders v11.2 + Food v10.5 -->
+<!-- เวอร์ชัน 10.18.17 — 2026-12-08 (index.html หน้าร้าน) — 10.18.17: ฉันมีของนี้ → ขายสำเร็จ: สรุปของ/ยอดตัวใหญ่ + นัดส่งของได้ในหน้าเดิมเลย (ปุ่มหลัก 📅 ส่งนัด) โทรเป็นปุ่มรอง — 10.18.16: ปุ่ม 🔄 อัปเดต + ดึงหน้าจอลงเพื่ออัปเดต + กลับมาที่หน้าเกิน 3 นาทีอัปเดตเอง · แท็บอยากได้มีปุ่ม "+ อยากได้" (ส้มอ่อน) กรอกในหน้าเดิม ถ้ามีคนขายอยู่แล้วบอกทันที — 10.18.15: บัตรยืนยันตัวตน LINE หมดอายุ (เปิดหน้าตลาดค้างนาน) → ขอบัตรใหม่ให้เอง ตะกร้าไม่หาย ไม่ต้องปิด LINE เปิดใหม่ — 10.18.14: ความปลอดภัย กันโค้ดแปลกปลอมที่แฝงมากับชื่อ/หน่วย/ชื่อสวน (ใส่ตัวกัน esc ทุกจุดที่เหลือ) — 10.18.13: เปิดหน้าตลาด → แจ้งหลังบ้านจดเวลาเข้าล่าสุด (ใช้คู่กับ Seen 12.3 + Orders 11.9.3) — 10.18.12: ปุ่มซื้อใช้คำว่า "ซื้อ" (แบบ Shopee) — 10.18.11: ปุ่ม "ใส่ตะกร้า" เปลี่ยนเป็น "เอาอันนี้" (ภาษาชาวบ้าน) · ปุ่มเคยขาย อยากได้อีก = ส้มอ่อน, ลงขายอีก = ฟ้าอ่อน — 10.18.10: ใช้คำว่า "มี 20 ลูก" แทน "เหลือ 20 ลูก" (ภาษาที่คนอีสานใช้ถาม "มีบักนาวขายบ่") — 10.18.9: อัปเดตอัตโนมัติ เปิดหน้าแล้วเช็กไฟล์ล่าสุดบน GitHub ถ้าใหม่กว่า โหลดใหม่ให้เอง (ไม่ต้องล้างแคช LINE) — 10.18.8: ตัวเลขจำนวนที่เหลือ ใหญ่ขึ้น (21px หนา) — 10.18.7: ปุ่ม ลงขายอีก / อยากได้อีก (การ์ดเคยขาย) เป็นแคปซูลเขียวอ่อน + วงกลมเขียว + ขาว แบบเดียวกับใส่ตะกร้า — 10.18.6: การ์ดหมดแล้วของตัวเอง ปุ่มเป็น "➕ ลงขายอีก" (เปิดฟอร์มในหน้าเดิม ชื่อ/หน่วย/ราคาเดิมใส่ให้) คนอื่นยังเห็น "🔔 อยากได้อีก" — 10.18.5: การ์ดสินค้าเรียงใหม่ รูป → ขาย+ชื่อของ → ราคา → เหลือกี่ → (เส้นคั่น) คนขาย ถูกใจ จากสวน เวลาลงขาย — 10.18.4: ราคา + จำนวนที่เหลือ ตัวใหญ่ขึ้น · การ์ดบอกวัน-เวลาที่ลงขาย "ลงเมื่อ วันนี้ 19:55" (ต้องแก้ Code 1 บรรทัดให้ส่งเวลามา) — 10.18.3: ของที่ตัวเองลงขาย ไม่มีปุ่มใส่ตะกร้า (ขึ้นป้าย "ของคุณเอง") · ปุ่มใส่ตะกร้าแบบเดียวกับปุ่มลงขาย (แคปซูลเขียวอ่อน + วงกลมเขียว + ขาว) — 10.18.2: ปุ่มลงขายเล็กลง พื้นเขียวอ่อน + วงกลมเขียวเครื่องหมาย + สีขาว (แท็บต้องส่งเด่นกว่า) · อยากได้ของตัวเอง กด 🗑 ไม่เอาแล้ว ได้ · ฉันมีของนี้ แต่เขาสั่งจากเราไว้แล้ว → บอกรหัส + ปุ่มตกลงขาย/ไม่ขาย (ใช้คู่กับ ShopChat 12.1.1 + WebSell 12.1.1) — 10.18.1: ลงขายสำเร็จ → พาไปหน้าร้านของตัวเอง (มีขายตอนนี้) เห็นของที่เพิ่งลงทันที มีกรอบเขียวกระพริบ — 10.18: ขายจบในหน้าตลาด (ใช้คู่กับ WebSell 12.1 + Orders 11.9.2): ปุ่ม ➕ ลงขาย มุมขวาบนของออเดอร์ของฉัน (เหนือแท็บ 📦 ต้องส่ง) + คนยังไม่เคยขายเห็น "➕ ลงขายของชิ้นแรก" ในแท็บต้องส่ง (ใส่รูปได้ · มีปุ่ม "ในตลาดตอนนี้" กดแล้วใส่ชื่อ/หน่วย/ราคาให้ ขายตามคนอื่นได้ง่าย · ไม่ใส่ปุ่มบนการ์ดสินค้า กันรก), แท็บต้องส่ง กด ✅ ตกลงขาย / ❌ ไม่ขาย / 📍 นัดเลย ในหน้าเดิม, 🔔 อยากได้อีก บันทึกในหน้าเดิม — 10.17: กด "📦 ฉันมีของนี้" ทำจบในหน้าตลาด (ไม่เด้งไปแชท): จำนวนใส่ให้แล้วตามที่เขาอยากได้ เลือกราคา กด ✅ ขายให้เขา (ใช้คู่กับ ShopChat 12.0.4 + Orders 11.9.1) — 10.16: กล่องสรุปเดือนนี้ สลับข้าง ซ้าย 🛒 ซื้อไป (ตรงกับแท็บที่ฉันซื้อ) ขวา 💰 ขายได้ (ตรงกับแท็บต้องส่ง) ใช้คู่กับชุด v12.0 — 10.15.3: แท็บ "🛒 ที่ฉันสั่ง" เปลี่ยนชื่อเป็น "🛒 ที่ฉันซื้อ" (อ่านง่ายกว่า) — 10.15.2: ออเดอร์ของฉัน แท็บ 🛒 ที่ฉันสั่ง / 📦 ต้องส่ง อยู่บนสุด กล่องสรุปเดือนนี้ (ขายได้/ซื้อไป) ย้ายไปไว้ล่างสุด — 10.15.1: กดปุ่มย้อนกลับของมือถือ = ถอยทีละขั้น (ปิดหน้าต่าง/กลับแท็บมีขาย) ไม่เด้งกลับแชทบอท — 10.15: ของหมดแล้วไม่หายไป เป็นการ์ดสีเทา "หมดแล้ว" ท้ายแท็บมีขาย 7 วัน + แตะชื่อ/รูปคนขาย = หน้าร้านคนขาย (มีขายตอนนี้ + เคยขาย) + ค้นหาชื่อคนขายเห็นของที่หมดแล้วด้วย + ปุ่ม 🔔 อยากได้อีก + ลิงก์ ?seller= (ปุ่ม 👀 ดูของฉันในตลาด) ใช้คู่กับชุด v11.9 — 10.14: ออเดอร์ของฉัน มีกล่อง "📊 สรุปเดือนนี้" ขายได้ ฿ / ซื้อไป ฿ (นับเฉพาะที่คนขายกดส่งแล้ว ได้เงินแล้ว) ใช้คู่กับ Orders 11.7 — 10.13: เปิดเร็วขึ้น (โชว์ของที่มือถือจำไว้ทันที แล้วอัปเดตเบื้องหลัง + ถามหลังบ้านครั้งเดียว ใช้คู่กับ Code 11.6) + หมวดเรียงใหม่ (ผัก ผลไม้ ไก่ ปลา เครื่องปรุง ข้าว อื่นๆ) + รูปโปรไฟล์อีกฝ่ายในการ์ดออเดอร์ — 10.12.1: ท้ายหน้ามีบรรทัดเดียว "พัฒนาโดย AGKO เทคโนโลยี เพื่อคนบุ่งแก้ว" (ไม่มีลิงก์) — 10.11: ออเดอร์ของฉัน ทั้ง 2 แท็บ ออเดอร์ที่ยังไม่จบอยู่บนสุด ส่วนที่จบแล้ว (ได้รับของแล้ว / หมดเวลา / ไม่รับ / ส่งแล้ว) พับรวมเป็นแถบ "จบแล้ว (N)" แตะเพื่อดู — 10.10: ออเดอร์ของฉัน มี 2 แท็บ "🛒 ที่ฉันสั่ง" / "📦 ต้องส่ง" (คนขายเห็นว่าต้องไปส่งใคร อะไร เท่าไหร่ ที่ไหน เมื่อไหร่ + ปุ่ม ✅ ส่งแล้ว ได้เงินแล้ว) + คนซื้อกด 👍 ถูกใจคนขาย + ใต้ชื่อคนขายขึ้น "👍 12 · ส่งแล้ว 40 ครั้ง" ใช้คู่กับ Code 11.5 + Orders 11.5 — 10.9.2: แท็บอยากได้ไม่งง (ของตัวเองขึ้นป้าย "ของคุณ · รอคนขาย" ไม่มีปุ่ม, ปุ่ม "📦 ฉันมีของนี้" + คำอธิบายบนแท็บ) ใช้คู่กับ Code 11.4.1 — 10.9.1: หน้าดูที่มา มีปุ่ม + − ย่อขยายแผนที่ และปุ่ม "🗺 เปิดใน Google Maps" (เปิดแค่พื้นที่คร่าวๆ ไม่ปักหมุดบ้าน) — 10.9 เพิ่ม: กรอบ "🌱 จากสวน... ดูที่มา" สำหรับสวนผักปลูกหมุนเวียน (ไฟล์ Garden) · 10.8: การ์ดที่แชร์มีป้าย "ขาย" หน้าชื่อสินค้า · 10.7: ชื่อคนขายยาวแสดงได้ 2 บรรทัด (ไม่ตัดเป็น ...) + ออเดอร์ค้างเกิน 24 ชม. ขึ้น ⌛ หมดเวลา — 10.6 เพิ่ม: ชื่อในตลาด + รูปโปรไฟล์คนขาย (วงกลมเล็ก) + "ขายแทน ..." (ใช้คู่กับ Code v11.3 + Profile v11.3) — 10.5: ตัวโหลดจุดเขียวเด้งดึ๋ง — 10.4 เพิ่ม: ปุ่มแชร์ให้เพื่อน/กลุ่มไลน์ (สินค้า ร้าน ทั้งตลาด) + หน้า "ออเดอร์ของฉัน" + หน้าร้านอาหารแบบรูปใหญ่ (ปก, หมวด, หน้ารายละเอียดเมนู) (รวมทุกอย่างของ 10.3) — ใช้คู่กับ Code v11.2 + Orders v11.2 + Food v10.5 -->
 <html lang="th">
 <head>
 <meta charset="UTF-8">
@@ -183,6 +183,14 @@
   .hdone{text-align:center;padding:8px 0}
   .hdone .big{font-size:44px}
   .hdone a.call{display:block;margin:12px 0;padding:12px;border-radius:12px;background:#06C755;color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+  /* 10.18.17: หน้าขายสำเร็จ (ฉันมีของนี้) สรุปตัวใหญ่ + นัดส่งของในหน้าเดิม */
+  .sold-sum{background:#F3FAF5;border-radius:14px;padding:12px;margin:8px 0}
+  .sold-sum .si{font-size:26px;font-weight:700;color:var(--ink);line-height:1.25}
+  .sold-sum .st{font-size:22px;font-weight:700;color:var(--green-d);margin-top:2px}
+  .sold-sum .sn{font-size:14px;color:var(--muted);margin-top:4px}
+  .step-h{text-align:left;font-size:18px;font-weight:700;margin:14px 0 6px;color:var(--ink)}
+  .hdone .appt{text-align:left}
+  .hdone a.call2{display:block;margin:12px 0 0;padding:10px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--green-d);font-weight:700;text-decoration:none;font-size:15px}
   .ein{width:100%;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:inherit;box-sizing:border-box}
   .elab{font-size:14px;color:var(--muted);margin:12px 0 4px}
   .ephoto{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed var(--line);border-radius:14px;padding:14px;font-size:16px;color:var(--muted);margin-top:12px;cursor:pointer}
@@ -273,6 +281,16 @@
   /* v10.13: แถบ "กำลังอัปเดต" ตอนโชว์ของจากความจำมือถือ + รูปในการ์ดออเดอร์ */
   .upd{display:none;align-items:center;justify-content:center;gap:10px;color:#6b776b;font-size:13px;padding:2px 0 0}
   .upd.show{display:flex}
+  /* 10.18.16: ดึงลงเพื่ออัปเดต + ปุ่ม 🔄 เล็ก + ปุ่ม + อยากได้ (ส้มอ่อน) */
+  .ptr{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;transform:translateY(-70px);transition:transform .15s}
+  .ptr .pin{background:#fff;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.15);padding:8px 14px;font-size:13px;color:#55635A;display:flex;align-items:center;gap:8px}
+  .refr{border:1px solid #cfe3d6;background:#fff;color:var(--green-d);border-radius:999px;font-size:13px;font-weight:700;font-family:inherit;padding:2px 10px;margin-left:6px;vertical-align:middle}
+  .whead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+  .whead .wt{font-size:15px;font-weight:700;color:var(--ink)}
+  .wadd{flex:none;display:flex;align-items:center;gap:6px;border:1px solid #F3C99A;border-radius:999px;padding:5px 12px 5px 5px;background:#FFF1E3;color:#9A4D00;font-size:15px;font-weight:700;font-family:inherit}
+  .wadd .pl{width:26px;height:26px;border-radius:50%;background:#F08A24;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;font-weight:700}
+  .wsale{background:#E6F9EE;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px;color:var(--green-d)}
+  .wsale button{margin-top:6px;border:0;border-radius:999px;background:var(--green);color:#fff;font-family:inherit;font-size:14px;font-weight:700;padding:6px 14px}
   .upd .dots{height:24px;padding-top:12px}
   .ord .av{width:30px;height:30px;font-size:14px;margin-right:6px;vertical-align:middle}
   .fold{width:100%;margin-top:16px;border:0;border-top:1px solid var(--line);background:none;color:var(--muted);font-size:16px;font-weight:700;font-family:inherit;padding:14px 4px;text-align:left;display:flex;justify-content:space-between}
@@ -283,7 +301,7 @@
 <div id="demo" class="demo" style="display:none">โหมดตัวอย่าง: ยังไม่ได้เชื่อมกับ Google Sheet</div>
 <header>
   <div class="htop"><h1>🌿 ตลาดกลางบ้านบุ่งแก้ว</h1><button class="mybtn" onclick="openMy()">🧾 ออเดอร์ของฉัน<span class="badge" id="myCount" style="display:none"></span></button></div>
-  <p id="hello">ของสดจากเพื่อนบ้าน ซื้อขายกันเองในหมู่บ้าน</p>
+  <p><span id="hello">ของสดจากเพื่อนบ้าน ซื้อขายกันเองในหมู่บ้าน</span><button class="refr" onclick="refreshMarket(true)">🔄 อัปเดต</button></p>
   <input id="q" class="search" type="search" placeholder="ค้นหา เช่น มะนาว โหระพา ข้าว">
 </header>
 
@@ -293,6 +311,7 @@
   <button id="tabWant" onclick="setTab('want')">🙋 อยากได้<span class="badge" id="wantCount" style="display:none"></span></button>
 </div>
 <div class="chips" id="chips"></div>
+<div class="ptr" id="ptr"><div class="pin" id="ptrPin">⬇ ดึงลงเพื่ออัปเดต</div></div>
 <div class="upd" id="upd"><span class="dots"><i></i><i></i><i></i></span><span>กำลังอัปเดตของล่าสุด</span></div>
 <main>
   <div id="sellView">
@@ -313,13 +332,13 @@
     </div>
   </div>
   <div id="wantView" style="display:none">
-    <div class="w-hint">คนในหมู่บ้านกำลังตามหาของพวกนี้ ใครมี กด "ฉันมีขาย" ได้เลย</div>
+    <div class="whead"><span class="wt">🙋 ใครอยากได้อะไรบ้าง</span><button class="wadd" onclick="openWantf()"><span class="pl">+</span>อยากได้</button></div>
     <div class="whelp">🙋 เพื่อนบ้านกำลังตามหาของพวกนี้<br>มีของ? กด <b>📦 ฉันมีของนี้</b> → ใส่ราคา → ระบบส่งให้คนที่อยากได้ทันที</div>
     <div class="wlist" id="wlist"></div>
-    <div class="empty" id="wempty" style="display:none">ตอนนี้ยังไม่มีคนตามหาของครับ<br>อยากได้อะไร พิมพ์ในแชทว่า "ซื้อ ข่า 2 กิโล"</div>
+    <div class="empty" id="wempty" style="display:none">ตอนนี้ยังไม่มีคนตามหาของครับ<br>อยากได้อะไร กดปุ่ม <b>+ อยากได้</b> ด้านบนได้เลย</div>
   </div>
   <button class="invite" onclick="shareMarket()">📤 ชวนเพื่อน / แชร์ตลาดเข้ากลุ่มไลน์</button>
-  <div style="text-align:center;color:#aaa;font-size:12px;padding:16px 0 0">v10.18.15 · พัฒนาโดย AGKO เทคโนโลยี เพื่อคนบุ่งแก้ว</div>
+  <div style="text-align:center;color:#aaa;font-size:12px;padding:16px 0 0">v10.18.17 · พัฒนาโดย AGKO เทคโนโลยี เพื่อคนบุ่งแก้ว</div>
 </main>
 
 <div class="bar" id="fbar">
@@ -404,6 +423,21 @@
   <button class="ghost" onclick="closeHave()">ปิด</button>
 </div>
 <!-- v10.18: ลงขายในหน้าตลาด -->
+<div class="sheet-bg" id="wBg" onclick="closeWantf()"></div>
+<div class="sheet" id="wSheet">
+  <div id="wForm">
+    <h2>🙋 อยากได้อะไร</h2>
+    <div class="hint">บอกไว้ พอมีคนลงขาย ระบบจะบอกเขาว่าคุณรออยู่</div>
+    <div class="elab">อยากได้อะไร</div>
+    <input id="wItem" class="ein" placeholder="เช่น ข่า หน่อไม้ ไข่มดแดง" maxlength="40" oninput="wSale()">
+    <div id="wSale"></div>
+    <div class="elab">จำนวน (ไม่ใส่ = 1)</div>
+    <div class="hrow" style="margin:0"><input id="wQty" type="number" inputmode="decimal" min="1" max="9999" placeholder="1"> <input id="wUnit" class="ein" style="width:110px" placeholder="หน่วย" maxlength="12" oninput="wUnitShow()"></div>
+    <div class="hchips" id="wUnits"></div>
+    <button class="confirm" id="wBtn" onclick="submitWantf()">🙋 บอกว่าอยากได้</button>
+  </div>
+  <button class="ghost" onclick="closeWantf()">ปิด</button>
+</div>
 <div class="sheet-bg" id="eBg" onclick="closeSellf()"></div>
 <div class="sheet" id="eSheet">
   <div id="eForm">
@@ -932,6 +966,82 @@ function seenPing(){
     setTimeout(() => { webPost({seen: 1}).catch(() => {}); }, 3000); // รอให้หน้าโหลดของเสร็จก่อน
   }catch(e){}
 }
+/* ===== 10.18.16: ➕ อยากได้ ในหน้าตลาด (ไม่ต้องออกไปแชท) ===== */
+function openWantf(){
+  if (!inLine()) return sendChat("ซื้อ");
+  try{ if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; } }catch(e){ return sendChat("ซื้อ"); }
+  $("wItem").value = $("q").value.trim().slice(0, 40); $("wQty").value = ""; $("wUnit").value = "";
+  wUnitShow(); wSale();
+  $("wBg").classList.add("show"); $("wSheet").classList.add("show");
+}
+function closeWantf(){ $("wBg").classList.remove("show"); $("wSheet").classList.remove("show"); }
+function wUnitShow(){
+  const u = $("wUnit").value.trim();
+  $("wUnits").innerHTML = UNITS.map(x => `<button class="chip ${x === u ? "on" : ""}" data-u="${esc(x)}" onclick="$('wUnit').value=this.dataset.u;wUnitShow()">${esc(x)}</button>`).join("");
+}
+// พิมพ์ชื่อของ → ถ้ามีคนขายอยู่แล้ว บอกเลย + ปุ่มไปดู (ไม่ต้องรอ)
+function wSale(){
+  const n = $("wItem").value.trim();
+  const list = n.length < 2 ? [] : products.filter(p => p.stock > 0 && p.name.includes(n) && !(p.sk && p.sk === myTag));
+  if (!list.length) { $("wSale").innerHTML = ""; return; }
+  const low = list.slice().sort((a, b) => a.price - b.price)[0];
+  $("wSale").innerHTML = `<div class="wsale">🛒 ตอนนี้มีคนขาย${esc(n)}อยู่ ${list.length} ราย · ถูกสุด ${esc(low.price)} บาท/${esc(low.unit)}<br><button data-n="${esc(n)}" onclick="wGoSale(this.dataset.n)">ไปดูของที่มีขาย</button></div>`;
+}
+function wGoSale(n){ closeWantf(); $("q").value = n; setTab("sell"); draw(); }
+async function submitWantf(){
+  const item = $("wItem").value.trim().slice(0, 40), unit = $("wUnit").value.trim().slice(0, 12);
+  let qty = Number($("wQty").value);
+  if (!item) { snack("ใส่ชื่อของที่อยากได้ก่อนครับ"); return $("wItem").focus(); }
+  if (!(qty > 0)) qty = 1;
+  qty = Math.min(Math.round(qty * 100) / 100, 9999);
+  const b = $("wBtn"); busy(b, true);
+  try{
+    const j = await webPost({want: {item, qty, unit}});
+    busy(b, false); b.textContent = "🙋 บอกว่าอยากได้";
+    if (!j.ok) return snack(j.message || "ไม่สำเร็จ ลองใหม่อีกครั้ง");
+    closeWantf(); snack(j.message || "บอกแล้วครับ");
+    refreshMarket(false);
+  }catch(e){ busy(b, false); b.textContent = "🙋 บอกว่าอยากได้"; snack("เน็ตไม่ดี ลองกดใหม่อีกครั้งครับ"); }
+}
+/* ===== 10.18.16: อัปเดตของล่าสุด ไม่ต้องออกจากตลาด (ปุ่ม 🔄 / ดึงลง / กลับมาที่หน้า) ===== */
+let refBusy = false, refLast = Date.now();
+async function refreshMarket(say){
+  if (!API_URL || refBusy) return;
+  refBusy = true; $("upd").classList.add("show");
+  try{
+    const d = await fetchAll();
+    if (d) { applyData(d); cacheSave(d); refLast = Date.now(); if (say) snack("อัปเดตแล้ว ✅"); }
+    else if (say) snack("เน็ตไม่ดี ลองใหม่อีกครั้งครับ");
+    try{ loadMyCount(); }catch(e){}
+  }catch(e){ if (say) snack("เน็ตไม่ดี ลองใหม่อีกครั้งครับ"); }
+  finally { refBusy = false; $("upd").classList.remove("show"); }
+}
+(function(){ // ดึงหน้าจอลงตอนอยู่บนสุด แล้วปล่อย = อัปเดต (เหมือนแอปทั่วไป)
+  let y0 = null, dy = 0;
+  const anySheet = () => !!document.querySelector(".sheet.show");
+  const pin = () => $("ptrPin"), box = () => $("ptr");
+  window.addEventListener("touchstart", e => { y0 = (window.scrollY <= 0 && !anySheet() && e.touches.length === 1) ? e.touches[0].clientY : null; dy = 0; }, {passive: true});
+  window.addEventListener("touchmove", e => {
+    if (y0 === null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy <= 0 || window.scrollY > 0) { box().style.transform = ""; return; }
+    const d = Math.min(dy, 140);
+    box().style.transform = "translateY(" + (d * 0.6 - 60) + "px)";
+    pin().innerHTML = d > 90 ? "⬆ ปล่อยเพื่ออัปเดต" : "⬇ ดึงลงเพื่ออัปเดต";
+  }, {passive: true});
+  window.addEventListener("touchend", () => {
+    if (y0 === null) return;
+    const go = dy > 90 && window.scrollY <= 0;
+    y0 = null;
+    if (!go) { box().style.transform = ""; return; }
+    pin().innerHTML = DOTS + " กำลังอัปเดต";
+    box().style.transform = "translateY(12px)";
+    refreshMarket(true).then(() => { box().style.transform = ""; });
+  });
+  document.addEventListener("visibilitychange", () => { // สลับกลับมาที่หน้าตลาด เกิน 3 นาที → อัปเดตเงียบๆ
+    if (document.visibilityState === "visible" && Date.now() - refLast > 3 * 60000 && !anySheet()) refreshMarket(false);
+  });
+})();
 async function webPost(extra){
   const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"},
     body: JSON.stringify(Object.assign({action:"myorders", idToken: idt()}, extra))});
@@ -1039,18 +1149,19 @@ function timeChoices(){
   if (h < 10) o.push("เช้านี้"); if (h < 14) o.push("บ่ายนี้"); if (h < 18) o.push("เย็นนี้");
   return o.concat(["พรุ่งนี้เช้า", "พรุ่งนี้บ่าย", "พรุ่งนี้เย็น"]);
 }
-const APPT = {};
-function apptOpen(id){
-  const box = $("ap-" + id); if (!box) return;
+const APPT = {}, HAP = {}; // HAP: 10.18.17 ออเดอร์ที่เพิ่งขายจากหน้า ฉันมีของนี้ (นัดในหน้าเดิม)
+function apptOpen(id, boxId){
   if (!inLine()) return sendChat("นัด " + id);
   APPT[id] = APPT[id] || {place: "", time: ""};
+  if (boxId) APPT[id].box = boxId;
+  const box = $(APPT[id].box || ("ap-" + id)); if (!box) return;
   const a = APPT[id], chip = (k, v) => `<button class="chip ${a[k] === v ? "on" : ""}" onclick="apptSet('${id}','${k}',this.textContent)">${esc(v)}</button>`;
   box.style.display = "";
   box.innerHTML = `<div class="elab" style="margin-top:0">📍 นัดที่ไหน</div><div class="hchips">${PLACES.map(v => chip("place", v)).join("")}</div>
     <input class="ein" placeholder="หรือพิมพ์เอง เช่น หน้าร้านป้าศรี" value="${PLACES.includes(a.place) ? "" : esc(a.place)}" oninput="APPT['${id}'].place=this.value.trim()">
     <div class="elab">🕐 เวลาไหน</div><div class="hchips">${timeChoices().map(v => chip("time", v)).join("")}</div>
     <input class="ein" placeholder="หรือพิมพ์เอง เช่น วันเสาร์ 9 โมง" value="${timeChoices().includes(a.time) ? "" : esc(a.time)}" oninput="APPT['${id}'].time=this.value.trim()">
-    <button class="sbtn" style="width:100%;margin-top:10px" onclick="apptSend(this,'${id}')">📅 ส่งนัดให้คนซื้อ</button>`;
+    <button class="sbtn" style="width:100%;margin-top:10px;font-size:18px;padding:14px 6px" onclick="apptSend(this,'${id}')">📅 ส่งนัดให้${esc(HAP[id] ? HAP[id].buyer : "คนซื้อ")}</button>`;
   box.scrollIntoView({behavior: "smooth", block: "nearest"});
 }
 function apptSet(id, k, v){ APPT[id][k] = v; apptOpen(id); }
@@ -1059,8 +1170,23 @@ async function apptSend(btn, id){
   if (!a.place) return snack("เลือกที่นัดก่อนครับ");
   if (!a.time) return snack("เลือกเวลาก่อนครับ");
   busy(btn, true);
-  try{ const j = await fetchMy({appt: {id, place: a.place, time: a.time}}); if (j.message) snack(j.message); delete APPT[id]; }
-  catch(e){ snack(e.message || "ส่งนัดไม่สำเร็จ ลองใหม่อีกครั้ง"); }
+  const inHave = !!HAP[id] && (APPT[id].box || "").indexOf("hap-") === 0;
+  try{
+    const j = await fetchMy({appt: {id, place: a.place, time: a.time}});
+    delete APPT[id];
+    if (inHave) { // 10.18.17: นัดจากหน้าขายสำเร็จ → จบในหน้าเดิม
+      const h = HAP[id]; delete HAP[id];
+      $("hDone").innerHTML = `<div class="big">📅</div><h2>นัดแล้ว</h2>
+        <div class="sold-sum"><div class="si">${esc(h.item)} ${esc(h.qty)} ${esc(h.unit)}</div>
+          <div class="st" style="font-size:19px">📍 ${esc(a.place)}<br>🕐 ${esc(a.time)}</div>
+          <div class="sn">ระบบส่งนัดให้${esc(h.buyer)}แล้ว</div></div>
+        <div class="hint">ส่งของแล้ว ได้เงินแล้ว กด ✅ ส่งแล้ว ที่ 🧾 ออเดอร์ของฉัน → 📦 ต้องส่ง</div>
+        <button class="confirm" onclick="closeHave()">👍 เรียบร้อย</button>`;
+      return;
+    }
+    if (j.message) snack(j.message);
+  }
+  catch(e){ snack(e.message || "ส่งนัดไม่สำเร็จ ลองใหม่อีกครั้ง"); if (inHave) { busy(btn, false); btn.textContent = "📅 ส่งนัดอีกครั้ง"; return; } }
   setMyTab("sell");
 }
 let wantShown = [], haveW = null;
@@ -1135,11 +1261,13 @@ async function submitHave(){
     $("hForm").style.display = "none"; $("hDone").style.display = "";
     $("hDone").innerHTML = j.sold
       ? `<div class="big">🎉</div><h2>ขายให้${esc(j.buyer)}แล้ว</h2>
-         <div class="hint">${esc(j.item)} ${esc(j.qty)} ${esc(j.unit)} · รวม ${money(j.total)} บาท<br>ระบบแจ้ง${esc(j.buyer)}แล้ว พร้อมเบอร์ของคุณ</div>
-         ${j.phone ? `<a class="call" href="tel:${esc(j.phone)}">📞 โทรหา${esc(j.buyer)} ${esc(j.phone)}</a>` : ""}
-         <div class="hint">ขั้นต่อไป: นัดส่งของ ดูได้ที่ 🧾 ออเดอร์ของฉัน → 📦 ต้องส่ง</div>
-         <button class="confirm" onclick="closeHave(); openMy('sell')">📦 ไปที่ ต้องส่ง</button>`
+         <div class="sold-sum"><div class="si">${esc(j.item)} ${esc(j.qty)} ${esc(j.unit)}</div><div class="st">รวม ${money(j.total)} บาท</div>
+           <div class="sn">ระบบบอก${esc(j.buyer)}แล้ว พร้อมเบอร์ของคุณ</div></div>
+         <div class="step-h">ขั้นต่อไป: 📅 นัดส่งของ</div>
+         <div class="appt" id="hap-${esc(j.id)}"></div>
+         ${j.phone ? `<a class="call2" href="tel:${esc(j.phone)}">📞 หรือโทรคุยกับ${esc(j.buyer)} ${esc(j.phone)}</a>` : ""}`
       : `<div class="big">✅</div><div class="hint">${esc(j.message || "ลงขายแล้ว")}</div>`;
+    if (j.sold && j.id) { HAP[j.id] = {buyer: j.buyer, item: j.item, qty: j.qty, unit: j.unit}; apptOpen(String(j.id), "hap-" + j.id); } // 10.18.17: นัดได้เลยในหน้านี้
     wanted = wanted.filter(x => x !== w); drawWant();
   }catch(e){ busy(b, false); b.textContent = "✅ ขายให้" + (w.name || "เขา"); snack("เน็ตไม่ดี ลองกดใหม่อีกครั้งครับ"); }
 }
@@ -1758,6 +1886,7 @@ function navOpen(name){ // หน้าต่างนี้เปิดอย�
   if (name === "seller") return show("sSheet");
   if (name === "have") return show("hSheet"); // v10.17
   if (name === "sellf") return show("eSheet"); // v10.18
+  if (name === "wantf") return show("wSheet"); // 10.18.16
   if (name === "shop") { const e = $("menuBox"); return tab === "food" && !!(e && e.style.display !== "none"); }
   if (name === "tab") return tab !== "sell";
   return false;
@@ -1775,8 +1904,8 @@ function navDrop(...names){
   NAV.skip++; // ถอยทีเดียว n ขั้น (เกิด popstate ครั้งเดียว)
   try{ history.go(-n); }catch(e){ NAV.skip--; }
 }
-const NAV_CLOSE = {item:"closeItem", food:"closeFood", origin:"closeOrigin", cart:"closeCart", my:"closeMy", seller:"closeSeller", have:"closeHave", sellf:"closeSellf", shop:"backShops"};
-const NAV_OPEN = {item:"openItem", food:"openFood", origin:"openOrigin", cart:"openCart", my:"openMy", seller:"openSeller", have:"iHave", sellf:"openSellf", shop:"openShop"};
+const NAV_CLOSE = {item:"closeItem", food:"closeFood", origin:"closeOrigin", cart:"closeCart", my:"closeMy", seller:"closeSeller", have:"closeHave", sellf:"closeSellf", wantf:"closeWantf", shop:"backShops"};
+const NAV_OPEN = {item:"openItem", food:"openFood", origin:"openOrigin", cart:"openCart", my:"openMy", seller:"openSeller", have:"iHave", sellf:"openSellf", wantf:"openWantf", shop:"openShop"};
 for (const name in NAV_CLOSE){
   const c = window[NAV_CLOSE[name]], o = window[NAV_OPEN[name]];
   if (typeof c === "function") window[NAV_CLOSE[name]] = function(){ const was = navOpen(name); const r = c.apply(this, arguments); if (was && !navOpen(name)) navDrop(name); return r; };
@@ -1805,7 +1934,7 @@ start();
 
 // 10.18.9: อัปเดตอัตโนมัติ — เปิดหน้า/กลับมาที่หน้า จะถามไฟล์ล่าสุดบน GitHub (ไม่ใช้ของที่มือถือจำไว้)
 // ถ้าเวอร์ชันบน GitHub ใหม่กว่า → โหลดหน้าใหม่ 1 ครั้ง (กันวนด้วย sessionStorage) · ไม่โหลดใหม่ตอนเปิดหน้าต่างค้างอยู่ (กำลังกรอก/สั่ง)
-const APP_VER = "10.18.15";
+const APP_VER = "10.18.17";
 function verNum(v){ return String(v || "").split(".").map(n => parseInt(n, 10) || 0); }
 function verNewer(a, b){ const x = verNum(a), y = verNum(b); for (let i = 0; i < Math.max(x.length, y.length); i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
 let updBusy = false, updLast = 0;
