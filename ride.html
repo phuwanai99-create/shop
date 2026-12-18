@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- เวอร์ชัน 1.1 — 2026-12-18 (ride.html หน้าไรเดอร์: ให้ลูกค้าเห็นว่าฉันถึงไหน · ชุด v12.15.2 · ใช้คู่กับ Food 10.9.2 + Delivery 12.10.2) — 1.1: เปิดมาเป็นภาพดาวเทียม (Esri) + ชื่อถนน/หมู่บ้านทับ · ปุ่ม 🗺 แผนที่ / 🛰 ดาวเทียม สลับได้ (เปิดใหม่เป็นดาวเทียมทุกครั้ง) — 1.0: หน้าแยก ไม่โหลดหน้าตลาด ไม่ล็อกอิน LINE · ส่งตำแหน่งทุก 30 วินาทีตอนเปิดหน้านี้ค้างไว้ · ปุ่ม 🧭 เปิด Google Maps -->
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>ส่งอาหาร</title>
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:-apple-system,"Sarabun","Noto Sans Thai",sans-serif;color:#1F2933;background:#E8EEF2}
+#map{position:fixed;inset:0;z-index:1;background:#E8EEF2}
+.top{position:fixed;top:0;left:0;right:0;z-index:5;padding:10px 14px;font-size:17px;font-weight:700;color:#fff;box-shadow:0 2px 6px #0003}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -3px 12px #0002;padding:14px 16px 10px;max-height:58vh;overflow:auto}
+.big{font-size:22px;font-weight:800;line-height:1.35}
+.sub{font-size:14px;color:#5F6B76;margin-top:3px}
+.meta{font-size:15px;margin-top:8px;line-height:1.5}
+.btn{display:block;text-align:center;text-decoration:none;font-size:17px;font-weight:700;padding:13px;border-radius:12px;margin-top:10px;background:#E6F9EE;color:#0B7A3B;border:1.5px solid #8FD9AC}
+.btn.call{background:#fff;color:#1F2933;border-color:#C9D2DC}
+.note{font-size:13px;color:#5F6B76;margin-top:8px;line-height:1.45}
+.warn{color:#B45309;font-weight:700}
+.ver{font-size:11px;color:#9AA5B1;text-align:center;margin-top:10px}
+.load{text-align:center;padding:6px 0 4px}
+.load p{font-size:15px;color:#5F6B76;margin-top:4px}
+.dots{display:inline-flex;gap:8px;align-items:flex-end;justify-content:center;height:30px;padding-top:16px}
+.dots i{display:block;width:12px;height:12px;border-radius:50%;background:#06C755;animation:dotbounce .6s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes dotbounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.pic{background:none;border:0;font-size:26px;line-height:30px;text-align:center;white-space:nowrap;filter:drop-shadow(0 1px 2px #0006)}
+.pic b{display:block;font-size:12px;line-height:14px;color:#1F2933;background:#fffd;border-radius:6px;padding:0 4px;margin-top:-2px;filter:none}
+.pic.me{font-size:30px}
+.leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:40px!important;font-size:22px!important}
+.top{background:#EA7A1C}
+.leaflet-top{top:44px}
+.mbtn{font-size:16px;font-weight:700;padding:10px 14px;border-radius:10px;border:1.5px solid #C9D2DC;background:#fff;color:#1F2933;box-shadow:0 1px 4px #0003}
+.leaflet-bottom.leaflet-left{bottom:auto;top:96px}
+.leaflet-control-attribution{font-size:10px;background:#fff9!important}
+</style></head><body>
+<div id="map"></div>
+<div class="top" id="head">🛵 ส่งอาหาร</div>
+<div class="sheet"><div id="info"><div class="load"><span class="dots"><i></i><i></i><i></i></span><p>กำลังเปิดงานส่ง...</p></div></div>
+<div class="note" id="sig"></div><div class="note" id="wake"></div>
+<div class="note">✅ ส่งถึงแล้ว / ❌ ส่งไม่สำเร็จ กดที่การ์ดในแชท · ปิดหน้านี้: กด ✕ มุมบนของ LINE</div><div class="ver" id="ver"></div></div>
+<script>
+const PAGE_VER = "1.1";
+const API_URL = "https://script.google.com/macros/s/AKfycbwRaEQJYAle2xIomgGR6PDUTrV4F2RwVAofVcAAic88c5WuvgR9ZL-FcXfA0D8b_bgl/exec";
+const VILLAGE = [16.96, 102.57];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("ver").textContent = "แผนที่ไรเดอร์ v" + PAGE_VER;
+const Q = new URLSearchParams(location.search), OID = String(Q.get("o") || "").toUpperCase(), KEY = String(Q.get("k") || "");
+if (OID) $("head").textContent = "🛵 ส่งอาหาร " + OID;
+function distM(a, b){ const R = 6371000, r = x => x * Math.PI / 180, dl = r(b.lat - a.lat), dg = r(b.lng - a.lng);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function kmTxt(m){ return m < 1000 ? "~" + Math.max(10, Math.round(m / 10) * 10) + " ม." : "~" + (m / 1000).toFixed(1) + " กม."; }
+function note(id, txt, warn){ const e = $(id); e.textContent = txt; e.className = "note" + (warn ? " warn" : ""); }
+let map = null, layer = null, meMk = null, fit = false, R = null, me = null, geo = null, last = 0, lock = null;
+// 1.1: ดาวเทียม (Esri World Imagery) + ชื่อถนน/สถานที่ทับ · สลับเป็นแผนที่ OpenStreetMap ได้
+function baseLayers(m){
+  const E = "https://server.arcgisonline.com/ArcGIS/rest/services/";
+  const sat = L.layerGroup([
+    L.tileLayer(E + "World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxNativeZoom: 18, maxZoom: 19}),
+    L.tileLayer(E + "Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}", {maxNativeZoom: 18, maxZoom: 19}),
+    L.tileLayer(E + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {maxNativeZoom: 18, maxZoom: 19})]);
+  const road = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19});
+  let mode = "sat"; // เปิดมาเป็นดาวเทียมทุกครั้ง
+  const btn = L.control({position: "topleft"});
+  btn.onAdd = () => { const d = L.DomUtil.create("button", "mbtn"); L.DomEvent.disableClickPropagation(d);
+    const set = v => { mode = v;
+      m.removeLayer(sat); m.removeLayer(road); (v === "sat" ? sat : road).addTo(m);
+      d.textContent = v === "sat" ? "🗺 แผนที่" : "🛰 ดาวเทียม"; };
+    d.onclick = () => set(mode === "sat" ? "road" : "sat"); set(mode); return d; };
+  btn.addTo(m);
+  L.control.attribution({position: "bottomleft", prefix: false}).addAttribution("Esri · © OpenStreetMap").addTo(m);
+}
+function mapReady(){ return new Promise(ok => { const go = () => { if (window.L) ok(); else setTimeout(go, 50); }; go(); }); }
+mapReady().then(() => {
+  map = L.map("map", {zoomControl: true, attributionControl: false}).setView(VILLAGE, 15);
+  map.zoomControl.setPosition("topright");
+  baseLayers(map);
+  layer = L.layerGroup().addTo(map); drawMap();
+});
+async function call(extra){
+  const r = await fetch(API_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({action: "trip", food: Object.assign({o: OID, k: KEY, r: 1}, extra || {})})});
+  const j = await r.json(); if (!j.ok) throw new Error(j.message || "ไม่สำเร็จ"); return j;
+}
+async function load(){
+  if (!OID || !KEY){ $("info").innerHTML = '<div class="big">ลิงก์ไม่ครบ</div><div class="sub">กดปุ่มจากการ์ดในแชทอีกครั้ง</div>'; return; }
+  try{ R = (await call()).ride; }
+  catch(e){ $("info").innerHTML = '<div class="big">เปิดงานส่งไม่ได้</div><div class="sub">' + esc(e.message || "สัญญาณเน็ต") + '</div>'; return; }
+  draw(); if (R.status === "กำลังไปส่ง"){ geoOn(); wake(); }
+}
+function draw(){
+  const r = R; if (!r) return;
+  const going = r.status === "กำลังไปส่ง", done = r.status === "ส่งแล้ว" || r.status === "ส่งไม่สำเร็จ";
+  const nav = r.home ? "https://www.google.com/maps/dir/?api=1&destination=" + r.home.lat + "," + r.home.lng + "&travelmode=driving" : "";
+  const d = me && r.home ? distM(me, r.home) : null;
+  $("info").innerHTML = (nav && !done ? '<a class="btn" style="margin-top:0" href="' + nav + '" target="_blank" rel="noopener">🧭 นำทางไปบ้าน ' + esc(r.buyer) + ' (Google Maps)</a>' : '')
+    + '<div class="meta"><b>🏠 ส่ง ' + esc(r.buyer) + '</b>' + (r.lm ? '<br>📍 ' + esc(r.lm) : '') + '<br>'
+    + (r.items || []).map(l => "• " + esc(String(l).replace(/ = .*$/, ""))).join("<br>") + '<br>🍜 จาก ' + esc(r.shop)
+    + '<br><b>💵 เก็บเงินลูกค้า ' + esc(r.total) + ' บาท</b>' + (d != null ? '<br>📏 ห่างบ้านลูกค้า ' + kmTxt(d) : '') + '</div>'
+    + (done ? '<div class="big" style="margin-top:8px;font-size:19px">' + (r.status === "ส่งแล้ว" ? "✅ ส่งถึงแล้ว จบงาน" : "❌ บันทึกส่งไม่สำเร็จแล้ว") + '</div>'
+      : !going ? '<div class="note warn">ยังไม่ได้กด 📦 รับของแล้ว ในแชท · กดตอนรับของที่ร้าน ลูกค้าถึงจะเห็นคุณ</div>' : '')
+    + (r.buyerPhone && !done ? '<a class="btn call" href="tel:' + esc(r.buyerPhone) + '">📞 โทรหาลูกค้า</a>' : '');
+  drawMap();
+}
+function pin(lat, lng, html, meP){ return L.marker([lat, lng], {icon: L.divIcon({className: "pic" + (meP ? " me" : ""), html, iconSize: [60, 44], iconAnchor: [30, meP ? 18 : 30]}), zIndexOffset: meP ? 1000 : 0}); }
+function drawMap(){
+  const r = R; if (!map || !r) return;
+  layer.clearLayers(); const pts = [];
+  if (r.home){ pin(r.home.lat, r.home.lng, "🏠<b>" + esc(r.buyer) + "</b>").addTo(layer); pts.push([r.home.lat, r.home.lng]); }
+  if (r.shopPin){ pin(r.shopPin.lat, r.shopPin.lng, "🍜<b>ร้าน</b>").addTo(layer); pts.push([r.shopPin.lat, r.shopPin.lng]); }
+  if (me) pts.push([me.lat, me.lng]);
+  if (!fit && pts.length){ fit = true; const pad = {paddingTopLeft: [40, 70], paddingBottomRight: [40, 300], maxZoom: 17};
+    if (pts.length > 1) map.fitBounds(pts, pad); else map.setView(pts[0], 16); }
+  drawMe();
+}
+function drawMe(){ if (!map || !me) return; if (!meMk) meMk = pin(me.lat, me.lng, "🛵", true).addTo(map); else meMk.setLatLng([me.lat, me.lng]); }
+function geoOn(){
+  if (geo !== null) return;
+  if (!navigator.geolocation){ note("sig", "⚠️ มือถือนี้ส่งตำแหน่งไม่ได้ ลูกค้าจะไม่เห็นคุณ", 1); return; }
+  note("sig", "📡 กำลังหาตำแหน่งของคุณ...");
+  geo = navigator.geolocation.watchPosition(p => {
+    const first = !me; me = {lat: p.coords.latitude, lng: p.coords.longitude};
+    drawMe(); if (first) draw(); ping(false);
+  }, () => note("sig", "⚠️ เปิดตำแหน่ง (GPS) ไม่ได้ ลูกค้าจะไม่เห็นคุณ · อนุญาตตำแหน่งให้ LINE ในตั้งค่ามือถือ", 1),
+  {enableHighAccuracy: true, maximumAge: 10000, timeout: 30000});
+}
+function geoOff(){ try{ if (geo !== null) navigator.geolocation.clearWatch(geo); }catch(e){} geo = null; }
+async function ping(force){
+  if (!R || R.status !== "กำลังไปส่ง" || !me || document.visibilityState !== "visible") return;
+  if (Date.now() - last < (force ? 25000 : 30000)) return;
+  last = Date.now();
+  try{
+    const j = await call({ping: {lat: me.lat, lng: me.lng}});
+    const t = new Date(); note("sig", "📡 ลูกค้าเห็นคุณแล้ว · ส่งตำแหน่งล่าสุด " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0") + " น.");
+    if (j.status && j.status !== R.status){ R.status = j.status; draw(); if (R.status !== "กำลังไปส่ง"){ geoOff(); wakeOff(); note("sig", ""); } }
+  }catch(e){ note("sig", "⚠️ ส่งตำแหน่งไม่สำเร็จ (สัญญาณเน็ต) จะลองใหม่เอง", 1); }
+}
+setInterval(() => ping(true), 30000);
+async function wake(){
+  try{ if (navigator.wakeLock){ if (!lock){ lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => { lock = null; }); }
+    note("wake", "🔆 กันจอดับอยู่ เปิดหน้านี้ค้างไว้ ลูกค้าจะเห็นคุณ · ไปเปิด Google Maps ระหว่างนั้น ลูกค้าเห็นตำแหน่งล่าสุด"); return; } }catch(e){}
+  note("wake", "⚠️ เปิดหน้านี้ค้างไว้ อย่าให้จอดับ ลูกค้าถึงจะเห็นคุณ", 1);
+}
+function wakeOff(){ try{ if (lock) lock.release(); }catch(e){} lock = null; note("wake", ""); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && R && R.status === "กำลังไปส่ง"){ wake(); ping(true); } });
+load();
+</script>
+</body></html>
