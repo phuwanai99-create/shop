@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- เวอร์ชัน 1.1 — 2026-12-18 (track.html หน้าแผนที่ลูกค้า: ไรเดอร์ถึงไหนแล้ว · ชุด v12.15.2 · ใช้คู่กับ Food 10.9.2 + Delivery 12.10.2) — 1.1: เปิดมาเป็นภาพดาวเทียม (Esri) + ชื่อถนน/หมู่บ้านทับ · ปุ่ม 🗺 แผนที่ / 🛰 ดาวเทียม สลับได้ (เปิดใหม่เป็นดาวเทียมทุกครั้ง) — 1.0: หน้าแยก ไม่โหลดหน้าตลาด ไม่ล็อกอิน LINE · ถามหลังบ้านแค่ออเดอร์เดียว · อัปเดตทุก 15 วินาที -->
+<!-- เวอร์ชัน 1.3 — 2026-12-19 (track.html หน้าแผนที่ลูกค้า: ไรเดอร์/รถส่งของถึงไหนแล้ว · ชุด v12.16 · ใช้คู่กับ Food 10.10 + ShopRide 12.16 + Delivery 12.10.3) — 1.3: ร้านค้าส่งถึงบ้าน (ลิงก์ ?o=S45) ใช้หน้าเดียวกับร้านอาหาร คำเปลี่ยนเป็น ของ / 🛍️ ร้านค้า — 1.2: รองรับรอบส่งของร้านค้า/ชาวบ้าน (ลิงก์ ?t=รอบ&k=) แบบเดียวกับร้านอาหาร — 1.1: เปิดมาเป็นภาพดาวเทียม (Esri) + ชื่อถนน/หมู่บ้านทับ · ปุ่ม 🗺 แผนที่ / 🛰 ดาวเทียม สลับได้ (เปิดใหม่เป็นดาวเทียมทุกครั้ง) — 1.0: หน้าแยก ไม่โหลดหน้าตลาด ไม่ล็อกอิน LINE · ถามหลังบ้านแค่ออเดอร์เดียว · อัปเดตทุก 15 วินาที -->
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>ไรเดอร์ถึงไหนแล้ว</title>
@@ -42,14 +42,15 @@ html,body{height:100%;font-family:-apple-system,"Sarabun","Noto Sans Thai",sans-
 <div class="sheet"><div id="info"><div class="load"><span class="dots"><i></i><i></i><i></i></span><p>กำลังเปิดแผนที่...</p></div></div>
 <div class="note">ปิดหน้านี้: กด ✕ มุมบนของ LINE</div><div class="ver" id="ver"></div></div>
 <script>
-const PAGE_VER = "1.1";
+const PAGE_VER = "1.3";
 const API_URL = "https://script.google.com/macros/s/AKfycbwRaEQJYAle2xIomgGR6PDUTrV4F2RwVAofVcAAic88c5WuvgR9ZL-FcXfA0D8b_bgl/exec";
 const VILLAGE = [16.96, 102.57];
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("ver").textContent = "แผนที่ติดตาม v" + PAGE_VER;
-const Q = new URLSearchParams(location.search), OID = String(Q.get("o") || "").toUpperCase(), KEY = String(Q.get("k") || "");
+const Q = new URLSearchParams(location.search), OID = String(Q.get("o") || "").toUpperCase(), KEY = String(Q.get("k") || ""), TID = String(Q.get("t") || "");
 if (OID) $("head").textContent = "🛵 ไรเดอร์ถึงไหนแล้ว · " + OID;
+if (TID){ $("head").textContent = "🛵 รถส่งของถึงไหนแล้ว"; document.title = "รถส่งของถึงไหนแล้ว"; }
 function distM(a, b){ const R = 6371000, r = x => x * Math.PI / 180, dl = r(b.lat - a.lat), dg = r(b.lng - a.lng);
   const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
 function kmTxt(m){ return m < 1000 ? "~" + Math.max(10, Math.round(m / 10) * 10) + " ม." : "~" + (m / 1000).toFixed(1) + " กม."; }
@@ -81,6 +82,7 @@ mapReady().then(() => { // แผนที่ขึ้นก่อน ข้อ�
   layer = L.layerGroup().addTo(map); drawMap();
 });
 async function load(){
+  if (TID && KEY) return loadTrip();
   if (!OID || !KEY){ $("info").innerHTML = '<div class="big">ลิงก์ไม่ครบ</div><div class="sub">กดปุ่ม 🛵 ดูไรเดอร์ถึงไหนแล้ว จากการ์ดในแชทอีกครั้ง</div>'; return; }
   try{
     const r = await fetch(API_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({action: "trip", food: {o: OID, k: KEY}})});
@@ -89,17 +91,35 @@ async function load(){
     if (TR.status === "ส่งแล้ว" || TR.status === "ส่งไม่สำเร็จ"){ clearInterval(timer); timer = null; }
   }catch(e){ if (!TR) $("info").innerHTML = '<div class="big">เปิดแผนที่ไม่ได้</div><div class="sub">' + esc(e.message || "สัญญาณเน็ต") + ' · ลองใหม่อีกครั้ง</div>'; }
 }
+// 1.2: รอบส่งของ (ร้านค้า/ชาวบ้าน) — Delivery 12.10.3 ตอบ {trip:{pos, home, driver, phone, others}, ended}
+async function loadTrip(){
+  try{
+    const r = await fetch(API_URL, {method: "POST", headers: {"Content-Type": "text/plain"}, body: JSON.stringify({action: "trip", trip: {t: TID, k: KEY}})});
+    const j = await r.json(); if (!j.ok) throw new Error(j.message || "เปิดแผนที่ไม่ได้");
+    const x = j.trip;
+    if (!x){ TR = {status: "ส่งแล้ว", shop: "", total: "", home: null}; clearInterval(timer); timer = null;
+      $("info").innerHTML = '<div class="big">✅ ส่งของถึงแล้ว</div><div class="sub">หรือรอบส่งนี้จบแล้ว · ดูรายการได้ที่ 🧾 ของที่สั่ง ในหน้าตลาด</div>'; drawMap(); return; }
+    TR = {status: "กำลังไปส่ง", home: x.home && x.home.lat != null ? {lat: Number(x.home.lat), lng: Number(x.home.lng)} : null, pos: x.pos, rider: x.driver, riderPhone: x.phone, others: x.others, trip: 1};
+    const p = x.pos, d = p && TR.home ? distM(p, TR.home) : null, stale = p && Date.now() - p.t > 5 * 60000;
+    $("info").innerHTML = '<div class="big">' + (d != null ? "🛵 ห่างบ้านคุณ " + kmTxt(d) : "🛵 รถออกส่งของแล้ว") + '</div>'
+      + '<div class="sub">' + esc(p ? (stale ? "⚠️ สัญญาณรถขาดไป ตำแหน่งล่าสุด " + hm(p.t) + " น." : "ตำแหน่งเมื่อ " + hm(p.t) + " น. · อัปเดตเองทุก 15 วินาที") : "รอสัญญาณรถ") + '</div>'
+      + '<div class="meta">' + (x.driver ? "คนส่ง: " + esc(x.driver) : "") + (x.others ? (x.driver ? " · " : "") + "รอบนี้ส่งบ้านอื่นด้วยอีก " + esc(x.others) + " บ้าน" : "") + '</div>'
+      + (x.phone ? '<a class="btn call" href="tel:' + esc(x.phone) + '">📞 โทรหาคนส่ง' + (x.driver ? ' (' + esc(x.driver) + ')' : '') + '</a>' : '');
+    drawMap();
+  }catch(e){ if (!TR) $("info").innerHTML = '<div class="big">เปิดแผนที่ไม่ได้</div><div class="sub">' + esc(e.message || "สัญญาณเน็ต") + ' · ลองใหม่อีกครั้ง</div>'; }
+}
 function draw(){
   const r = TR; if (!r) return;
   const p = r.pos, d = p && r.home ? distM(p, r.home) : null, stale = p && Date.now() - p.t > 5 * 60000;
   let big, sub;
-  if (r.status === "ส่งแล้ว"){ big = "🎉 ได้รับอาหารแล้ว"; sub = "ขอบคุณที่อุดหนุนร้านในหมู่บ้านครับ"; }
+  const shop = r.kind === "shop" || /^S/.test(OID), what = shop ? "ของ" : "อาหาร", ic = shop ? "🛍️" : "🍜"; // 1.3: ร้านค้าส่งถึงบ้าน
+  if (r.status === "ส่งแล้ว"){ big = "🎉 ได้รับ" + what + "แล้ว"; sub = "ขอบคุณที่อุดหนุนร้านในหมู่บ้านครับ"; }
   else if (r.status === "ส่งไม่สำเร็จ"){ big = "😔 ส่งไม่สำเร็จ"; sub = "โทรคุยกับไรเดอร์หรือร้านได้เลย"; }
-  else if (r.status !== "กำลังไปส่ง"){ big = "🍜 ร้านกำลังทำอาหาร"; sub = "ไรเดอร์รับอาหารแล้ว 🛵 จะขึ้นบนแผนที่เอง"; }
+  else if (r.status !== "กำลังไปส่ง"){ big = shop ? "📦 ร้านกำลังจัดของ" : "🍜 ร้านกำลังทำอาหาร"; sub = "พอไรเดอร์รับ" + what + "แล้ว 🛵 จะขึ้นบนแผนที่เอง"; }
   else if (d != null){ big = "🛵 ห่างบ้านคุณ " + kmTxt(d); sub = stale ? "⚠️ สัญญาณไรเดอร์ขาดไป ตำแหน่งล่าสุด " + hm(p.t) + " น." : "ตำแหน่งเมื่อ " + hm(p.t) + " น. · อัปเดตเองทุก 15 วินาที"; }
-  else { big = "🛵 ไรเดอร์รับอาหารแล้ว กำลังมา"; sub = "ยังไม่มีตำแหน่งไรเดอร์ (ไรเดอร์ต้องเปิดหน้าแชร์ตำแหน่งไว้)"; }
+  else { big = "🛵 ไรเดอร์รับ" + what + "แล้ว กำลังมา"; sub = "ยังไม่มีตำแหน่งไรเดอร์ (ไรเดอร์ต้องเปิดหน้าแชร์ตำแหน่งไว้)"; }
   $("info").innerHTML = '<div class="big">' + big + '</div><div class="sub">' + esc(sub) + '</div>'
-    + '<div class="meta">🍜 ' + esc(r.shop) + (r.rider ? ' · ไรเดอร์ ' + esc(r.rider) : '') + '<br>💵 เตรียมเงิน ' + esc(r.total) + ' บาท</div>'
+    + '<div class="meta">' + ic + ' ' + esc(r.shop) + (r.rider ? ' · ไรเดอร์ ' + esc(r.rider) : '') + '<br>💵 เตรียมเงิน ' + esc(r.total) + ' บาท</div>'
     + (r.riderPhone && r.status !== "ส่งแล้ว" ? '<a class="btn call" href="tel:' + esc(r.riderPhone) + '">📞 โทรหาไรเดอร์' + (r.rider ? ' (' + esc(r.rider) + ')' : '') + '</a>' : '');
   drawMap();
 }
@@ -108,7 +128,7 @@ function drawMap(){
   const r = TR; if (!map || !r) return;
   layer.clearLayers(); const pts = [];
   if (r.home){ pin(r.home.lat, r.home.lng, "🏠<b>บ้านคุณ</b>"); pts.push([r.home.lat, r.home.lng]); }
-  if (r.shopPin && r.status !== "กำลังไปส่ง"){ pin(r.shopPin.lat, r.shopPin.lng, "🍜<b>ร้าน</b>"); pts.push([r.shopPin.lat, r.shopPin.lng]); }
+  if (r.shopPin && r.status !== "กำลังไปส่ง"){ pin(r.shopPin.lat, r.shopPin.lng, (r.kind === "shop" ? "🛍️" : "🍜") + "<b>ร้าน</b>"); pts.push([r.shopPin.lat, r.shopPin.lng]); }
   if (r.pos && r.status === "กำลังไปส่ง"){ pin(r.pos.lat, r.pos.lng, "🛵", true); pts.push([r.pos.lat, r.pos.lng]); }
   if (!fit && pts.length){ fit = true; const pad = {paddingTopLeft: [40, 70], paddingBottomRight: [40, 260], maxZoom: 17};
     if (pts.length > 1) map.fitBounds(pts, pad); else map.setView(pts[0], 16); }
