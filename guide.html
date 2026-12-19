@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- เวอร์ชัน 1.0 — 2026-12-19 (guide.html หน้าคู่มือ เลื่อนลงทีละขั้น) เปิดด้วย guide.html?t=orders -->
+<!-- เวอร์ชัน 1.1 — 2026-12-19 (guide.html หน้าคู่มือ เลื่อนลงทีละขั้น) เปิดด้วย guide.html?t=orders -->
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>คู่มือ ตลาดกลางบ้านบุ่งแก้ว</title>
+<title>คู่มือ ตลาดนัดบุ่งแก้ว</title>
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:"Noto Sans Thai","Leelawadee UI","Sukhumvit Set",sans-serif;color:#1D2A1F;background:#F3F6F2;font-size:20px;line-height:1.5;padding-bottom:30px}
@@ -27,7 +27,7 @@ h2{font-size:24px;margin:24px 12px 0;padding:10px 14px;border-radius:12px;backgr
 .bt.w{background:#fff;color:#1D2A1F;border:2px solid #9DB0A1}
 </style></head><body><main id="m"></main>
 <script>
-const SHOP = "https://liff.line.me/2012965622-wZyNKmxZ", VER = "1.0";
+const SHOP = "https://liff.line.me/2012965622-wZyNKmxZ", VER = "1.1";
 // แต่ละขั้น: [รูป, ข้อความใหญ่, ข้อความเล็ก, ตัดรูปจากบน (px), สูง (px)] · รูปเต็มกว้าง 390 · ข้อความล้วน = หัวข้อคั่น
 const T = {
   buy: {title: "🛒 ซื้อของ", steps: [
@@ -91,7 +91,7 @@ const T = {
 const CLIP = {}; // ใส่ลิงก์คลิปตรงนี้ เช่น {orders: "https://youtu.be/..."} แล้วปุ่ม ▶ ดูคลิป จะขึ้นเองบนสุด
 const key = new URLSearchParams(location.search).get("t"), t = T[key], M = document.getElementById("m");
 let n = 0;
-if (!t) M.innerHTML = `<header><h1>📖 คู่มือ</h1><p>อยากรู้เรื่องไหน กดเลย 👇</p></header><div style="padding:8px 12px 0">` + Object.keys(T).map(k => `<a class="bt w" href="?t=${k}">${T[k].title}</a>`).join("") + "</div>";
+if (!t) M.innerHTML = `<header><h1>📖 คู่มือตลาดนัดบุ่งแก้ว</h1><p>ตลาดออนไลน์ · สั่งผ่าน LINE ส่งถึงบ้าน</p><p>อยากรู้เรื่องไหน กดเลย 👇</p></header><div style="padding:8px 12px 0">` + Object.keys(T).map(k => `<a class="bt w" href="?t=${k}">${T[k].title}</a>`).join("") + "</div>";
 else { document.title = t.title + " · คู่มือ";
   M.innerHTML = `<header><h1>${t.title}</h1><p>เลื่อนลงอ่าน ทำตามเลขแดง 👇</p></header>` + (CLIP[key] ? `<div style="padding:4px 12px 0"><a class="bt" style="background:#C62828" href="${CLIP[key]}">▶ ดูคลิป</a></div>` : "") + t.steps.map(s => typeof s === "string" ? `<h2>${s}</h2>` :
   `<section class="st"><div class="tx"><span class="n">${++n}</span><b>${s[1]}${s[2] ? `<small>${s[2]}</small>` : ""}</b></div>
