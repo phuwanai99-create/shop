@@ -3190,8 +3190,8 @@ function saleCard(x){
       body = `<div class="o-meta">🛵 ลูกค้าให้ส่งถึงบ้าน · ค่าส่ง ${esc(r.fee)} บาท (ของไรเดอร์)</div><div class="o-foot">งาน ${esc(r.id)}</div>`;
       btns = `<div class="orow"><button class="sbtn" onclick="decide(this,'${esc(x.id)}',true)">✅ รับออเดอร์</button><button class="sbtn no" onclick="decide(this,'${esc(x.id)}',false)">❌ ไม่รับ</button></div>`;
     } else if (x.group === "todo"){
-      body = `<div class="o-meta" style="font-weight:700">${esc(x.when)}</div><div class="o-foot">${r.status !== "กำลังไปส่ง" ? "💵 ไรเดอร์จ่ายค่าของ " + esc(x.total) + " บาท ตอนมารับ" : r.unpaid ? "" : "💵 ไรเดอร์จ่ายค่าของแล้ว"}</div>` +
-        (r.status === "กำลังไปส่ง" && r.unpaid ? `<div class="askbox">⚠️ ไรเดอร์ยังไม่ได้จ่ายค่าของ<div class="rwn">ไรเดอร์จะเอา ${esc(x.total)} บาทมาให้</div></div>` : "") + riderCallBox(r.calls) + (r.status !== "กำลังไปส่ง" ? ppShopBtn(r.id, x.total) : "");
+      body = `<div class="o-meta" style="font-weight:700">${esc(x.when)}</div><div class="o-foot">${r.own ? "" : r.status !== "กำลังไปส่ง" ? "💵 ไรเดอร์จ่ายค่าของ " + esc(x.total) + " บาท ตอนมารับ" : r.unpaid ? "" : "💵 ไรเดอร์จ่ายค่าของแล้ว"}</div>` +
+        (r.status === "กำลังไปส่ง" && r.unpaid ? `<div class="askbox">⚠️ ไรเดอร์ยังไม่ได้จ่ายค่าของ<div class="rwn">ไรเดอร์จะเอา ${esc(x.total)} บาทมาให้</div></div>` : "") + riderCallBox(r.calls) + (r.status !== "กำลังไปส่ง" && !r.own ? ppShopBtn(r.id, x.total) : "");
       btns = rc ? `<div class="orow">${rc}</div>` : "";
     } else body = `<div class="o-foot">${r.status === "ส่งไม่สำเร็จ" ? "❌ ส่งไม่สำเร็จ" : "✅ ไรเดอร์ส่งถึงแล้ว"} · งาน ${esc(r.id)}</div>`;
   }
@@ -4916,7 +4916,7 @@ async function rwCall(x){
 async function rwLoad(pick, extra){
   try{
     const j = await rwCall(extra); rwFail = 0;
-    rwInfo = {rider: j.rider, admin: j.admin, needPhone: j.needPhone};
+    rwInfo = {rider: j.rider, admin: j.admin, needPhone: j.needPhone, owner: j.owner, mpp: j.mpp || "", mon: j.mon || []};
     rjSet(j.rider ? j.jobs : null);
     if (pick && RJ && RJ.mine.length) rwTab = "mine";
     rwDraw(); return true;
@@ -4935,7 +4935,7 @@ const goodsW = j => j.kind === "food" ? "ค่าอาหาร" : "ค่า�
 function rwNewCard(j){
   return `<div class="ord rhot">${noHtml(j.id)}<div class="o-top"><div class="o-shop">${rwIcon(j)}${esc(j.shop)}</div><div class="o-total">ค่าส่ง ${esc(j.fee)} บาท</div></div>
     <div class="o-meta">${esc(rwReady(j))}</div><div class="o-items">${j.km ? "🏠 ส่งบ้านห่างจากร้าน ~" + esc(j.km) + " กม.<br>" : ""}${rwItems(j)}</div>
-    <div class="o-meta">💵 จ่ายร้าน ${esc(j.goods)} · เก็บลูกค้า ${esc(j.total)} บาท</div>
+    <div class="o-meta">💵 ${j.own ? "ไม่ต้องจ่ายตอนรับของ" : "จ่ายร้าน " + esc(j.goods)} · เก็บลูกค้า ${esc(j.total)} บาท</div>
     <button class="sbtn rwbig" onclick="rwAct(this,'${esc(j.id)}','ไปส่ง')">✋ ฉันรับงานนี้</button><div class="o-foot">เบอร์กับหมุดบ้านลูกค้า เห็นหลังรับงานแล้ว</div></div>`;
 }
 function rwMineCard(j){
@@ -4943,19 +4943,21 @@ function rwMineCard(j){
   const calls = `<div class="orow">${callA("ร้าน", j.shopPhone)}${callA("ลูกค้า", j.buyerPhone)}</div>`;
   if (!go) return `<div class="ord">${noHtml(j.id)}<div class="o-shop">${rwIcon(j)}${esc(j.shop)} → 🏠 ${esc(j.buyer)}</div>
     <div class="o-meta">${esc(rwReady(j))}</div><div class="o-items">${rwItems(j)}<br>${goodsW(j)} <b>${esc(j.goods)} บาท</b></div>${j.note ? `<div class="o-meta">📝 ${esc(j.note)}</div>` : ""}
-    <div class="rwq">จ่ายร้านให้ครบ แล้วรับของ</div>
-    <button class="sbtn rwbig" onclick="rwAct(this,'${id}','รับของแล้ว')">💵 จ่ายร้านแล้ว ${esc(j.goods)} บาท</button><div class="o-foot">เงินไม่พอ โทรหาเจ้าของตลาดก่อนออกจากร้าน</div>${calls}</div>`;
-  const pp = myPPR; // 10.34.0: ลูกค้าจ่ายไรเดอร์ทางเดียว (ไรเดอร์จ่ายร้านไปแล้วตอนรับของ)
-  const qr = pp ? `<canvas data-pp="${esc(pp)}" data-a="${esc(j.total)}"></canvas><b>เงินเข้าบัญชี คุณ (ไรเดอร์)</b><div class="o-foot">พร้อมเพย์ xxx-xxx-${esc(pp.slice(-4))} · <a href="#" onclick="ppAsk('rider');return false">เปลี่ยน</a></div>`
+    ${j.own ? `<div class="rwq">ของตลาด ไม่ต้องจ่ายเงิน</div>
+    <button class="sbtn rwbig" onclick="rwAct(this,'${id}','รับของแล้ว')">📦 ได้ของแล้ว ไปส่ง</button>` : `<div class="rwq">จ่ายร้านให้ครบ แล้วรับของ</div>
+    <button class="sbtn rwbig" onclick="rwAct(this,'${id}','รับของแล้ว')">💵 จ่ายร้านแล้ว ${esc(j.goods)} บาท</button><div class="o-foot">เงินไม่พอ โทรหาเจ้าของตลาดก่อนออกจากร้าน</div>`}${calls}</div>`;
+  const mpp = j.mpp || "", pp = mpp || myPPR; // 10.35.0: เจ้าของเปิด QR ตลาด = เข้าบัญชีตลาด · ปิด = จ่ายไรเดอร์แบบเดิม
+  const qr = mpp ? `<canvas data-pp="${esc(mpp)}" data-a="${esc(j.total)}"></canvas><b>เงินเข้าบัญชีตลาด</b><div class="o-foot">พร้อมเพย์ลงท้าย ${esc(mpp.slice(-4))} · ดูจอลูกค้าให้ขึ้นว่าโอนสำเร็จ ${esc(j.total)} บาท</div>` : pp ? `<canvas data-pp="${esc(pp)}" data-a="${esc(j.total)}"></canvas><b>เงินเข้าบัญชี คุณ (ไรเดอร์)</b><div class="o-foot">พร้อมเพย์ xxx-xxx-${esc(pp.slice(-4))} · <a href="#" onclick="ppAsk('rider');return false">เปลี่ยน</a></div>`
     : `<button class="sbtn rwbig" style="margin-top:0" onclick="ppAsk('rider')">📱 ใส่พร้อมเพย์ของคุณ ให้ลูกค้าสแกน</button>`;
-  const owe = !j.unpaid ? "" : `<div class="askbox">⚠️ ยังไม่ได้จ่ายร้าน<div class="rwn">เอา${goodsW(j)} ${esc(j.goods)} บาทไปให้ร้าน</div></div>`;
+  const owe = !j.unpaid ? (j.own && !mpp ? `<div class="o-foot">ค่าของ ${esc(j.goods)} บาท ส่งคืนตลาด · ค่าส่ง ${esc(j.fee)} บาทเป็นของคุณ</div>` : "") : `<div class="askbox">⚠️ ยังไม่ได้จ่ายร้าน<div class="rwn">เอา${goodsW(j)} ${esc(j.goods)} บาทไปให้ร้าน</div></div>`;
   return `<div class="ord">${noHtml(j.id)}<div class="o-shop">🏠 ${esc(j.buyer)}</div>${j.lm ? `<div class="o-meta">📍 ${esc(j.lm)}</div>` : ""}${j.note ? `<div class="o-meta">📝 ${esc(j.note)}</div>` : ""}
     <div class="o-items">${rwItems(j)}</div>${j.nav ? `<button class="sbtn rwbig" onclick="rwGo('${id}')">🧭 นำทางไปบ้านลูกค้า</button>` : ""}
     <div class="o-meta" style="margin-top:12px;font-size:17px">💵 เก็บเงิน <b>${esc(j.total)} บาท</b> <span class="rwn">(${j.kind === "food" ? "อาหาร" : "ของ"} ${esc(j.goods)} + ส่ง ${esc(j.fee)})</span></div>
     <div class="rwqr">${qr}</div>${owe}
-    <button class="sbtn rwbig" onclick="rwAct(this,'${id}','ส่งถึงแล้ว')">✅ ส่งถึงแล้ว ได้เงินแล้ว</button>${calls}
+    ${mpp ? `<button class="sbtn rwbig" onclick="rwAct(this,'${id}','ส่งถึงแล้ว สแกน')">📱 สแกนแล้ว ส่งถึงแล้ว</button>
+    <button class="sbtn rwbig" onclick="rwAct(this,'${id}','ส่งถึงแล้ว เงินสด')">💵 ได้เงินสด ส่งถึงแล้ว</button>` : `<button class="sbtn rwbig" onclick="rwAct(this,'${id}','ส่งถึงแล้ว')">✅ ส่งถึงแล้ว ได้เงินแล้ว</button>`}${calls}
     <details class="rwmore"><summary>▾ ส่งไม่ได้</summary>${j.unpaid ? `<button class="sbtn line rwbig" onclick="rwAct(this,'${id}','รับของแล้ว')">จ่ายร้านแล้ว</button>` : ""}
-      <button class="sbtn line rwbig rwno" onclick="rwAct(this,'${id}','ส่งไม่สำเร็จ')">❌ ส่งไม่สำเร็จ (หาไม่เจอ/ไม่มีคนรับ)</button><div class="o-foot">คุณจ่ายร้านไปแล้ว ตลาดคืนเงินให้ ไม่ต้องไปขอคืนจากร้าน</div></details></div>`;
+      <button class="sbtn line rwbig rwno" onclick="rwAct(this,'${id}','ส่งไม่สำเร็จ')">❌ ส่งไม่สำเร็จ (หาไม่เจอ/ไม่มีคนรับ)</button><div class="o-foot">${j.own ? "นำของกลับมาคืนร้าน" : "คุณจ่ายร้านไปแล้ว ตลาดคืนเงินให้ ไม่ต้องไปขอคืนจากร้าน"}</div></details></div>`;
 }
 function rwDraw(){
   if (!$("rwSheet").classList.contains("show")) return;
@@ -4964,17 +4966,17 @@ function rwDraw(){
   $("rwTabs").style.display = RJ ? "" : "none";
   if (!RJ){
     $("rwHint").textContent = "";
-    $("rwList").innerHTML = `<div class="empty">หน้านี้สำหรับไรเดอร์ครับ<br>อยากเป็นไรเดอร์ ให้เจ้าของตลาดส่งรหัสเชิญให้</div>` + (rwInfo && rwInfo.admin ? `<button class="sbtn rwbig" onclick="rwDuty(this,1)">🛵 เปิดรับงานส่ง (แอดมิน)</button>` : "");
+    $("rwList").innerHTML = `<div class="empty">หน้านี้สำหรับไรเดอร์ครับ<br>อยากเป็นไรเดอร์ ให้เจ้าของตลาดส่งรหัสเชิญให้</div>` + (rwInfo && rwInfo.admin ? `<button class="sbtn rwbig" onclick="rwDuty(this,1)">🛵 เปิดรับงานส่ง (แอดมิน)</button>` : "") + mppBtn();
     return;
   }
   $("rwNew").className = rwTab === "new" ? "on" : ""; $("rwMine").className = rwTab === "mine" ? "on" : "";
   [["rwNewN", RJ.fresh.length], ["rwMineN", RJ.mine.length]].forEach(([k, n]) => { $(k).textContent = n; $(k).style.display = n ? "" : "none"; });
-  $("rwHint").textContent = (rwTab === "new" ? "เปิดหน้านี้ค้างไว้ตอนเข้าเวร งานใหม่ขึ้นเองพร้อมเสียงกริ่ง" : "1. ไปรับของที่ร้าน  2. ส่งของ รับเงิน") + (RJ.today.n ? " · วันนี้ส่งแล้ว " + RJ.today.n + " งาน ค่าส่ง " + RJ.today.fee + " บาท" : "");
+  $("rwHint").textContent = (rwTab === "new" ? "เปิดหน้านี้ค้างไว้ตอนเข้าเวร งานใหม่ขึ้นเองพร้อมเสียงกริ่ง" : "1. ไปรับของที่ร้าน  2. ส่งของ รับเงิน") + (RJ.today.n ? " · วันนี้ส่งแล้ว " + RJ.today.n + " งาน ค่าส่ง " + RJ.today.fee + " บาท" + (RJ.today.cash ? " · ถือเงินสดลูกค้า " + RJ.today.cash + " บาท" : "") : "");
   const L = rwTab === "new" ? RJ.fresh : RJ.mine;
   $("rwList").innerHTML = (rwFail >= 2 ? `<div class="askbox">⚠️ อัปเดตงานไม่ได้ เช็กสัญญาณเน็ต ระบบจะลองใหม่เอง</div>` : "") +
     (rwInfo && rwInfo.needPhone ? `<div class="askbox">📞 ใส่เบอร์ของคุณก่อน ลูกค้ากับร้านจะได้โทรหาได้<div class="orow"><input id="rwPhone" type="tel" inputmode="numeric" placeholder="0812345678" style="flex:2;min-width:0"><button class="sbtn" onclick="rwPhoneSave(this)">บันทึก</button></div></div>` : "") +
     (L.length ? L.map(rwTab === "new" ? rwNewCard : rwMineCard).join("") : `<div class="empty">${rwTab === "new" ? "ยังไม่มีงานส่งใหม่" : "ยังไม่มีงานที่รับไว้"}</div>`) +
-    (rwInfo && rwInfo.admin ? `<details class="rwmore"><summary>▾ แอดมินที่ไม่ไปส่ง</summary><button class="sbtn line rwbig" onclick="rwDuty(this,0)">ปิดงานส่งของฉัน (ยังเป็นแอดมินเหมือนเดิม)</button></details>` : "");
+    (rwInfo && rwInfo.admin ? `<details class="rwmore"><summary>▾ แอดมินที่ไม่ไปส่ง</summary><button class="sbtn line rwbig" onclick="rwDuty(this,0)">ปิดงานส่งของฉัน (ยังเป็นแอดมินเหมือนเดิม)</button></details>` : "") + mppBtn();
   ppPaint($("rwList"));
 }
 async function rwPhoneSave(btn){ const v = $("rwPhone").value.trim(); busy(btn, true); $("rwPhone").blur(); rwSig = ""; if (await rwLoad(false, {phone: v})) snack("📞 บันทึกเบอร์แล้ว"); else rwDraw(); }
@@ -5000,16 +5002,38 @@ async function ppPaint(box){
   try{ await ppLoad(); cs.forEach(c => ppDraw(c, c.dataset.pp, c.dataset.a)); }catch(e){ cs.forEach(c => c.outerHTML = '<div class="o-foot">โหลด QR ไม่สำเร็จ เช็กสัญญาณเน็ต แล้วเปิดหน้านี้ใหม่</div>'); }
 }
 let ppAfter = null;
+// 10.35.0: พร้อมเพย์ตลาด — เจ้าของตลาดเห็นและแก้ได้คนเดียว (เช็กซ้ำที่บอท)
+function mppBtn(){ return rwInfo && rwInfo.owner ? `<button class="sbtn line rwbig" onclick="${rwInfo.mpp ? "mppOpen()" : "ppAsk('market')"}">🏦 ${rwInfo.mpp ? "พร้อมเพย์ตลาด" : "ใส่พร้อมเพย์ตลาด (เจ้าของตลาด)"}</button>` : ""; }
+function mppOpen(){
+  const row = (k, n) => { const on = rwInfo.mon.indexOf(k) >= 0; return `<div class="askbox"><b>${n}: ${on ? "✅ เข้าบัญชีตลาด" : "จ่ายไรเดอร์"}</b><button class="sbtn line rwbig" onclick="mppSet(this,'${k}',${on ? 0 : 1})">${on ? "ปิด กลับไปจ่ายไรเดอร์" : "เปิด ให้ลูกค้าสแกนเข้าบัญชีตลาด"}</button>${k === "F" && !on ? `<div class="rwn">รับเงินแทนร้านของคนอื่น เช็กเรื่องใบอนุญาตก่อนเปิด</div>` : ""}</div>`; };
+  openPp(`<h2>🏦 พร้อมเพย์ตลาด</h2><div class="hint">เลขลงท้าย ${esc(rwInfo.mpp.slice(-4))} · เห็นและแก้ได้เฉพาะเจ้าของตลาด</div>${row("F", "🍜 ร้านอาหาร")}${row("S", "🛍️ ร้านค้า")}
+    <button class="sbtn line rwbig" onclick="ppAsk('market')">เปลี่ยนเลขพร้อมเพย์</button><button class="ghost" onclick="closePp()">ปิด</button>`);
+}
+async function mppSet(btn, k, on){
+  busy(btn, true);
+  try{ const j = await rwCall({mon: {k, on}}); rwInfo.mon = j.mon || []; rjSet(j.rider ? j.jobs : null); rwSig = ""; rwDraw(); snack("บันทึกแล้ว"); }catch(e){ snack(e.message || "บันทึกไม่สำเร็จ ลองใหม่"); }
+  mppOpen();
+}
+function mppCheck(){ // เลขผิด = เงินเข้าคนอื่น → ให้ลองสแกนดูชื่อบัญชีก่อน
+  openPp(`<h2>🏦 ลองสแกน เช็กชื่อบัญชี</h2><div class="hint">เปิดแอปธนาคาร สแกน แล้วดูว่าชื่อบัญชีเป็นของคุณ ไม่ต้องกดโอน</div><canvas data-pp="${esc(rwInfo.mpp)}" data-a="1"></canvas><b>พร้อมเพย์ตลาด ลงท้าย ${esc(rwInfo.mpp.slice(-4))}</b>
+    <button class="sbtn rwbig" onclick="mppOpen()">ชื่อถูกแล้ว</button><button class="sbtn line rwbig" onclick="ppAsk('market')">ชื่อไม่ถูก แก้เลข</button>`);
+}
 function openPp(html){ $("ppPg").innerHTML = html; $("ppPg").classList.add("show"); $("ppPg").scrollTop = 0; ppPaint($("ppPg")); }
 function closePp(){ $("ppPg").classList.remove("show"); $("ppPg").innerHTML = ""; }
 function ppAsk(who, after){
-  ppAfter = after || null; const shop = who === "shop";
-  openPp(`<h2>${shop ? "พร้อมเพย์ของร้าน" : "พร้อมเพย์ของคุณ"}</h2><div class="hint">${shop ? "ไรเดอร์มารับของ ให้สแกนจ่ายเข้าเบอร์นี้ได้เลย" : "เงินลูกค้าเข้าเบอร์นี้ · ใส่ครั้งเดียว มือถือเครื่องนี้จำให้"}</div>
-    <input id="ppNum" type="tel" inputmode="numeric" placeholder="เบอร์มือถือ 10 หลัก" value="${esc(shop ? myPP : myPPR)}"><div id="ppE" class="ppe" role="alert"></div>
-    <button class="sbtn rwbig" onclick="ppSaveNum(this,'${who}')">บันทึก</button><button class="ghost" onclick="closePp()">ปิด</button><div class="o-foot">ใช้เบอร์มือถือที่ผูกพร้อมเพย์ไว้แล้ว</div>`);
+  ppAfter = after || null; const shop = who === "shop", mk = who === "market";
+  openPp(`<h2>${mk ? "พร้อมเพย์ตลาด" : shop ? "พร้อมเพย์ของร้าน" : "พร้อมเพย์ของคุณ"}</h2><div class="hint">${mk ? "ลูกค้าร้านค้าของตลาด จะสแกนเข้าบัญชีนี้ · แก้ได้เฉพาะเจ้าของตลาด" : shop ? "ไรเดอร์มารับของ ให้สแกนจ่ายเข้าเบอร์นี้ได้เลย" : "เงินลูกค้าเข้าเบอร์นี้ · ใส่ครั้งเดียว มือถือเครื่องนี้จำให้"}</div>
+    <input id="ppNum" type="tel" inputmode="numeric" placeholder="${mk ? "เบอร์มือถือ หรือเลข 13 หลัก" : "เบอร์มือถือ 10 หลัก"}" value="${esc(mk ? rwInfo.mpp : shop ? myPP : myPPR)}"><div id="ppE" class="ppe" role="alert"></div>
+    <button class="sbtn rwbig" onclick="ppSaveNum(this,'${who}')">บันทึก</button><button class="ghost" onclick="closePp()">ปิด</button><div class="o-foot">${mk ? "เบอร์มือถือ หรือเลขบัตรประชาชน/เลขผู้เสียภาษี ที่ผูกพร้อมเพย์ไว้แล้ว" : "ใช้เบอร์มือถือที่ผูกพร้อมเพย์ไว้แล้ว"}</div>`);
 }
 async function ppSaveNum(btn, who){
   const d = $("ppNum").value.replace(/\D/g, "");
+  if (who === "market"){
+    busy(btn, true);
+    try{ const j = await rwCall({mpp: d}); rwInfo = {rider: j.rider, admin: j.admin, needPhone: j.needPhone, owner: j.owner, mpp: j.mpp || "", mon: j.mon || []}; rjSet(j.rider ? j.jobs : null); rwSig = ""; rwDraw(); mppCheck(); }
+    catch(e){ btn.disabled = false; btn.classList.remove("busy"); btn.textContent = "บันทึก"; $("ppE").textContent = e.message || "บันทึกไม่สำเร็จ ลองใหม่"; }
+    return;
+  }
   if (!/^0[689]\d{8}$/.test(d)) { $("ppE").textContent = "เบอร์ไม่ครบ ลองเช็กอีกครั้ง"; return; }
   if (who === "shop"){
     busy(btn, true);
@@ -5080,7 +5104,7 @@ start();
 
 // 10.18.9: อัปเดตอัตโนมัติ — เปิดหน้า/กลับมาที่หน้า จะถามไฟล์ล่าสุดบน GitHub (ไม่ใช้ของที่มือถือจำไว้)
 // ถ้าเวอร์ชันบน GitHub ใหม่กว่า → โหลดหน้าใหม่ 1 ครั้ง (กันวนด้วย sessionStorage) · ไม่โหลดใหม่ตอนเปิดหน้าต่างค้างอยู่ (กำลังกรอก/สั่ง)
-const APP_VER = "10.34.0";
+const APP_VER = "10.35.0";
 function verNum(v){ return String(v || "").split(".").map(n => parseInt(n, 10) || 0); }
 function verNewer(a, b){ const x = verNum(a), y = verNum(b); for (let i = 0; i < Math.max(x.length, y.length); i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
 let updBusy = false, updLast = 0;

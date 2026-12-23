@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- เวอร์ชัน 1.7 — 2026-12-19 — 1.5: ปุ่มให้ลูกค้าสแกนจ่าย QR พร้อมเพย์ของไรเดอร์ ยอดรวมค่าส่งใส่ให้เอง — 1.4: การ์ดล่างรูดลงเก็บเพื่อดูแผนที่ใหญ่ รูดขึ้นดูรายละเอียดได้ · จุดเริ่มแผนที่อยู่ที่บ้านบุ่งแก้ว — 1.3 (ride.html หน้าไรเดอร์: ให้ลูกค้าเห็นว่าฉันถึงไหน · ชุด v12.16 · 1.3: งานส่งร้านค้า (S45) ใช้หน้าเดียวกับร้านอาหาร คำเปลี่ยนเป็น ส่งของ / 🛍️ · ใช้คู่กับ Food 10.9.3 + Delivery 12.10.2) — 1.2: ลิงก์ &go=1 (ปุ่ม 🧭 นำทาง บนการ์ด) = ส่งตำแหน่งให้ลูกค้าก่อน แล้วเปิด Google Maps ให้เอง (รอตำแหน่งไม่เกิน 6 วินาที) · กลับมาหน้านี้ = ส่งต่อเอง ไม่เด้งไป Google Maps ซ้ำ — 1.1: เปิดมาเป็นภาพดาวเทียม (Esri) + ชื่อถนน/หมู่บ้านทับ · ปุ่ม 🗺 แผนที่ / 🛰 ดาวเทียม สลับได้ (เปิดใหม่เป็นดาวเทียมทุกครั้ง) — 1.0: หน้าแยก ไม่โหลดหน้าตลาด ไม่ล็อกอิน LINE · ส่งตำแหน่งทุก 30 วินาทีตอนเปิดหน้านี้ค้างไว้ · ปุ่ม 🧭 เปิด Google Maps -->
+<!-- เวอร์ชัน 1.8 — 2026-12-19 — 1.5: ปุ่มให้ลูกค้าสแกนจ่าย QR พร้อมเพย์ของไรเดอร์ ยอดรวมค่าส่งใส่ให้เอง — 1.4: การ์ดล่างรูดลงเก็บเพื่อดูแผนที่ใหญ่ รูดขึ้นดูรายละเอียดได้ · จุดเริ่มแผนที่อยู่ที่บ้านบุ่งแก้ว — 1.3 (ride.html หน้าไรเดอร์: ให้ลูกค้าเห็นว่าฉันถึงไหน · ชุด v12.16 · 1.3: งานส่งร้านค้า (S45) ใช้หน้าเดียวกับร้านอาหาร คำเปลี่ยนเป็น ส่งของ / 🛍️ · ใช้คู่กับ Food 10.9.3 + Delivery 12.10.2) — 1.2: ลิงก์ &go=1 (ปุ่ม 🧭 นำทาง บนการ์ด) = ส่งตำแหน่งให้ลูกค้าก่อน แล้วเปิด Google Maps ให้เอง (รอตำแหน่งไม่เกิน 6 วินาที) · กลับมาหน้านี้ = ส่งต่อเอง ไม่เด้งไป Google Maps ซ้ำ — 1.1: เปิดมาเป็นภาพดาวเทียม (Esri) + ชื่อถนน/หมู่บ้านทับ · ปุ่ม 🗺 แผนที่ / 🛰 ดาวเทียม สลับได้ (เปิดใหม่เป็นดาวเทียมทุกครั้ง) — 1.0: หน้าแยก ไม่โหลดหน้าตลาด ไม่ล็อกอิน LINE · ส่งตำแหน่งทุก 30 วินาทีตอนเปิดหน้านี้ค้างไว้ · ปุ่ม 🧭 เปิด Google Maps -->
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>นำทางไปส่งของ</title>
@@ -63,7 +63,7 @@ button.btn{width:100%;font-family:inherit;cursor:pointer}
 <div class="note" id="sig"></div><div class="note" id="wake"></div>
 <div class="note">กลับมาหน้านี้ระหว่างทาง ลูกค้าจะเห็นตำแหน่งใหม่ของคุณ · ส่งของ ได้เงินแล้ว กด "กลับหน้างานส่ง" แล้วกด ✅ ส่งถึงแล้ว</div><div class="ver" id="ver"></div></div></div>
 <script>
-const PAGE_VER = "1.7";
+const PAGE_VER = "1.8";
 const API_URL = "https://script.google.com/macros/s/AKfycbwRaEQJYAle2xIomgGR6PDUTrV4F2RwVAofVcAAic88c5WuvgR9ZL-FcXfA0D8b_bgl/exec";
 const VILLAGE = [16.969, 102.945];
 const $ = id => document.getElementById(id);
@@ -189,9 +189,10 @@ function ppCode(d, amount){
   const s = f("00", "01") + f("01", "12") + f("29", f("00", "A000000677010111") + (d.length === 10 ? f("01", "0066" + d.slice(1)) : f("02", d))) + f("53", "764") + f("54", Number(amount).toFixed(2)) + f("58", "TH") + "6304";
   return s + ppCrc(s);
 }
-// 1.7: ลูกค้าจ่ายไรเดอร์ทางเดียว (ไรเดอร์จ่ายร้านตอนรับของแล้ว)
+// 1.8: ลูกค้าจ่ายเข้าบัญชีตลาด (R.mpp) · เจ้าของยังไม่ใส่เลข = จ่ายไรเดอร์แบบเดิม
+const payTo = () => (R && R.mpp) || myPP;
 let backUrl = "https://liff.line.me/2012965622-wZyNKmxZ?tab=rider"; try{ if (sessionStorage.getItem("bk_rw") === "1") backUrl = "index.html?tab=rider"; }catch(e){}
-function payOpen(){ if (ppOk(myPP)) payShow(); else payAsk(); $("payPg").classList.add("show"); $("payPg").scrollTop = 0; }
+function payOpen(){ if ((R && R.mpp) || ppOk(myPP)) payShow(); else payAsk(); $("payPg").classList.add("show"); $("payPg").scrollTop = 0; }
 function payClose(){ $("payPg").classList.remove("show"); }
 function payAsk(){
   $("payPg").innerHTML = '<h1>พร้อมเพย์ของคุณเลขอะไร</h1><div class="sub">เงินลูกค้าจะเข้าเลขนี้ · ใส่ครั้งเดียว มือถือเครื่องนี้จำให้</div>'
@@ -208,10 +209,10 @@ function payShow(){
   if (!R) return;
   $("payPg").innerHTML = '<h1>📱 ให้ลูกค้าสแกนจ่าย</h1><div class="sub">' + esc(R.id) + ' · ' + esc(R.buyer) + '</div><div class="amt">' + esc(R.total) + ' บาท</div>'
     + (R.pay && R.fee ? '<div class="sub">ค่าของ ' + esc(R.pay) + ' + ค่าส่ง ' + esc(R.fee) + '</div>' : '') + '<canvas id="ppCv" role="img" aria-label="QR พร้อมเพย์"></canvas>'
-    + '<div class="meta">เงินเข้าบัญชี ไรเดอร์ <b>xxx-xxx-' + esc(myPP.slice(-4)) + '</b></div>'
-    + '<div class="note">ยอดเงินขึ้นให้เองตอนสแกน · ' + 'เช็กเงินเข้าในแอปธนาคารก่อน แล้วค่อยกด ✅ ส่งถึงแล้ว' + (R.unpaid ? ' · เอาค่าของ ' + esc(R.pay) + ' บาทไปให้ร้าน' : '') + '</div>'
-    + '<button type="button" class="btn" onclick="payClose()">กลับไปหน้าแผนที่</button>' + '<button type="button" class="lnk" onclick="payAsk()">เปลี่ยนเลขพร้อมเพย์</button>';
-  const q = qrcode(0, "M"); q.addData(ppCode(myPP, R.total)); q.make();
+    + '<div class="meta">เงินเข้าบัญชี' + (R.mpp ? 'ตลาด ลงท้าย ' : ' ไรเดอร์ ') + '<b>' + esc(payTo().slice(-4)) + '</b></div>'
+    + '<div class="note">ยอดเงินขึ้นให้เองตอนสแกน · ' + (R.mpp ? 'ดูจอลูกค้าให้ขึ้นว่าโอนสำเร็จ ยอดตรงกัน แล้วกลับไปกด สแกนแล้ว ส่งถึงแล้ว' : 'เช็กเงินเข้าในแอปธนาคารก่อน แล้วค่อยกด ✅ ส่งถึงแล้ว') + (R.unpaid ? ' · เอาค่าของ ' + esc(R.pay) + ' บาทไปให้ร้าน' : '') + '</div>'
+    + '<button type="button" class="btn" onclick="payClose()">กลับไปหน้าแผนที่</button>' + (R.mpp ? '' : '<button type="button" class="lnk" onclick="payAsk()">เปลี่ยนเลขพร้อมเพย์</button>');
+  const q = qrcode(0, "M"); q.addData(ppCode(payTo(), R.total)); q.make();
   const n = q.getModuleCount(), k = 12, m = 4, c = $("ppCv"), g = c.getContext("2d"); c.width = c.height = (n + m * 2) * k;
   g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
   for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) g.fillRect((j + m) * k, (i + m) * k, k, k);
