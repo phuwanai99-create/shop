@@ -821,9 +821,14 @@
   .rwqr{border:2px dashed #90A4AE;border-radius:14px;padding:14px;text-align:center;margin:10px 0}
   .rwqr canvas,#ppPg canvas{display:block;width:min(62vw,240px);height:auto;margin:0 auto 8px}
   .rwmore{margin-top:12px}.rwmore summary{list-style:none;color:var(--muted);font-size:15px;font-weight:700;padding:8px 2px;cursor:pointer}.rwmore summary::-webkit-details-marker{display:none}
-  #rmPg,#ldPg{position:fixed;inset:0;z-index:270;background:#F6F8F5;overflow-y:auto;display:none}#rmPg.show,#ldPg.show{display:block}
+  #rmPg,#ldPg,#nbPg{position:fixed;inset:0;z-index:270;background:#F6F8F5;overflow-y:auto;display:none}#rmPg.show,#ldPg.show,#nbPg.show{display:block}
   /* 10.37.0: 📒 สรุปสิ้นวัน / บัญชีตลาด (เจ้าของตลาด) */
-  #ldPg .rmh{background:#2E7D32}.ldc{background:#fff;border:1px solid #DCE5DC;border-radius:16px;padding:16px;margin-bottom:14px}.ldc.g{background:#EFF6F0}.ldc.f{border:2px solid #8ED6A8}
+  /* 10.38.0: 📒 สมุดจดรอบเหมา */
+  .nbc{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}.nbc button{border:1px solid #C9D3CB;border-radius:22px;background:#fff;font:inherit;font-size:17px;font-weight:700;padding:11px 18px;color:#1f2a1f}.nbc button.on{border-color:#8ED6A8;background:#E6F8EC;color:#0B7A3B}
+  .nbx{display:block;position:relative;background:#fff;border:1px solid #C9D3CB;border-radius:14px;padding:12px 16px;margin-bottom:14px}.nbx span{display:block;font-size:16px;color:#55635A}.nbx input{width:100%;box-sizing:border-box;border:0;outline:0;background:none;font:inherit;font-size:26px;font-weight:700;padding:4px 0;color:#1f2a1f}.nbx:focus-within{border-color:var(--green)}.nbx i{display:block;font-style:normal;font-size:16px;color:#55635A}.nbx input::placeholder{color:#A9B4AC;font-weight:400;font-size:20px}
+  .nbg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.nbs{font-size:21px;padding:18px}.nbh{font-size:16px;color:#55635A;margin-bottom:8px}.nbw{background:#FFF4E0;border-radius:12px;color:#7A4300;font-size:16px;line-height:1.5;padding:12px 14px;margin-bottom:14px}.nbok{background:#E6F8EC;border:1px solid #8ED6A8;border-radius:12px;color:#0B7A3B;font-size:17px;font-weight:700;padding:12px 14px;margin-bottom:14px}
+  .nbl{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #E3E8E3}.nbl:last-child{border-bottom:0}.nbl>b{font-size:19px;white-space:nowrap}.nbl>b.nbv{font-size:24px;color:#0B7A3B}.nbt{font-size:18px;font-weight:700}.nbl .ldx{padding:8px 0 4px}.nbl .ldx.sure{background:none}.nbl.off .nbt,.nbl.off>b{text-decoration:line-through;color:#8a948d}.nbq{display:block;width:min(62vw,240px);height:auto;margin:10px auto}
+  #ldPg .rmh,#nbPg .rmh{background:#2E7D32}.ldc{background:#fff;border:1px solid #DCE5DC;border-radius:16px;padding:16px;margin-bottom:14px}.ldc.g{background:#EFF6F0}.ldc.f{border:2px solid #8ED6A8}
   .ldn{font-size:20px;font-weight:700}.ldr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:6px}.ldw{font-size:19px;font-weight:700;color:#0B7A3B}.ldw.o{color:#9A4600}
   .lda{font-size:20px;font-weight:700;white-space:nowrap}.lda b{font-size:54px;line-height:1.15;font-weight:800;margin-right:6px}.ldb{border:1px solid #8ED6A8;border-radius:12px;background:#E6F8EC;color:#0B7A3B;font-size:19px;font-weight:700;font-family:inherit;padding:14px 18px;min-width:128px}
   .ldb.full{display:block;width:100%;margin-top:14px}.ldb.sure{background:var(--green);color:#fff;border-color:var(--green)}.ldc details{margin-top:10px;font-size:16px}.ldc summary{color:#0B7A3B;font-weight:700;list-style:none;cursor:pointer;padding:4px 0}
@@ -1204,6 +1209,7 @@ if (SELL_MODE) document.documentElement.classList.add("sellmode");
   <div id="rwList"></div>
 </div>
 <div id="ldPg" role="dialog" aria-modal="true" aria-label="สรุปสิ้นวันและบัญชีตลาด"></div>
+<div id="nbPg" role="dialog" aria-modal="true" aria-label="สมุดจดรอบเหมา"></div>
 <div id="rmPg" role="dialog" aria-modal="true" aria-label="เงินของฉันวันนี้"></div>
 <div id="ppPg" role="dialog" aria-modal="true" aria-label="พร้อมเพย์"></div>
 <!-- 10.24.2: ตรวจก่อนสั่งส่งพัสดุ -->
@@ -1289,6 +1295,7 @@ if (SELL_MODE) document.documentElement.classList.add("sellmode");
   <button class="mebtn" onclick="openMy('sell')"><b>📦</b><span>ต้องส่ง (ของที่ฉันขาย)<small>มีคนสั่ง กดรับ นัดส่ง</small></span><span class="badge" id="meSellN" style="display:none"></span></button>
   <button class="mebtn" id="meRide" style="display:none" onclick="openRider()"><b>🛵</b><span>งานส่ง (ไรเดอร์)<small>งานใหม่ งานของฉัน</small></span><span class="badge" id="meRideN" style="display:none"></span></button>
   <button class="mebtn" id="meLed" style="display:none" onclick="ldOpen()"><b>📒</b><span>สรุปสิ้นวัน (เจ้าของตลาด)<small>ใครคืนเงินคุณ คุณให้เงินใคร</small></span></button>
+  <button class="mebtn" id="meNote" style="display:none" onclick="nbOpen()"><b>📒</b><span>สมุดจดรอบเหมา<small>จดซื้อ จดขาย แบ่งกำไร</small></span></button>
   <button class="mebtn" onclick="navGo('home'); openSellf()"><b>➕</b><span>ลงขายของ<small>ถ่ายรูป ใส่ราคา ขายได้เลย</small></span></button>
   <button class="mebtn" onclick="openInbox()"><b>🔔</b><span>แจ้งเตือน<small>เรื่องล่าสุด 7 วัน</small></span><span class="badge" id="meIbN" style="display:none"></span></button>
   <a class="mebtn" href="guide.html"><b>📖</b><span>คู่มือใช้งาน<small>ดูวิธีซื้อ วิธีขาย</small></span></a>
@@ -2672,7 +2679,7 @@ const DEEP = (() => {
   const st = q.get("liff.state") || "", i = st.indexOf("?");
   const q2 = new URLSearchParams(i >= 0 ? st.slice(i + 1) : "");
   const g = k => q.get(k) || q2.get(k) || "";
-  return {item: g("item"), n: g("n"), shop: g("shop"), tab: g("tab"), seller: g("seller"), q: g("q"), from: g("from"), ride: g("ride"), track: g("track")}; // 10.26.0: ride = หน้าแผนที่ไรเดอร์ // v10.15: seller · 10.18.25: q = เปิดพร้อมค้นหา
+  return {item: g("item"), n: g("n"), shop: g("shop"), tab: g("tab"), seller: g("seller"), q: g("q"), from: g("from"), ride: g("ride"), track: g("track"), do: g("do")}; // 10.26.0: ride = หน้าแผนที่ไรเดอร์ // v10.15: seller · 10.18.25: q = เปิดพร้อมค้นหา
 })();
 const FASTMAP = !!(DEEP.ride || DEEP.track); // 10.26.1: เปิดมาที่หน้าแผนที่ตรงๆ
 const FASTMY = !FASTMAP && (DEEP.tab === "orders" || DEEP.tab === "my" || DEEP.tab === "sales"); // 10.26.3: เปิดมาที่ของที่สั่งตรงๆ
@@ -2700,6 +2707,7 @@ function applyDeep(){
   if (DEEP.tab === "orders" || DEEP.tab === "my") return openMy(); // 10.18.20: my = กริ่งจากแชท เปิดแท็บที่มีงานรอ
   if (DEEP.tab === "rider") { if (!$("rwSheet").classList.contains("show")) openRider(); return; } // 10.33.0
   if (DEEP.tab === "ledger") return ldOpen(); // 10.37.0
+  if (DEEP.tab === "note") return nbOpen(DEEP.do); // 10.38.0
   if (DEEP.tab === "sales") return openMy("sell"); // v10.10
   if (DEEP.tab === "store") return setTab("food"); // 10.19.0: ลิงก์แชร์ร้านค้า
   if (DEEP.tab === "ship") return openShipPage(); // 10.24.0: หน้าแยก ส่งทั่วไทย
@@ -4090,6 +4098,8 @@ function navOpen(name){ // หน้าต่างนี้เปิดอย�
   if (name === "rider") return show("rwSheet"); // 10.33.0
   if (name === "pp") return show("ppPg");
   if (name === "ld") return show("ldPg"); // 10.37.0
+  if (name === "nb") return show("nbPg"); // 10.38.0
+  if (name === "nbs") return show("nbPg") && nbView !== "home";
   if (name === "ldm") return show("ldPg") && ldView !== "day";
   if (name === "lds") return show("ldPg") && (ldView === "how" || ldView === "exp");
   if (name === "rm") return show("rmPg"); // 10.36.0
@@ -4116,7 +4126,7 @@ function navDrop(...names){
 const NAV_CLOSE = {item:"closeItem", food:"closeFood", origin:"closeOrigin", cart:"closeCart", my:"closeMy", seller:"closeSeller", have:"closeHave", sellf:"closeSellf", wantf:"closeWantf", editf:"closeEdit", shop:"backShops", photo:"closePhoto", trip:"closeTrip", tripsel:"closeTripSel", pin:"closePin", wsel:"closeWhereSel", ck:"closeCk", buy:"closeBuy"};
 const NAV_OPEN = {item:"openItem", food:"openFood", origin:"openOrigin", cart:"openCart", my:"openMy", seller:"openSeller", have:"iHave", sellf:"openSellf", wantf:"openWantf", editf:"openEdit", shop:"openShop", photo:"openPhoto", trip:"openTrip", tripsel:"openTripSel", pin:"openPin", wsel:"openWhereSel", ck:"openCk", buy:"openBuy"};
 Object.assign(NAV_CLOSE, {ride:"closeRide", track:"closeTrack"}); Object.assign(NAV_OPEN, {ride:"openRide", track:"openTrack"}); // 10.26.0 · 10.26.1 track
-Object.assign(NAV_CLOSE, {rider:"closeRider", pp:"closePp", rm:"rmClose", rmhow:"rmHowClose", ld:"ldClose", ldm:"ldMonthClose", lds:"ldSubClose"}); Object.assign(NAV_OPEN, {rider:"openRider", pp:"openPp", rm:"rmOpen", rmhow:"rmHowOpen", ld:"ldOpen", ldm:"ldMonthOpen", lds:"ldSubOpen"}); // 10.33.0
+Object.assign(NAV_CLOSE, {rider:"closeRider", pp:"closePp", rm:"rmClose", rmhow:"rmHowClose", ld:"ldClose", ldm:"ldMonthClose", lds:"ldSubClose", nb:"nbClose", nbs:"nbBack"}); Object.assign(NAV_OPEN, {rider:"openRider", pp:"openPp", rm:"rmOpen", rmhow:"rmHowOpen", ld:"ldOpen", ldm:"ldMonthOpen", lds:"ldSubOpen", nb:"nbOpen", nbs:"nbGo"}); // 10.33.0
 Object.assign(NAV_CLOSE, {manage:"closeManage", medit:"closeMenuEdit"}); Object.assign(NAV_OPEN, {manage:"openManage", medit:"openMenuEdit"}); // 10.25.0
 Object.assign(NAV_CLOSE, {shipdone:"closeShipDone", shipset:"closeShipSet", shipck:"closeShipCk"}); Object.assign(NAV_OPEN, {shipdone:"openShipDone", shipset:"openShipSet", shipck:"openShipCk"}); // 10.24.0 · 10.24.2 shipck
 for (const name in NAV_CLOSE){
@@ -5141,6 +5151,179 @@ async function ldExpDel(btn, at){
   if (ldView === "how") ldSubDraw();
 }
 
+// ---------- 10.38.0: 📒 สมุดจดรอบเหมา (เจ้าของ + คนที่เจ้าของเพิ่ม เช็กสิทธิ์ที่บอท ไฟล์ Round) ----------
+let NB = null, nbView = "home", nbReq = 0, nbF = null, nbDay = "", nbEnd = null, nbMoney = {}, nbInv = null, nbMsg = "", nbSaving = false;
+const nbR2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+const NB_K = {buy: ["🧺 จดซื้อ", "จ่ายไปทั้งหมด (บาท)"], sell: ["💰 จดขาย", "ได้เงินมาทั้งหมด (บาท)"], pay: ["⛽ จดจ่าย", "จ่ายไปกี่บาท"], bad: ["🥀 จดของเสีย", ""]};
+const NB_UNITS = ["กิโล", "ลูก", "กำ", "ถุง", "หัว", "มัด"], NB_PAYS = ["น้ำมัน", "ถุง", "น้ำแข็ง"];
+const NB_HOW = {same: "เท่ากัน", money: "ตามเงินที่ลง", half: "ครึ่งตามเงิน ครึ่งเท่ากัน"};
+const nbId = () => "w" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8).padEnd(6, "0");
+const nbShow = (t, sub, b) => { $("nbPg").innerHTML = `<div class="rmh"><button onclick="${nbView === "home" ? "nbClose()" : "nbBack()"}">‹ ${t}</button>${sub ? `<div>${sub}</div>` : ""}</div><div class="rmb">${b}</div>`; };
+const nbOn = () => $("nbPg").classList.contains("show");
+async function nbCall(x){
+  const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain"}, body: JSON.stringify({action:"trip", round: x || {}, idToken: idt()})});
+  const j = await r.json(); if (!j.ok) throw new Error(j.message || "ไม่สำเร็จ"); if (j.nb) NB = j.nb; return j;
+}
+function nbClose(){ $("nbPg").classList.remove("show"); $("nbPg").innerHTML = ""; nbView = "home"; nbReq++; }
+function nbBack(){ if (nbSaving) return; nbView = "home"; nbMsg = ""; if (NB) { nbDraw(); $("nbPg").scrollTop = 0; } }
+function nbGo(v){
+  if (v === "open" || v === "money") nbMoney = {};
+  if (NB_K[v]) nbNew(v);
+  if (v === "end") nbEnd = {keep: {}, how: "same"};
+  nbInv = null; nbMsg = ""; nbView = v; nbDraw(); $("nbPg").scrollTop = 0;
+}
+function nbOpen(go){ // ไม่คืน promise: ไม่งั้นปุ่มย้อนกลับนับหน้านี้ซ้ำ
+  if (LIFF_ID && window.liff){ try{ if (!liff.isLoggedIn()) { liff.login({redirectUri: location.origin + location.pathname + "?tab=note" + (go ? "&do=" + encodeURIComponent(go) : "")}); return; } }catch(e){} }
+  closeInbox(true); bellClose();
+  const q = ++nbReq; nbView = "home"; nbDay = ""; $("nbPg").classList.add("show"); $("nbPg").scrollTop = 0; nbShow("📒 สมุดจดรอบเหมา", "", LOADING); nbLoad(go, q);
+}
+async function nbLoad(go, q){
+  try{ await nbCall({}); if (q !== nbReq) return; nbDraw(); if (go && (NB.round ? NB_K[go] : go === "open" && NB.owner)) nbGo(go); }
+  catch(e){ if (q === nbReq) nbShow("📒 สมุดจดรอบเหมา", "", `<div class="empty">${esc(e.message || "โหลดไม่สำเร็จ")}<br><br><button class="sbtn" style="padding:12px 24px" onclick="nbOpen('${NB_K[go] || go === "open" ? go : ""}')">ลองใหม่</button></div>`); }
+}
+// บันทึกทุกแบบผ่านทางเดียว: กดแล้วล็อกปุ่ม · สำเร็จ = ทำ ok() · ไม่สำเร็จ = ข้อมูลที่กรอกยังอยู่
+async function nbSend(btn, x, ok){
+  if (nbSaving) return; nbSaving = true; const old = btn.innerHTML; busy(btn, true); $("nbPg").inert = true;
+  let j = null; try{ j = await nbCall(x); }catch(e){ snack(e.message || "บันทึกไม่สำเร็จ ลองใหม่"); }
+  nbSaving = false; $("nbPg").inert = false; if (!nbOn()) return;
+  if (j) ok(j); else if (btn.isConnected) { busy(btn, false); btn.innerHTML = old; }
+}
+function nbSure(btn, t){ if (btn.dataset.ok === "1") return true; btn.dataset.ok = "1"; btn.classList.add("sure"); btn.textContent = t; return false; }
+const nbChips = (l, on, fn) => `<div class="nbc">${l.map((t, i) => `<button class="${i === on ? "on" : ""}" onclick="${fn}(${i})">${esc(t)}</button>`).join("")}</div>`;
+const nbDate = v => `<label class="nbx"><span>วันที่</span><input type="date" id="nbDate" value="${esc(v)}" max="${esc(NB.today)}" onchange="nbDay=this.value"></label>`;
+const nbPer = (u, n) => esc(perWord(u)) + "ละ " + esc(ldNum(n)) + " บาท";
+
+function nbDraw(){
+  if (nbView === "home") return nbHome();
+  if (NB_K[nbView]) return nbForm();
+  if (nbView === "team") return nbTeam();
+  if (nbView === "end") return nbEndDraw();
+  if (nbView === "open" || nbView === "money") return nbMoneyDraw();
+  if (nbView === "past") return nbPast();
+}
+function nbHome(){
+  const r = NB.round, tail = (NB.owner ? '<button class="rmk" onclick="nbGo(\'team\')">👥 คนจด และเชิญเพื่อน ›</button>' : "") + (NB.past.length ? '<button class="rmk" onclick="nbGo(\'past\')">ดูรอบก่อนๆ ›</button>' : "");
+  if (!r) return nbShow("📒 สมุดจดรอบเหมา", "", `<div class="rmc"><div class="rmt">ยังไม่มีรอบเปิดอยู่</div><div class="rms">${NB.owner ? "เปิดรอบ แล้วใส่เงินที่แต่ละคนลง" : "รอเจ้าของตลาดเปิดรอบก่อนครับ"}</div>${NB.owner ? '<button class="ldb full" onclick="nbGo(\'open\')">🌱 เปิดรอบใหม่</button>' : ""}</div>${tail}`);
+  const line = (x, i) => {
+    const plus = x.k === "ขาย" || x.k === "ลงทุน", flat = /^(เสีย|ยกมา|ยกไป)$/.test(x.k) || x.k === "ลงทุน (ของยกมา)";
+    const t = x.k === "จ่าย" ? x.item : x.item ? `${x.k} ${x.item} ${ldNum(x.qty)} ${x.unit}` : `${x.k} ${x.party}`;
+    return `<div class="nbl${x.off ? " off" : ""}"><div><div class="nbt">${esc(t)}</div><div class="rms">${esc(x.d)} · ${esc(x.by)} จด${x.item && x.party ? " · " + esc(x.party) : ""}${x.order ? " · ออเดอร์ " + esc(x.order) : ""}${x.off ? " · " + esc(x.offBy) + " ยกเลิกแล้ว" : ""}</div>${x.can ? `<button class="ldx" onclick="nbCancel(this,${i})">ยกเลิก</button>` : ""}</div><b>${flat ? (x.amt ? "ทุน " + esc(ldNum(x.amt)) : "") : (plus ? "+" : "−") + esc(ldNum(x.amt))}</b></div>`; };
+  const st = r.stock.filter(s => s.left > 0), who = r.people.map(p => p.name + " " + ldNum(p.cash + p.kind)).join(" · ");
+  nbShow("📒 " + esc(r.name), "จดได้: " + esc(NB.team.filter(t => t.on).map(t => t.name).join(" ")),
+    `<div class="rmc g"><div class="rmt">เงินกองกลางควรมี</div><div class="rmn"${r.cash < 0 ? ' style="color:#B3261E"' : ""}><b>${esc(ldNum(r.cash))}</b>บาท</div>${r.cash < 0 ? '<div class="rms">ติดลบ แปลว่ามีคนออกเงินให้ก่อน ให้เจ้าของจดลงเงินเพิ่ม</div>' : ""}</div>
+    <div class="nbg">${[["buy", "🧺 ซื้อ"], ["sell", "💰 ขาย"], ["pay", "⛽ จ่าย"], ["bad", "🥀 ของเสีย"]].map(b => `<button class="ldb" onclick="nbGo('${b[0]}')">${b[1]}</button>`).join("")}</div>
+    <div class="nbw">ของที่ขายผ่านตลาด ระบบยังไม่ลงให้เอง ต้องกด 💰 ขาย แล้วจดด้วย</div>
+    ${st.length ? `<div class="ldc"><div class="ldn">ของที่เหลือ</div>${st.map(s => `<div class="rml"><span>${esc(s.item)}</span><b>${esc(ldNum(s.left))} ${esc(s.unit)}</b></div>`).join("")}</div>` : ""}
+    <div class="ldc"><div class="ldn">ที่จดไว้</div>${r.list.map((x, i) => [x, i]).sort((a, b) => a[0].day < b[0].day ? 1 : a[0].day > b[0].day ? -1 : b[1] - a[1]).map(a => line(a[0], a[1])).join("")}<div class="rms" style="margin-top:8px">เงินลงทุน: ${esc(who || "ยังไม่มี")}</div></div>
+    ${NB.owner ? '<button class="ldb full" onclick="nbGo(\'end\')">จบรอบ แบ่งเงิน</button><button class="rmk" onclick="nbGo(\'money\')">+ ลงเงินเพิ่ม ›</button>' : ""}${tail}`);
+}
+function nbCancel(btn, i){ const x = NB.round.list[i]; if (nbSure(btn, "กดอีกครั้ง ยืนยันยกเลิก")) { const top = $("nbPg").scrollTop; nbSend(btn, {off: x.id}, j => { snack(j.message); nbDraw(); $("nbPg").scrollTop = top; }); } }
+
+// ----- ฟอร์มจด (จดหลายรายการต่อกันได้ วันที่กับสินค้าจำให้) -----
+function nbNew(kind){ nbF = {kind, id: nbId(), item: "", unit: "", qty: "", amt: "", party: "", order: "", pick: -1, upick: -1, more: false}; const l = nbList(); if (l.length === 1 && kind !== "pay") nbPickSet(0); }
+function nbList(){ const k = nbF.kind; return k === "pay" ? NB_PAYS.map(t => ({item: t, unit: ""})) : k === "buy" ? NB.items : NB.round.stock.filter(s => s.left > 0); }
+function nbPickSet(i){ const l = nbList(); nbF.pick = i; nbF.item = l[i] ? l[i].item : ""; nbF.unit = l[i] ? l[i].unit : ""; nbF.upick = nbUnits().indexOf(nbF.unit); }
+function nbUnits(){ return [...new Set(NB_UNITS.concat(NB.items.map(x => x.unit)))].concat("+ อื่นๆ"); }
+function nbPick(i){ nbPickSet(i); nbForm(); if (!nbList()[i]) $("nbItem").focus(); }
+function nbUPick(i){ const u = nbUnits(); nbF.upick = i; nbF.unit = i === u.length - 1 ? "" : u[i]; nbForm(); if (!nbF.unit) $("nbUnit").focus(); }
+function nbSet(k, v){
+  nbF[k] = v; const q = Number(nbF.qty), a = Number(nbF.amt);
+  if ($("nbPer")) $("nbPer").innerHTML = q > 0 && a > 0 && nbF.unit ? "ตก" + nbPer(nbF.unit, a / q) : "";
+  if (k === "unit" && $("nbQL")) $("nbQL").textContent = nbQL();
+}
+const nbQL = () => (nbF.kind === "buy" ? "ได้มากี่" : nbF.kind === "sell" ? "ขายไปกี่" : "เสียไปกี่") + (nbF.unit ? perWord(nbF.unit) : "หน่วย");
+function nbForm(){
+  const f = nbF, k = f.kind, l = nbList(), free = k === "buy" || k === "pay", box = (lab, key, mode, ph, id) => `<label class="nbx"><span${id ? ` id="${id}"` : ""}>${lab}</span><input id="nb_${key}" value="${esc(f[key])}" ${mode ? 'type="number" step="any" min="0" inputmode="decimal"' : 'maxlength="40"'} placeholder="${ph || ""}" oninput="nbSet('${key}',this.value)">${key === "amt" && k !== "pay" ? '<i id="nbPer"></i>' : ""}</label>`;
+  const sub = esc(NB.round.name) + " · จดโดย " + esc(NB.me), ok = nbMsg ? `<div class="nbok">${esc(nbMsg)} · จดต่อได้เลย</div>` : "";
+  if (!free && !l.length) return nbShow(NB_K[k][0], sub, ok + `<div class="rmc"><div class="rmt">ไม่มีของเหลือในรอบนี้</div><div class="rms">จดซื้อก่อน แล้วค่อยจด${k === "sell" ? "ขาย" : "ของเสีย"}</div><button class="ldb full" onclick="nbGo('buy')">🧺 จดซื้อ</button></div>`);
+  const names = l.map(x => k === "sell" || k === "bad" ? `${x.item} (เหลือ ${ldNum(x.left)} ${x.unit})` : x.item).concat(free ? ["+ อื่นๆ"] : []), typed = free && (f.pick === l.length || !l.length);
+  nbShow(NB_K[k][0], sub, ok + (l.length ? nbChips(names, f.pick, "nbPick") : "") +
+    (typed ? `<label class="nbx"><span>${k === "pay" ? "จ่ายค่าอะไร" : "ซื้ออะไร"}</span><input id="nbItem" maxlength="40" value="${esc(f.item)}" placeholder="${k === "pay" ? "เช่น ค่ารถ" : "เช่น มะนาว"}" oninput="nbSet('item',this.value)"></label>` : "") +
+    (k === "buy" ? `<div class="nbh">นับเป็น</div>${nbChips(nbUnits(), f.upick, "nbUPick")}${f.upick === nbUnits().length - 1 ? `<label class="nbx"><span>หน่วยอะไร</span><input id="nbUnit" maxlength="15" value="${esc(f.unit)}" placeholder="เช่น ตะกร้า" oninput="nbSet('unit',this.value)"></label>` : ""}` : "") +
+    (k !== "pay" ? box(esc(nbQL()), "qty", 1, "", "nbQL") : "") + (k !== "bad" ? box(NB_K[k][1], "amt", 1) : "") +
+    (k === "buy" ? box("ซื้อจากใคร (ไม่ใส่ก็ได้)", "party") : "") + nbDate(nbDay || NB.today) +
+    (k === "sell" ? '<div class="nbw">ขายผ่านตลาดก็ต้องจดที่นี่ด้วย</div>' + (f.more ? box("ขายให้ใคร (ไม่ใส่ก็ได้)", "party") + box("เลขออเดอร์ในตลาด (ไม่ใส่ก็ได้)", "order", 0, "เช่น S12") : '<button class="rmk" onclick="nbF.more=true;nbForm()">ใส่ชื่อคนซื้อ หรือเลขออเดอร์ ▾</button>') : "") +
+    `<button class="ldb full nbs" onclick="nbSave(this)">จด</button><button class="rmk" onclick="nbBack()">ดูที่จดไว้ ›</button>`);
+  nbSet("qty", f.qty);
+}
+function nbSave(btn){
+  const f = nbF, bad = (t, id) => { snack(t); if ($(id)) $(id).focus(); };
+  if (!f.item.trim()) return bad(f.kind === "pay" ? "เลือกว่าจ่ายค่าอะไร" : "เลือกสินค้าก่อนครับ", "nbItem");
+  if (f.kind !== "pay" && !f.unit.trim()) return bad("เลือกว่านับเป็นอะไร เช่น กิโล", "nbUnit");
+  if (f.kind !== "pay" && !(Number(f.qty) > 0)) return bad("ใส่จำนวนก่อนครับ", "nb_qty");
+  if (f.kind !== "bad" && !(Number(f.amt) > 0)) return bad("ใส่จำนวนเงินก่อนครับ", "nb_amt");
+  nbSend(btn, {add: {id: f.id, round: NB.round.id, kind: f.kind, item: f.item, unit: f.unit, qty: Number(f.qty) || 0, amt: Number(f.amt) || 0, party: f.party, order: f.order, day: nbDay || NB.today}}, j => {
+    snack(j.message); nbMsg = String(j.message || "").split("\n")[0]; if (NB.round) nbNew(f.kind); else nbView = "home"; nbDraw(); $("nbPg").scrollTop = 0; });
+}
+
+// ----- เปิดรอบ / ลงเงินเพิ่ม (เจ้าของ) -----
+function nbMoneyDraw(){
+  const open = nbView === "open", c = open && NB.carry, sum = () => NB.team.reduce((s, t, i) => s + (Number(nbMoney[i]) || 0), 0);
+  window.nbSum = () => { $("nbTot").textContent = ldNum(sum()); };
+  if (!nbMoney.id) nbMoney.id = nbId();
+  nbShow(open ? "🌱 เปิดรอบใหม่" : "ลงเงินเพิ่ม", open ? "" : esc(NB.round.name),
+    (c ? `<div class="ldc g"><div class="ldn">ของยกมาจากรอบก่อน</div>${c.stock.map(s => `<div class="rml"><span>${esc(s.item)} ${esc(ldNum(s.qty))} ${esc(s.unit)}</span><b>ทุน ${esc(ldNum(s.amt))}</b></div>`).join("")}<div class="rms">นับเป็นเงินลงทุนให้แล้ว: ${esc(c.people.map(p => p.name + " " + ldNum(p.amt)).join(" · "))}</div></div>` : "") +
+    `<div class="ldn">ใครลงเงินเท่าไหร่</div>${NB.team.map((t, i) => `<label class="nbx"><span>${esc(t.name)} (บาท)</span><input type="number" step="any" min="0" inputmode="decimal" value="${esc(nbMoney[i] || "")}" oninput="nbMoney[${i}]=this.value;nbSum()"></label>`).join("")}
+    <div class="rmc g"><div class="rmt">รวมเงิน</div><div class="rmn"><b id="nbTot">${esc(ldNum(sum()))}</b>บาท</div></div>${nbDate(nbDay || NB.today)}
+    <button class="ldb full nbs" onclick="nbMoneySave(this)">${open ? "เปิดรอบ" : "จดเงินลงเพิ่ม"}</button>${open ? `<div class="ldc" style="margin-top:14px"><div class="ldn">เพิ่มเพื่อนที่ลงเงินด้วย</div>${nbPersonBox()}</div>` : ""}`);
+}
+function nbMoneySave(btn){
+  const people = NB.team.map((t, i) => ({name: t.name, amt: Number(nbMoney[i]) || 0})).filter(p => p.amt > 0), day = nbDay || NB.today;
+  if (!people.length && !(nbView === "open" && NB.carry)) return snack("ใส่เงินอย่างน้อย 1 คนครับ");
+  nbSend(btn, nbView === "open" ? {open: {people, day}} : {invest: {id: nbMoney.id, round: NB.round.id, people, day}}, j => { snack(j.message); nbBack(); });
+}
+
+// ----- คนจด (เจ้าของ) -----
+const nbPersonBox = () => '<input class="ldi" id="nbName" maxlength="20" placeholder="ชื่อเพื่อน เช่น เอ"><button class="ldb full" style="margin-top:0" onclick="nbPerson(this)">+ เพิ่มชื่อ</button>';
+function nbPerson(btn){ const n = $("nbName").value.trim(); if (!n) { snack("พิมพ์ชื่อก่อนครับ"); return $("nbName").focus(); } nbSend(btn, {person: n}, j => { snack(j.message); const top = $("nbPg").scrollTop; nbDraw(); $("nbPg").scrollTop = top; }); }
+function nbTeam(){
+  const v = nbInv;
+  nbShow("👥 คนจด", "ทุกคนในนี้เห็นสมุดเหมือนกัน และจดได้", (v ? `<div class="ldc f" style="text-align:center"><div class="ldn">ให้ ${esc(v.name)} สแกนด้วยกล้องไลน์</div>${v.link ? '<canvas id="nbQr" class="nbq"></canvas>' : ""}<div class="rms">แล้วกดส่งข้อความ</div><div class="ldn">${esc(v.word)}</div><div class="rms">ใช้ได้ครั้งเดียว ภายใน 24 ชั่วโมง</div>${v.link ? `<a class="ldb full" style="box-sizing:border-box;text-decoration:none" href="https://line.me/R/share?text=${encodeURIComponent("ชวนมาจดสมุดรอบเหมาด้วยกัน 📒\nกดลิงก์นี้ แล้วกดส่งข้อความที่พิมพ์ไว้ให้\n" + v.link)}">ส่งคำเชิญทางไลน์</a>` : ""}</div>` : "") +
+    `<div class="ldc">${NB.team.map((t, i) => `<div class="nbl"><div><div class="nbt">${esc(t.name)}</div><div class="rms">${t.own ? "เจ้าของ" : t.on ? "✅ จดได้แล้ว" : "ยังไม่ได้สแกน"}</div>${t.own ? "" : `<button class="ldx" onclick="nbKick(this,${i})">เอาออก</button>`}</div>${t.own || t.on ? "" : `<button class="ldb" onclick="nbInvite(this,${i})">เชิญ</button>`}</div>`).join("")}</div><div class="ldc"><div class="ldn">เพิ่มคน</div>${nbPersonBox()}</div>`);
+  if (v && v.link) ppLoad().then(() => { const c = $("nbQr"); if (c) nbQr(c, v.link); }, () => {});
+}
+function nbQr(c, text){ // วาด QR ในเครื่อง ไม่ส่งรหัสเชิญออกไปเว็บอื่น
+  const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(), k = 8, m = 4, g = c.getContext("2d"); c.width = c.height = (n + m * 2) * k;
+  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#000";
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (q.isDark(i, j)) g.fillRect((j + m) * k, (i + m) * k, k, k);
+}
+function nbInvite(btn, i){ nbSend(btn, {invite: NB.team[i].name}, j => { nbInv = j.invite; nbDraw(); $("nbPg").scrollTop = 0; }); }
+function nbKick(btn, i){ if (nbSure(btn, "กดอีกครั้ง เอาออก")) nbSend(btn, {kick: NB.team[i].name}, j => { snack(j.message); nbInv = null; nbDraw(); }); }
+
+// ----- จบรอบ (เจ้าของ) · สูตรเดียวกับ rnSplit ในไฟล์ Round แก้ต้องแก้คู่กัน บอทคิดซ้ำก่อนปิดเสมอ -----
+function nbSpread(total, w){
+  const sum = w.reduce((a, b) => a + b, 0), o = w.map(x => sum ? nbR2(total * x / sum) : 0);
+  if (sum) { const i = w.indexOf(Math.max(...w)); o[i] = nbR2(o[i] + total - o.reduce((a, b) => a + b, 0)); }
+  return o;
+}
+function nbSplit(s, keep, how){
+  const kept = s.stock.filter(t => t.left > 0 && keep.includes(t.key)).map(t => ({key: t.key, amt: nbR2(t.cost * t.left / t.got)}));
+  const L = nbR2(kept.reduce((a, x) => a + x.amt, 0)), profit = nbR2(s.sell - s.buy - s.carry + L - s.pay);
+  const ps = s.people.filter(p => p.cash + p.kind > 0), m = ps.map(p => nbR2(p.cash + p.kind)), all = m.reduce((a, b) => a + b, 0);
+  const w = m.map(x => how === "money" ? x / all : how === "half" ? x / all / 2 + 0.5 / m.length : 1 / m.length);
+  const g = nbSpread(profit, w), ent = m.map((x, i) => nbR2(x + g[i])), k = nbSpread(L, ent.map(x => Math.max(x, 0)));
+  return {profit, keptAmt: L, people: ps.map((p, i) => ({name: p.name, put: m[i], gain: g[i], kept: k[i], give: nbR2(ent[i] - k[i])}))};
+}
+const nbShares = people => people.map(p => `<div class="nbl"><div><div class="nbt">${esc(p.name)}</div><div class="rms">ลงไว้ ${esc(ldNum(p.put))} ${p.gain < 0 ? "− ขาดทุน" : "+ กำไร"} ${esc(ldNum(Math.abs(p.gain)))}${p.kept ? " − อยู่ในของที่เก็บไว้ " + esc(ldNum(p.kept)) : ""}</div></div><b class="nbv">${p.give < 0 ? "จ่ายเพิ่ม " : ""}${esc(ldNum(Math.abs(p.give)))}</b></div>`).join("");
+function nbEndDraw(){
+  const r = NB.round, e = nbEnd, st = r.stock.filter(s => s.left > 0), wait = st.filter(s => e.keep[s.key] === undefined);
+  const o = nbSplit(r, st.filter(s => e.keep[s.key]).map(s => s.key), e.how), neg = o.profit < 0, hs = Object.keys(NB_HOW);
+  nbShow("จบรอบ แบ่งเงิน", esc(r.name), (st.length ? `<div class="ldc"><div class="ldn">🧺 ของที่เหลือ เอาไงดี</div>${st.map((s, i) => `<div style="margin-top:10px"><div class="nbt">${esc(s.item)} ${esc(ldNum(s.left))} ${esc(s.unit)}</div><div class="ldk" style="margin:6px 0"><button class="${e.keep[s.key] === false ? "on" : ""}" onclick="nbKeep(${i},false)">เสียแล้ว</button><button class="${e.keep[s.key] ? "on" : ""}" onclick="nbKeep(${i},true)">เก็บไว้ขายต่อ</button></div></div>`).join("")}</div>` : "") +
+    (r.cash < 0 ? `<div class="nbw">เงินกองกลางติดลบ ${esc(ldNum(-r.cash))} บาท แปลว่ามีคนออกเงินให้ก่อน ให้จดลงเงินเพิ่มของคนนั้นก่อน แล้วค่อยจบรอบ</div><button class="ldb full" onclick="nbGo('money')">+ ลงเงินเพิ่ม</button>` : wait.length ? '<div class="nbw">เลือกของที่เหลือให้ครบก่อน แล้วระบบจะคิดเงินให้</div>' :
+    `<div class="rmc ${neg ? "o" : "g"}"><div class="rmt">${neg ? "รอบนี้ขาดทุน" : "🎉 รอบนี้ได้กำไร"}</div><div class="rmn"><b>${esc(ldNum(Math.abs(o.profit)))}</b>บาท</div><div class="rms">ขาย ${esc(ldNum(r.sell))} − ซื้อ ${esc(ldNum(r.buy))} − จ่าย ${esc(ldNum(r.pay))}${r.carry ? " − ของยกมา " + esc(ldNum(r.carry)) : ""}${o.keptAmt ? " + ของที่เก็บไว้ " + esc(ldNum(o.keptAmt)) : ""}</div></div>
+    <div class="ldc"><div class="ldn">แบ่งกำไรแบบไหน</div>${nbChips(hs.map(h => NB_HOW[h]), hs.indexOf(e.how), "nbHow")}<div class="ldn">🤝 เงินที่แต่ละคนได้รับ</div>${nbShares(o.people)}<div class="rml"><span>รวมเงินที่แบ่ง</span><b>${esc(ldNum(r.cash))} บาท</b></div>${o.keptAmt ? `<div class="rms">ของที่เก็บไว้ ทุน ${esc(ldNum(o.keptAmt))} บาท ยกไปเป็นเงินลงทุนรอบหน้า</div>` : ""}</div>
+    <div class="nbw">นับเงินจริงให้ได้ ${esc(ldNum(r.cash))} บาทก่อน และดูว่าของที่ขายผ่านตลาดจดครบแล้ว ปิดรอบแล้วแก้ไม่ได้</div><button class="ldb full nbs" onclick="nbEndSave(this,${o.profit})">แบ่งแล้ว ปิดรอบ</button>`));
+}
+function nbKeep(i, v){ const s = NB.round.stock.filter(x => x.left > 0)[i], top = $("nbPg").scrollTop; nbEnd.keep[s.key] = v; nbEndDraw(); $("nbPg").scrollTop = top; }
+function nbHow(i){ const top = $("nbPg").scrollTop; nbEnd.how = Object.keys(NB_HOW)[i]; nbEndDraw(); $("nbPg").scrollTop = top; }
+function nbEndSave(btn, profit){
+  if (!nbSure(btn, "กดอีกครั้ง ยืนยันปิดรอบ")) return;
+  nbSend(btn, {close: {round: NB.round.id, keep: Object.keys(nbEnd.keep).filter(k => nbEnd.keep[k]), how: nbEnd.how, profit, cash: NB.round.cash}}, j => { snack(j.message); if (j.closed) { nbView = "past"; nbDraw(); $("nbPg").scrollTop = 0; } else if (NB.round) nbEndDraw(); else nbBack(); });
+}
+function nbPast(){
+  nbShow("รอบก่อนๆ", "", NB.past.map(p => `<div class="ldc"><div class="ldn">${esc(p.name)}</div><div class="rms">ปิดรอบ ${esc(p.end)} · ${esc(p.how)}</div><div class="rml ${p.profit < 0 ? "o" : "g"}"><span>${p.profit < 0 ? "ขาดทุน" : "กำไร"}</span><b>${esc(ldNum(Math.abs(p.profit)))} บาท</b></div>${nbShares(p.people)}</div>`).join(""));
+}
+
 // ---------- QR พร้อมเพย์ (ตัวเดียวกับหน้าแผนที่ไรเดอร์ · ไฟล์ pp.js โหลดตอนใช้) ----------
 let ppLib = null;
 function ppLoad(){ return ppLib || (ppLib = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "pp.js?v=1"; s.onload = ok; s.onerror = () => { ppLib = null; no(); }; document.head.appendChild(s); })); }
@@ -5251,7 +5434,7 @@ start();
 
 // 10.18.9: อัปเดตอัตโนมัติ — เปิดหน้า/กลับมาที่หน้า จะถามไฟล์ล่าสุดบน GitHub (ไม่ใช้ของที่มือถือจำไว้)
 // ถ้าเวอร์ชันบน GitHub ใหม่กว่า → โหลดหน้าใหม่ 1 ครั้ง (กันวนด้วย sessionStorage) · ไม่โหลดใหม่ตอนเปิดหน้าต่างค้างอยู่ (กำลังกรอก/สั่ง)
-const APP_VER = "10.37.0";
+const APP_VER = "10.38.0";
 function verNum(v){ return String(v || "").split(".").map(n => parseInt(n, 10) || 0); }
 function verNewer(a, b){ const x = verNum(a), y = verNum(b); for (let i = 0; i < Math.max(x.length, y.length); i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
 let updBusy = false, updLast = 0;
@@ -5373,7 +5556,7 @@ function openInbox(){
 function closeInbox(quiet){ $("ibBg").classList.remove("show"); $("ibSheet").classList.remove("show"); }
 // 10.33.0: แจ้งแอดมินที่มีเบอร์ → ปุ่มโทร · งานส่ง → หน้างานส่ง · เรื่องร้าน → หน้าจัดการร้านนั้น
 function ibCall(x){ const m = String(x.text).match(/ช่วยโทรบอกร้าน (0\d{8,9})/); return m ? '<a class="call ibc" href="tel:' + m[1] + '" onclick="event.stopPropagation()">📞 โทรบอกร้าน</a>' : ""; }
-function ibGo(i){ const x = inbox[i] || {}; closeInbox(); if (x.tab === "rider") return openRider(); if (x.tab === "ledger") return ldOpen(); if (/^shop:/.test(x.tab || "")) { navGo("home"); setTab("rest"); return openManage(x.tab.slice(5)); } openMy(x.tab === "sales" || x.tab === "myshop" ? "sell" : "buy"); }
+function ibGo(i){ const x = inbox[i] || {}; closeInbox(); if (x.tab === "rider") return openRider(); if (x.tab === "ledger") return ldOpen(); if (x.tab === "note") return nbOpen(); if (/^shop:/.test(x.tab || "")) { navGo("home"); setTab("rest"); return openManage(x.tab.slice(5)); } openMy(x.tab === "sales" || x.tab === "myshop" ? "sell" : "buy"); }
 function meDraw(){
   const n = sellNeed(); $("meSellN").textContent = n; $("meSellN").style.display = n ? "" : "none";
   if (OA && /^@/.test(OA)) $("meChat").href = "https://line.me/R/ti/p/" + encodeURIComponent(OA);
@@ -5384,6 +5567,7 @@ const _myApply = myApply;
 myApply = function(j, quiet){
   _myApply(j, quiet);
   if (Array.isArray(j.inbox)) inbox = j.inbox;
+  if (j.note !== undefined) $("meNote").style.display = j.note ? "" : "none"; // 10.38.0
   if (j.owner !== undefined) $("meLed").style.display = j.owner ? "" : "none"; // 10.37.0
   try{ stFloat(); ibBadge(); }catch(e){}
 };
