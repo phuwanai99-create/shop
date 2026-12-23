@@ -821,6 +821,12 @@
   .rwqr{border:2px dashed #90A4AE;border-radius:14px;padding:14px;text-align:center;margin:10px 0}
   .rwqr canvas,#ppPg canvas{display:block;width:min(62vw,240px);height:auto;margin:0 auto 8px}
   .rwmore{margin-top:12px}.rwmore summary{list-style:none;color:var(--muted);font-size:15px;font-weight:700;padding:8px 2px;cursor:pointer}.rwmore summary::-webkit-details-marker{display:none}
+  #rmPg{position:fixed;inset:0;z-index:270;background:#F6F8F5;overflow-y:auto;display:none}#rmPg.show{display:block}
+  .rmh{background:#C8590A;color:#fff;padding:18px 18px 16px}.rmh button{all:unset;cursor:pointer;display:block;font-size:21px;font-weight:700;padding:4px 0}.rmh div{font-size:15px;margin-top:2px}
+  .rmb{padding:14px 14px calc(24px + env(safe-area-inset-bottom))}.rmc{background:#fff;border:1px solid #DCE5DC;border-radius:16px;padding:18px 16px;margin-bottom:14px;text-align:center}.rmc.g{background:#EFF6F0}.rmc.o{border:2px solid #E8B07A}
+  .rmt{font-size:18px;font-weight:700}.rmn{font-size:20px;font-weight:700}.rmn b{font-size:58px;line-height:1.15;font-weight:800;margin-right:6px}.rms{color:#55635A;font-size:15px}
+  .rml{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:17px;text-align:left}.rml b{white-space:nowrap}.rml.g{color:#0B7A3B;font-weight:700}.rml.o{color:#9A4600;font-weight:700}.rmx{border-top:1px solid #E3E8E3;margin:10px 0}
+  .rmk{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;color:#0B7A3B;font-weight:700;font-size:17px;padding:12px}
   #ppPg{position:fixed;inset:0;z-index:270;background:#fff;overflow-y:auto;display:none;padding:28px 18px calc(24px + env(safe-area-inset-bottom));text-align:center}
   #ppPg.show{display:block}#ppPg h2{margin:0 0 6px;font-size:21px}#ppPg .ppamt{font-size:42px;font-weight:800;color:#C25E00}
   #ppPg input{width:100%;box-sizing:border-box;font-size:24px;text-align:center;margin-top:14px;padding:12px;border:2px solid #9DB0A1;border-radius:14px}.ppe{color:var(--warn);font-weight:700;min-height:24px;margin-top:6px}
@@ -1189,6 +1195,7 @@ if (SELL_MODE) document.documentElement.classList.add("sellmode");
   <div class="hint" id="rwHint"></div>
   <div id="rwList"></div>
 </div>
+<div id="rmPg" role="dialog" aria-modal="true" aria-label="เงินของฉันวันนี้"></div>
 <div id="ppPg" role="dialog" aria-modal="true" aria-label="พร้อมเพย์"></div>
 <!-- 10.24.2: ตรวจก่อนสั่งส่งพัสดุ -->
 <div class="sheet-bg" id="scBg" onclick="closeShipCk()"></div>
@@ -4070,6 +4077,8 @@ function navOpen(name){ // หน้าต่างนี้เปิดอย�
   if (name === "ride") return show("rdPage"); // 10.26.0
   if (name === "rider") return show("rwSheet"); // 10.33.0
   if (name === "pp") return show("ppPg");
+  if (name === "rm") return show("rmPg"); // 10.36.0
+  if (name === "rmhow") return show("rmPg") && rmHow;
   if (name === "track") return show("trPage"); // 10.26.1
   if (name === "medit") return show("meSheet");
   if (name === "shop") { const e = $("menuBox"); return tab === "rest" && !!(e && e.style.display !== "none"); }
@@ -4092,7 +4101,7 @@ function navDrop(...names){
 const NAV_CLOSE = {item:"closeItem", food:"closeFood", origin:"closeOrigin", cart:"closeCart", my:"closeMy", seller:"closeSeller", have:"closeHave", sellf:"closeSellf", wantf:"closeWantf", editf:"closeEdit", shop:"backShops", photo:"closePhoto", trip:"closeTrip", tripsel:"closeTripSel", pin:"closePin", wsel:"closeWhereSel", ck:"closeCk", buy:"closeBuy"};
 const NAV_OPEN = {item:"openItem", food:"openFood", origin:"openOrigin", cart:"openCart", my:"openMy", seller:"openSeller", have:"iHave", sellf:"openSellf", wantf:"openWantf", editf:"openEdit", shop:"openShop", photo:"openPhoto", trip:"openTrip", tripsel:"openTripSel", pin:"openPin", wsel:"openWhereSel", ck:"openCk", buy:"openBuy"};
 Object.assign(NAV_CLOSE, {ride:"closeRide", track:"closeTrack"}); Object.assign(NAV_OPEN, {ride:"openRide", track:"openTrack"}); // 10.26.0 · 10.26.1 track
-Object.assign(NAV_CLOSE, {rider:"closeRider", pp:"closePp"}); Object.assign(NAV_OPEN, {rider:"openRider", pp:"openPp"}); // 10.33.0
+Object.assign(NAV_CLOSE, {rider:"closeRider", pp:"closePp", rm:"rmClose", rmhow:"rmHowClose"}); Object.assign(NAV_OPEN, {rider:"openRider", pp:"openPp", rm:"rmOpen", rmhow:"rmHowOpen"}); // 10.33.0
 Object.assign(NAV_CLOSE, {manage:"closeManage", medit:"closeMenuEdit"}); Object.assign(NAV_OPEN, {manage:"openManage", medit:"openMenuEdit"}); // 10.25.0
 Object.assign(NAV_CLOSE, {shipdone:"closeShipDone", shipset:"closeShipSet", shipck:"closeShipCk"}); Object.assign(NAV_OPEN, {shipdone:"openShipDone", shipset:"openShipSet", shipck:"openShipCk"}); // 10.24.0 · 10.24.2 shipck
 for (const name in NAV_CLOSE){
@@ -4971,9 +4980,9 @@ function rwDraw(){
   }
   $("rwNew").className = rwTab === "new" ? "on" : ""; $("rwMine").className = rwTab === "mine" ? "on" : "";
   [["rwNewN", RJ.fresh.length], ["rwMineN", RJ.mine.length]].forEach(([k, n]) => { $(k).textContent = n; $(k).style.display = n ? "" : "none"; });
-  $("rwHint").textContent = (rwTab === "new" ? "เปิดหน้านี้ค้างไว้ตอนเข้าเวร งานใหม่ขึ้นเองพร้อมเสียงกริ่ง" : "1. ไปรับของที่ร้าน  2. ส่งของ รับเงิน") + (RJ.today.n ? " · วันนี้ส่งแล้ว " + RJ.today.n + " งาน ค่าส่ง " + RJ.today.fee + " บาท" + (RJ.today.cash ? " · ถือเงินสดลูกค้า " + RJ.today.cash + " บาท" : "") : "");
+  $("rwHint").textContent = (rwTab === "new" ? "เปิดหน้านี้ค้างไว้ตอนเข้าเวร งานใหม่ขึ้นเองพร้อมเสียงกริ่ง" : "1. ไปรับของที่ร้าน  2. ส่งของ รับเงิน") + (RJ.today.n ? " · วันนี้ส่งแล้ว " + RJ.today.n + " งาน" : "");
   const L = rwTab === "new" ? RJ.fresh : RJ.mine;
-  $("rwList").innerHTML = (rwFail >= 2 ? `<div class="askbox">⚠️ อัปเดตงานไม่ได้ เช็กสัญญาณเน็ต ระบบจะลองใหม่เอง</div>` : "") +
+  $("rwList").innerHTML = `<button class="sbtn line rwbig" style="margin:0 0 12px" onclick="rmOpen()">💰 เงินของฉันวันนี้</button>` + (rwFail >= 2 ? `<div class="askbox">⚠️ อัปเดตงานไม่ได้ เช็กสัญญาณเน็ต ระบบจะลองใหม่เอง</div>` : "") +
     (rwInfo && rwInfo.needPhone ? `<div class="askbox">📞 ใส่เบอร์ของคุณก่อน ลูกค้ากับร้านจะได้โทรหาได้<div class="orow"><input id="rwPhone" type="tel" inputmode="numeric" placeholder="0812345678" style="flex:2;min-width:0"><button class="sbtn" onclick="rwPhoneSave(this)">บันทึก</button></div></div>` : "") +
     (L.length ? L.map(rwTab === "new" ? rwNewCard : rwMineCard).join("") : `<div class="empty">${rwTab === "new" ? "ยังไม่มีงานส่งใหม่" : "ยังไม่มีงานที่รับไว้"}</div>`) +
     (rwInfo && rwInfo.admin ? `<details class="rwmore"><summary>▾ แอดมินที่ไม่ไปส่ง</summary><button class="sbtn line rwbig" onclick="rwDuty(this,0)">ปิดงานส่งของฉัน (ยังเป็นแอดมินเหมือนเดิม)</button></details>` : "") + mppBtn();
@@ -4993,6 +5002,47 @@ async function rwAct(btn, id, act){
   if (act === "ไปส่ง" && RJ && RJ.mine.some(x => x.id === id)) rwSet("mine");
 }
 function rwGo(id){ const j = RJ && RJ.mine.find(x => x.id === id); if (!j || !j.nav) return; try{ sessionStorage.setItem("bk_rw", "1"); }catch(e){} location.href = j.nav; }
+
+// ---------- 10.36.0: 💰 เงินของฉันวันนี้ (ไรเดอร์) — เห็น 2 ตัวเลข วิธีคิดซ่อนไว้ ----------
+let RM = null, rmHow = false;
+const rmDay = () => { const d = new Date(Date.now() + 7 * 3600000); return ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"][d.getUTCDay()] + " " + d.getUTCDate() + " " + ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][d.getUTCMonth()]; };
+function rmHowOpen(){ rmHow = true; rmDraw(); }
+function rmHowClose(){ rmHow = false; rmDraw(); }
+function rmClose(){ $("rmPg").classList.remove("show"); $("rmPg").innerHTML = ""; }
+async function rmOpen(){
+  RM = null; rmHow = false; $("rmPg").classList.add("show"); $("rmPg").scrollTop = 0;
+  $("rmPg").innerHTML = `<div class="rmh"><button onclick="rmClose()">‹ 🛵 เงินของฉันวันนี้</button></div><div class="rmb">${LOADING}</div>`;
+  try{ RM = (await rwCall({money: {}})).money; if (!RM) throw new Error("หน้านี้สำหรับไรเดอร์ครับ"); if ($("rmPg").classList.contains("show")) rmDraw(); }
+  catch(e){ $("rmPg").innerHTML = `<div class="rmh"><button onclick="rmClose()">‹ 🛵 เงินของฉันวันนี้</button></div><div class="rmb"><div class="empty">${esc(e.message || "โหลดไม่สำเร็จ")}<br><br><button class="sbtn" style="padding:12px 24px" onclick="rmOpen()">ลองใหม่</button></div></div>`; }
+}
+function rmDraw(){
+  const m = RM, back = m.give < 0, amt = Math.abs(m.give), sub = `<div>${rmDay()} · ส่ง ${esc(m.n)} งาน</div>`;
+  $("rmPg").scrollTop = 0;
+  if (rmHow) { $("rmPg").innerHTML = `<div class="rmh"><button onclick="rmHowClose()">‹ คิดมายังไง</button>${sub}</div><div class="rmb">${rmWhy(m)}</div>`; return; }
+  const why = back ? "ค่าของร้านค้าที่ลูกค้าฝากคุณมา" : m.back && m.back + m.backFee === amt ? "คืนค่าอาหารที่คุณจ่ายไป " + m.back + " + ค่าส่ง " + m.backFee : m.back ? "ค่าอาหารที่คุณจ่ายไป และค่าส่ง" : "ค่าส่งที่ลูกค้าสแกนเข้าตลาด หรือลูกค้าไม่รับของ";
+  $("rmPg").innerHTML = `<div class="rmh"><button onclick="rmClose()">‹ 🛵 เงินของฉันวันนี้</button>${sub}</div><div class="rmb">
+    <div class="rmc g"><div class="rmt">ค่าส่งที่คุณได้</div><div class="rmn"><b>${esc(m.fee)}</b>บาท</div></div>
+    ${amt ? `<div class="rmc o"><div class="rmt">${back ? "คืนให้ตลาด" : "ตลาดจะให้คุณ"}</div><div class="rmn"><b>${esc(amt)}</b>บาท</div><div class="rms">${esc(why)}${m.old ? "<br>รวมของวันก่อนที่ยังไม่ได้เคลียร์" : ""}</div>
+      <button class="sbtn rwbig" onclick="rmSettle(this)">${back ? "คืนแล้ว" : "ได้เงินแล้ว"}</button></div>`
+      : `<div class="rmc"><div class="rmt">${m.done ? "✅ เคลียร์เงินกับตลาดแล้ว" : "วันนี้ไม่ต้องโอนกัน"}</div></div>`}
+    <button class="rmk" onclick="rmHowOpen()">ดูว่าคิดมายังไง ›</button></div>`;
+}
+function rmWhy(m){
+  const l = (t, v, c) => `<div class="rml ${c || ""}"><span>${t}</span><b>${esc(v)}</b></div>`, f = m.food, s = m.shop, P = [];
+  const net = (g, a) => a < 0 ? l("คืนให้ตลาด", -a, "o") : a > 0 ? l("ตลาดจะให้คุณ", a, "o") : "";
+  if (f.n) P.push(`<div class="rml"><span>🍜 <b>อาหาร</b> ${esc(f.n)} งาน</span></div>` + l("ลูกค้าให้คุณ", f.got) + l("คุณจ่ายร้านไปแล้ว", f.paid) + (f.scan ? l("ลูกค้าสแกนเข้าตลาด", f.scan + " งาน") : "") + (f.no ? l("ลูกค้าไม่รับของ", f.no + " งาน") : "") + l(f.paid + f.fee === f.got ? "ที่เหลือเป็นของคุณ" : "ค่าส่งของคุณ", f.fee, "g") + net(f, f.paid + f.fee - f.got));
+  if (s.n) P.push(`<div class="rml"><span>🛍️ <b>ร้านค้าตลาด</b> ${esc(s.n)} งาน</span></div>` + l("ลูกค้าให้คุณ", s.got) + (s.paid ? l("คุณจ่ายร้านไปแล้ว", s.paid) : "") + (s.scan ? l("ลูกค้าสแกนเข้าตลาด", s.scan + " งาน") : "") + (s.no ? l("ลูกค้าไม่รับของ", s.no + " งาน") : "") + l("ค่าส่งของคุณ", s.fee, "g") + net(s, s.paid + s.fee - s.got));
+  const ex = (m.old ? l("ค้างจากวันก่อน " + (m.old < 0 ? "(คืนตลาด)" : "(ตลาดให้คุณ)"), Math.abs(m.old)) : "") + (m.done ? l("เคลียร์ไปแล้ววันนี้", Math.abs(m.done)) : "");
+  if (ex || (f.n && s.n && f.paid + f.fee !== f.got)) P.push(ex + (m.give ? l(m.give < 0 ? "รวมแล้ว คืนให้ตลาด" : "รวมแล้ว ตลาดจะให้คุณ", Math.abs(m.give), "o") : l("รวมแล้ว ไม่ต้องโอนกัน", 0)));
+  return (P.length ? `<div class="rmc">${P.join('<div class="rmx"></div>')}</div>` : `<div class="rmc">วันนี้ยังไม่มีงานที่ส่งจบ</div>`) +
+    (m.float !== null ? `<div class="rmc g" style="text-align:left"><b>เงินสำรอง ${esc(m.float)} บาท</b><div class="rms">${m.give > 0 ? "ได้เงินจากตลาด " + esc(m.give) + " บาทแล้ว จะครบเหมือนเดิม" : "ยังอยู่กับคุณครบ ใช้ต่อพรุ่งนี้"}</div></div>` : "");
+}
+async function rmSettle(btn){
+  if (btn.dataset.ok !== "1"){ btn.dataset.ok = "1"; btn.textContent = RM.give < 0 ? "กดอีกครั้ง ยืนยันว่าคืน " + -RM.give + " บาทแล้ว" : "กดอีกครั้ง ยืนยันว่าได้ " + RM.give + " บาทแล้ว"; return; }
+  busy(btn, true);
+  try{ const j = await rwCall({money: {settle: RM.give}}); RM = j.money || RM; snack(j.message || "บันทึกแล้ว"); }catch(e){ snack(e.message || "บันทึกไม่สำเร็จ ลองใหม่"); }
+  if ($("rmPg").classList.contains("show")) rmDraw();
+}
 
 // ---------- QR พร้อมเพย์ (ตัวเดียวกับหน้าแผนที่ไรเดอร์ · ไฟล์ pp.js โหลดตอนใช้) ----------
 let ppLib = null;
@@ -5104,7 +5154,7 @@ start();
 
 // 10.18.9: อัปเดตอัตโนมัติ — เปิดหน้า/กลับมาที่หน้า จะถามไฟล์ล่าสุดบน GitHub (ไม่ใช้ของที่มือถือจำไว้)
 // ถ้าเวอร์ชันบน GitHub ใหม่กว่า → โหลดหน้าใหม่ 1 ครั้ง (กันวนด้วย sessionStorage) · ไม่โหลดใหม่ตอนเปิดหน้าต่างค้างอยู่ (กำลังกรอก/สั่ง)
-const APP_VER = "10.35.0";
+const APP_VER = "10.36.0";
 function verNum(v){ return String(v || "").split(".").map(n => parseInt(n, 10) || 0); }
 function verNewer(a, b){ const x = verNum(a), y = verNum(b); for (let i = 0; i < Math.max(x.length, y.length); i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
 let updBusy = false, updLast = 0;
