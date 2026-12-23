@@ -821,7 +821,15 @@
   .rwqr{border:2px dashed #90A4AE;border-radius:14px;padding:14px;text-align:center;margin:10px 0}
   .rwqr canvas,#ppPg canvas{display:block;width:min(62vw,240px);height:auto;margin:0 auto 8px}
   .rwmore{margin-top:12px}.rwmore summary{list-style:none;color:var(--muted);font-size:15px;font-weight:700;padding:8px 2px;cursor:pointer}.rwmore summary::-webkit-details-marker{display:none}
-  #rmPg{position:fixed;inset:0;z-index:270;background:#F6F8F5;overflow-y:auto;display:none}#rmPg.show{display:block}
+  #rmPg,#ldPg{position:fixed;inset:0;z-index:270;background:#F6F8F5;overflow-y:auto;display:none}#rmPg.show,#ldPg.show{display:block}
+  /* 10.37.0: 📒 สรุปสิ้นวัน / บัญชีตลาด (เจ้าของตลาด) */
+  #ldPg .rmh{background:#2E7D32}.ldc{background:#fff;border:1px solid #DCE5DC;border-radius:16px;padding:16px;margin-bottom:14px}.ldc.g{background:#EFF6F0}.ldc.f{border:2px solid #8ED6A8}
+  .ldn{font-size:20px;font-weight:700}.ldr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:6px}.ldw{font-size:19px;font-weight:700;color:#0B7A3B}.ldw.o{color:#9A4600}
+  .lda{font-size:20px;font-weight:700;white-space:nowrap}.lda b{font-size:54px;line-height:1.15;font-weight:800;margin-right:6px}.ldb{border:1px solid #8ED6A8;border-radius:12px;background:#E6F8EC;color:#0B7A3B;font-size:19px;font-weight:700;font-family:inherit;padding:14px 18px;min-width:128px}
+  .ldb.full{display:block;width:100%;margin-top:14px}.ldb.sure{background:var(--green);color:#fff;border-color:var(--green)}.ldc details{margin-top:10px;font-size:16px}.ldc summary{color:#0B7A3B;font-weight:700;list-style:none;cursor:pointer;padding:4px 0}
+  .ldc label.rml{align-items:center}.ldc label input{width:24px;height:24px;margin-right:10px;vertical-align:middle}.ldm{display:flex;align-items:center;gap:6px;margin-top:4px}.rmh .ldm button{font-size:26px;padding:4px 16px}.rmh .ldm button:disabled{opacity:.3}
+  .ldk{display:flex;gap:8px;margin:12px 0}.ldk button{flex:1;border:2px solid #DCE5DC;border-radius:12px;background:#fff;font-size:17px;font-weight:700;font-family:inherit;padding:14px 6px;color:#33413A}.ldk button.on{border-color:var(--green);background:#E6F8EC;color:#0B7A3B}
+  .ldi{width:100%;box-sizing:border-box;border:1px solid #C9D3CB;border-radius:12px;padding:14px;font-size:20px;font-family:inherit;margin:4px 0 12px;background:#fff}.ldx{border:0;background:none;color:#B3261E;font:inherit;font-weight:700;padding:6px 0 6px 12px}
   .rmh{background:#C8590A;color:#fff;padding:18px 18px 16px}.rmh button{all:unset;cursor:pointer;display:block;font-size:21px;font-weight:700;padding:4px 0}.rmh div{font-size:15px;margin-top:2px}
   .rmb{padding:14px 14px calc(24px + env(safe-area-inset-bottom))}.rmc{background:#fff;border:1px solid #DCE5DC;border-radius:16px;padding:18px 16px;margin-bottom:14px;text-align:center}.rmc.g{background:#EFF6F0}.rmc.o{border:2px solid #E8B07A}
   .rmt{font-size:18px;font-weight:700}.rmn{font-size:20px;font-weight:700}.rmn b{font-size:58px;line-height:1.15;font-weight:800;margin-right:6px}.rms{color:#55635A;font-size:15px}
@@ -1195,6 +1203,7 @@ if (SELL_MODE) document.documentElement.classList.add("sellmode");
   <div class="hint" id="rwHint"></div>
   <div id="rwList"></div>
 </div>
+<div id="ldPg" role="dialog" aria-modal="true" aria-label="สรุปสิ้นวันและบัญชีตลาด"></div>
 <div id="rmPg" role="dialog" aria-modal="true" aria-label="เงินของฉันวันนี้"></div>
 <div id="ppPg" role="dialog" aria-modal="true" aria-label="พร้อมเพย์"></div>
 <!-- 10.24.2: ตรวจก่อนสั่งส่งพัสดุ -->
@@ -1279,6 +1288,7 @@ if (SELL_MODE) document.documentElement.classList.add("sellmode");
   <button class="mebtn" onclick="openMy('buy')"><b>🧾</b><span>ของที่ฉันสั่ง<small>ดูว่าถึงไหนแล้ว</small></span></button>
   <button class="mebtn" onclick="openMy('sell')"><b>📦</b><span>ต้องส่ง (ของที่ฉันขาย)<small>มีคนสั่ง กดรับ นัดส่ง</small></span><span class="badge" id="meSellN" style="display:none"></span></button>
   <button class="mebtn" id="meRide" style="display:none" onclick="openRider()"><b>🛵</b><span>งานส่ง (ไรเดอร์)<small>งานใหม่ งานของฉัน</small></span><span class="badge" id="meRideN" style="display:none"></span></button>
+  <button class="mebtn" id="meLed" style="display:none" onclick="ldOpen()"><b>📒</b><span>สรุปสิ้นวัน (เจ้าของตลาด)<small>ใครคืนเงินคุณ คุณให้เงินใคร</small></span></button>
   <button class="mebtn" onclick="navGo('home'); openSellf()"><b>➕</b><span>ลงขายของ<small>ถ่ายรูป ใส่ราคา ขายได้เลย</small></span></button>
   <button class="mebtn" onclick="openInbox()"><b>🔔</b><span>แจ้งเตือน<small>เรื่องล่าสุด 7 วัน</small></span><span class="badge" id="meIbN" style="display:none"></span></button>
   <a class="mebtn" href="guide.html"><b>📖</b><span>คู่มือใช้งาน<small>ดูวิธีซื้อ วิธีขาย</small></span></a>
@@ -2689,6 +2699,7 @@ function applyDeep(){
   if (FASTMY && fastMyOpen) return; // 10.26.3: เปิดของที่สั่งไปแล้วตั้งแต่ต้น (start)
   if (DEEP.tab === "orders" || DEEP.tab === "my") return openMy(); // 10.18.20: my = กริ่งจากแชท เปิดแท็บที่มีงานรอ
   if (DEEP.tab === "rider") { if (!$("rwSheet").classList.contains("show")) openRider(); return; } // 10.33.0
+  if (DEEP.tab === "ledger") return ldOpen(); // 10.37.0
   if (DEEP.tab === "sales") return openMy("sell"); // v10.10
   if (DEEP.tab === "store") return setTab("food"); // 10.19.0: ลิงก์แชร์ร้านค้า
   if (DEEP.tab === "ship") return openShipPage(); // 10.24.0: หน้าแยก ส่งทั่วไทย
@@ -2984,6 +2995,7 @@ function bellClose(){ $("bell").classList.remove("show"); clearTimeout(bellT); }
 function bellGo(){
   bellClose();
   if (bellTo === "rider") return openRider(); // 10.33.0
+  if (bellTo === "ledger") return ldOpen(); // 10.37.0
   if ($("msPage").classList.contains("show")) { if (bellTo === "sell" && myFood) return msSet("orders"); closeManage(); }
   if ($("rwSheet").classList.contains("show")) closeRider();
   if ($("mySheet").classList.contains("show")) setMyTab(bellTo === "sell" ? "sell" : "buy");
@@ -4077,6 +4089,9 @@ function navOpen(name){ // หน้าต่างนี้เปิดอย�
   if (name === "ride") return show("rdPage"); // 10.26.0
   if (name === "rider") return show("rwSheet"); // 10.33.0
   if (name === "pp") return show("ppPg");
+  if (name === "ld") return show("ldPg"); // 10.37.0
+  if (name === "ldm") return show("ldPg") && ldView !== "day";
+  if (name === "lds") return show("ldPg") && (ldView === "how" || ldView === "exp");
   if (name === "rm") return show("rmPg"); // 10.36.0
   if (name === "rmhow") return show("rmPg") && rmHow;
   if (name === "track") return show("trPage"); // 10.26.1
@@ -4101,7 +4116,7 @@ function navDrop(...names){
 const NAV_CLOSE = {item:"closeItem", food:"closeFood", origin:"closeOrigin", cart:"closeCart", my:"closeMy", seller:"closeSeller", have:"closeHave", sellf:"closeSellf", wantf:"closeWantf", editf:"closeEdit", shop:"backShops", photo:"closePhoto", trip:"closeTrip", tripsel:"closeTripSel", pin:"closePin", wsel:"closeWhereSel", ck:"closeCk", buy:"closeBuy"};
 const NAV_OPEN = {item:"openItem", food:"openFood", origin:"openOrigin", cart:"openCart", my:"openMy", seller:"openSeller", have:"iHave", sellf:"openSellf", wantf:"openWantf", editf:"openEdit", shop:"openShop", photo:"openPhoto", trip:"openTrip", tripsel:"openTripSel", pin:"openPin", wsel:"openWhereSel", ck:"openCk", buy:"openBuy"};
 Object.assign(NAV_CLOSE, {ride:"closeRide", track:"closeTrack"}); Object.assign(NAV_OPEN, {ride:"openRide", track:"openTrack"}); // 10.26.0 · 10.26.1 track
-Object.assign(NAV_CLOSE, {rider:"closeRider", pp:"closePp", rm:"rmClose", rmhow:"rmHowClose"}); Object.assign(NAV_OPEN, {rider:"openRider", pp:"openPp", rm:"rmOpen", rmhow:"rmHowOpen"}); // 10.33.0
+Object.assign(NAV_CLOSE, {rider:"closeRider", pp:"closePp", rm:"rmClose", rmhow:"rmHowClose", ld:"ldClose", ldm:"ldMonthClose", lds:"ldSubClose"}); Object.assign(NAV_OPEN, {rider:"openRider", pp:"openPp", rm:"rmOpen", rmhow:"rmHowOpen", ld:"ldOpen", ldm:"ldMonthOpen", lds:"ldSubOpen"}); // 10.33.0
 Object.assign(NAV_CLOSE, {manage:"closeManage", medit:"closeMenuEdit"}); Object.assign(NAV_OPEN, {manage:"openManage", medit:"openMenuEdit"}); // 10.25.0
 Object.assign(NAV_CLOSE, {shipdone:"closeShipDone", shipset:"closeShipSet", shipck:"closeShipCk"}); Object.assign(NAV_OPEN, {shipdone:"openShipDone", shipset:"openShipSet", shipck:"openShipCk"}); // 10.24.0 · 10.24.2 shipck
 for (const name in NAV_CLOSE){
@@ -5032,7 +5047,7 @@ function rmWhy(m){
   const net = (g, a) => a < 0 ? l("คืนให้ตลาด", -a, "o") : a > 0 ? l("ตลาดจะให้คุณ", a, "o") : "";
   if (f.n) P.push(`<div class="rml"><span>🍜 <b>อาหาร</b> ${esc(f.n)} งาน</span></div>` + l("ลูกค้าให้คุณ", f.got) + l("คุณจ่ายร้านไปแล้ว", f.paid) + (f.scan ? l("ลูกค้าสแกนเข้าตลาด", f.scan + " งาน") : "") + (f.no ? l("ลูกค้าไม่รับของ", f.no + " งาน") : "") + l(f.paid + f.fee === f.got ? "ที่เหลือเป็นของคุณ" : "ค่าส่งของคุณ", f.fee, "g") + net(f, f.paid + f.fee - f.got));
   if (s.n) P.push(`<div class="rml"><span>🛍️ <b>ร้านค้าตลาด</b> ${esc(s.n)} งาน</span></div>` + l("ลูกค้าให้คุณ", s.got) + (s.paid ? l("คุณจ่ายร้านไปแล้ว", s.paid) : "") + (s.scan ? l("ลูกค้าสแกนเข้าตลาด", s.scan + " งาน") : "") + (s.no ? l("ลูกค้าไม่รับของ", s.no + " งาน") : "") + l("ค่าส่งของคุณ", s.fee, "g") + net(s, s.paid + s.fee - s.got));
-  const ex = (m.old ? l("ค้างจากวันก่อน " + (m.old < 0 ? "(คืนตลาด)" : "(ตลาดให้คุณ)"), Math.abs(m.old)) : "") + (m.done ? l("เคลียร์ไปแล้ววันนี้", Math.abs(m.done)) : "");
+  const ex = (m.old ? l("ค้างจากวันก่อน " + (m.old < 0 ? "(คืนตลาด)" : "(ตลาดให้คุณ)"), Math.abs(m.old)) : "") + (m.adj ? l("ปรับยอด " + (m.adj < 0 ? "(คืนตลาดเพิ่ม)" : "(ตลาดให้เพิ่ม)"), Math.abs(m.adj)) : "") + (m.done ? l("เคลียร์ไปแล้ววันนี้", Math.abs(m.done)) : "");
   if (ex || (f.n && s.n && f.paid + f.fee !== f.got)) P.push(ex + (m.give ? l(m.give < 0 ? "รวมแล้ว คืนให้ตลาด" : "รวมแล้ว ตลาดจะให้คุณ", Math.abs(m.give), "o") : l("รวมแล้ว ไม่ต้องโอนกัน", 0)));
   return (P.length ? `<div class="rmc">${P.join('<div class="rmx"></div>')}</div>` : `<div class="rmc">วันนี้ยังไม่มีงานที่ส่งจบ</div>`) +
     (m.float !== null ? `<div class="rmc g" style="text-align:left"><b>เงินสำรอง ${esc(m.float)} บาท</b><div class="rms">${m.give > 0 ? "ได้เงินจากตลาด " + esc(m.give) + " บาทแล้ว จะครบเหมือนเดิม" : "ยังอยู่กับคุณครบ ใช้ต่อพรุ่งนี้"}</div></div>` : "");
@@ -5042,6 +5057,88 @@ async function rmSettle(btn){
   busy(btn, true);
   try{ const j = await rwCall({money: {settle: RM.give}}); RM = j.money || RM; snack(j.message || "บันทึกแล้ว"); }catch(e){ snack(e.message || "บันทึกไม่สำเร็จ ลองใหม่"); }
   if ($("rmPg").classList.contains("show")) rmDraw();
+}
+
+// ---------- 10.37.0: 📒 สรุปสิ้นวัน + บัญชีตลาด (เจ้าของตลาดคนเดียว เช็กสิทธิ์ที่บอท) ----------
+let LD = null, LM = null, ldView = "day", ldKind = "buy", ldReq = 0;
+const ldNum = n => (Math.round(n * 100) / 100).toLocaleString("en-US");
+const ldMName = k => ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"][Number(String(k).slice(4)) - 1] + " " + (Number(String(k).slice(0, 4)) + 543);
+const ldShow = (h, b) => { $("ldPg").innerHTML = `<div class="rmh">${h}</div><div class="rmb">${b}</div>`; };
+const LD_H = '<button onclick="ldClose()">‹ 📒 สรุปสิ้นวัน</button>', LD_MH = '<button onclick="ldMonthClose()">‹ 📒 บัญชีตลาด</button>';
+const ldErr = (e, again) => `<div class="empty">${esc(e.message || "โหลดไม่สำเร็จ")}<br><br><button class="sbtn" style="padding:12px 24px" onclick="${again}">ลองใหม่</button></div>`;
+function ldClose(){ $("ldPg").classList.remove("show"); $("ldPg").innerHTML = ""; ldView = "day"; ldReq++; }
+async function ldOpen(){
+  if (LIFF_ID && window.liff){ try{ if (!liff.isLoggedIn()) { liff.login({redirectUri: location.origin + location.pathname + "?tab=ledger"}); return; } }catch(e){} }
+  closeInbox(true); bellClose();
+  const q = ++ldReq; ldView = "day"; $("ldPg").classList.add("show"); $("ldPg").scrollTop = 0; ldShow(LD_H, LOADING);
+  try{ const j = await rwCall({led: {}}); if (!j.led) throw new Error("โหลดไม่สำเร็จ ลองใหม่อีกครั้ง"); LD = j.led; if (q === ldReq && ldView === "day") ldDraw(); }
+  catch(e){ if (q === ldReq && ldView === "day") ldShow(LD_H, ldErr(e, "ldOpen()")); }
+}
+function ldJobs(x){ return x.jobs && x.jobs.length ? `<details><summary>ดูทีละงาน ▾</summary>${x.jobs.map(o => `<div class="rml"><span>${esc(o.id)}</span><b>${o.give < 0 ? "เขาคืนให้คุณ " : "คุณให้เขา "}${esc(ldNum(Math.abs(o.give)))}</b></div>`).join("")}${x.fl !== undefined && x.fl !== null ? `<div class="rml"><span>เงินสำรองที่ให้เขาไว้</span><b>${esc(ldNum(x.fl))}</b></div>` : ""}</details>` : ""; }
+function ldDraw(){
+  const d = LD, side = x => x.give < 0 ? '<span class="ldw">เขาคืนให้คุณ</span>' : '<span class="ldw o">คุณให้เขา</span>';
+  const card = (x, i, w) => `<div class="ldc"><div class="ldn">🛵 ${esc(x.name)}</div>${w ? `<div class="rms">${x.give < 0 ? "เขากดว่าคืนแล้ว" : "เขากดว่าได้เงินแล้ว"} รอคุณยืนยัน</div>` : ""}
+    <div class="ldr"><div>${side(x)}<div class="lda"><b>${esc(ldNum(Math.abs(x.give)))}</b>บาท</div></div><button class="ldb" onclick="ldTap(this,'${w ? "wait" : "open"}',${i})">${x.give < 0 ? "ได้รับแล้ว" : "ให้แล้ว"}</button></div>${x.old ? '<div class="rms">รวมยอดค้างจากวันก่อน</div>' : ""}${ldJobs(x)}</div>`;
+  const sum = d.scan.reduce((s, x) => s + x.total, 0), left = d.wait.length + d.open.length + (d.scan.length ? 1 : 0);
+  const done = d.clear.map(x => `<div class="rml"><span>✅ ${esc(x.name)}</span><b>${x.give < 0 ? "คืนให้คุณ " : "คุณให้ "}${esc(ldNum(Math.abs(x.give)))}</b></div>`).concat(d.scanOk ? [`<div class="rml"><span>✅ สแกนเข้าบัญชีตลาด</span><b>${esc(ldNum(d.scanOk))}</b></div>`] : [], d.flat.map(n => `<div class="rml"><span>✅ ${esc(n)}</span><b>ไม่ต้องโอนกัน</b></div>`));
+  ldShow(LD_H + `<div>${rmDay()} · ส่ง ${esc(d.n)} งาน</div>`,
+    d.wait.map((x, i) => card(x, i, 1)).join("") + d.open.map((x, i) => card(x, i)).join("") +
+    (d.scan.length ? `<div class="ldc g"><div class="ldn">📱 ลูกค้าสแกนเข้าบัญชีตลาด</div><div class="rms">เปิดแอปธนาคารดูว่าเงินเข้าครบ</div><div class="ldr"><div class="lda"><b id="ldSum">${esc(ldNum(sum))}</b>บาท</div><button class="ldb" id="ldScanB" onclick="ldTap(this,'scan')">เงินเข้าแล้ว</button></div>
+      <details><summary>ดูทีละงาน (${d.scan.length} งาน) ▾</summary><div class="rms">งานไหนเงินยังไม่เข้า เอาเครื่องหมายถูกออก</div>${d.scan.map(x => `<label class="rml"><span><input type="checkbox" checked value="${esc(x.id)}" onchange="ldPick()">${esc(x.id)} ${esc(x.buyer)}</span><b>${esc(ldNum(x.total))}</b></label>`).join("")}</details></div>` : "") +
+    (left ? "" : `<div class="ldc" style="text-align:center"><div class="ldn">${done.length ? "✅ เคลียร์ครบแล้ว จบวัน" : "วันนี้ยังไม่มีเงินต้องเคลียร์"}</div></div>`) +
+    (done.length ? `<div class="ldc"><div class="ldn">เสร็จแล้ววันนี้</div>${done.join("")}</div>` : "") +
+    '<button class="rmk" onclick="ldMonthOpen()">📒 ดูบัญชีตลาดทั้งเดือน ›</button>');
+}
+const ldPicked = () => [...$("ldPg").querySelectorAll("input[type=checkbox]:checked")].map(c => c.value);
+function ldPick(){
+  const p = ldPicked(), b = $("ldScanB"); $("ldSum").textContent = ldNum(LD.scan.filter(x => p.includes(x.id)).reduce((s, x) => s + x.total, 0));
+  b.disabled = !p.length; b.dataset.ok = ""; b.classList.remove("sure"); b.textContent = "เงินเข้าแล้ว";
+}
+async function ldTap(btn, kind, i){
+  if (btn.dataset.ok !== "1"){ btn.dataset.ok = "1"; btn.classList.add("sure"); btn.textContent = "กดอีกครั้ง ยืนยัน"; return; }
+  const x = kind === "scan" ? null : LD[kind][i], arg = kind === "scan" ? {scan: ldPicked()} : kind === "wait" ? {check: {uid: x.uid, at: x.at}} : {settle: {uid: x.uid, give: x.give}};
+  const top = $("ldPg").scrollTop; busy(btn, true); $("ldPg").querySelectorAll(".ldb").forEach(b => b.disabled = true);
+  try{ const j = await rwCall({led: arg}); LD = j.led || LD; snack(j.message || "บันทึกแล้ว"); }catch(e){ snack(e.message || "บันทึกไม่สำเร็จ ลองใหม่"); }
+  if ($("ldPg").classList.contains("show") && ldView === "day") { ldDraw(); $("ldPg").scrollTop = top; }
+}
+function ldMonthOpen(){ ldView = "month"; ldMonthLoad(); }
+function ldMonthClose(){ ldView = "day"; ldReq++; if (LD) { ldDraw(); $("ldPg").scrollTop = 0; } }
+async function ldMonthLoad(k){
+  const q = ++ldReq; $("ldPg").scrollTop = 0; ldShow(LD_MH + (k ? `<div>${esc(ldMName(k))}</div>` : ""), LOADING);
+  try{ const j = await rwCall({led: {month: k || "now"}}); if (!j.month) throw new Error("โหลดไม่สำเร็จ ลองใหม่อีกครั้ง"); LM = j.month; if (q === ldReq) ldMonthDraw(); }
+  catch(e){ if (q === ldReq) ldShow(LD_MH, ldErr(e, "ldMonthLoad('" + (k || "") + "')")); }
+}
+function ldStep(n){ let y = Number(LM.key.slice(0, 4)), m = Number(LM.key.slice(4)) + n; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } ldMonthLoad(y + String(m).padStart(2, "0")); }
+function ldMonthDraw(){
+  const m = LM, neg = m.left < 0; $("ldPg").scrollTop = 0;
+  ldShow(LD_MH + `<div class="ldm"><button ${m.prev ? "" : "disabled"} aria-label="เดือนก่อน" onclick="ldStep(-1)">‹</button><b>${esc(ldMName(m.key))}</b><button ${m.next ? "" : "disabled"} aria-label="เดือนถัดไป" onclick="ldStep(1)">›</button></div>`,
+    `<div class="rmc g"><div class="rmt">ร้านค้าขายได้</div><div class="rmn"><b>${esc(ldNum(m.sale))}</b>บาท</div></div>
+    <div class="ldc f" style="text-align:center"><div class="rmt">${neg ? "ตลาดขาดทุน" : "เหลือเป็นของตลาด"}</div><div class="rmn"><b>${esc(ldNum(Math.abs(m.left)))}</b>บาท</div><div class="rms">${m.buy ? "หักค่าซื้อของและรายจ่ายแล้ว" : "ยังไม่ได้จดค่าซื้อของมาขาย ตัวเลขนี้จึงยังไม่ใช่กำไรจริง"}</div>
+    ${m.next ? "" : `<button class="ldb full" onclick="ldSubOpen('exp')">+ จดรายจ่าย</button>`}</div><button class="rmk" onclick="ldSubOpen('how')">ดูว่าคิดมายังไง ›</button>`);
+}
+function ldSubOpen(v){ ldView = v; ldSubDraw(); }
+function ldSubClose(){ ldView = "month"; if (LM) ldMonthDraw(); }
+function ldSubDraw(){
+  const m = LM, l = (t, v, c) => `<div class="rml ${c || ""}"><span>${t}</span><b>${esc(ldNum(v))}</b></div>`; $("ldPg").scrollTop = 0;
+  if (ldView === "exp") return ldShow('<button onclick="ldSubClose()">‹ จดรายจ่าย</button>', `<div class="ldc"><div class="ldn">จ่ายค่าอะไร</div><div class="ldk"><button class="${ldKind === "buy" ? "on" : ""}" onclick="ldKindSet(this,'buy')">🛒 ซื้อของมาขาย</button><button class="${ldKind === "other" ? "on" : ""}" onclick="ldKindSet(this,'other')">🧾 รายจ่ายอื่น</button></div>
+    <label class="ldn" for="ldAmt">กี่บาท</label><input class="ldi" id="ldAmt" type="number" inputmode="decimal" placeholder="เช่น 250"><label class="ldn" for="ldNote">จดกันลืม (ไม่ใส่ก็ได้)</label><input class="ldi" id="ldNote" maxlength="80" placeholder="เช่น น้ำปลา 1 ลัง"><button class="sbtn rwbig" onclick="ldExpSave(this)">บันทึก</button></div>`);
+  ldShow(`<button onclick="ldSubClose()">‹ คิดมายังไง</button><div>${esc(ldMName(m.key))}</div>`,
+    `<div class="ldc">${l("ร้านค้าขายได้", m.sale)}${l("− ค่าซื้อของมาขาย", m.buy)}${l("− ออกแทนลูกค้าที่ไม่รับของ", m.comp)}${l("− รายจ่ายที่จดไว้", m.exp)}${m.adj ? l(m.adj > 0 ? "− ปรับยอดให้ไรเดอร์" : "+ ไรเดอร์คืนเพิ่ม", Math.abs(m.adj)) : ""}<div class="rmx"></div>${l("<b>= " + (m.left < 0 ? "ตลาดขาดทุน" : "เหลือเป็นของตลาด") + "</b>", Math.abs(m.left))}</div>
+    <div class="ldc g"><div class="ldn">เงินของคนอื่น ไม่นับเป็นของเรา</div>${l("ค่าอาหาร ของร้าน", m.food)}${m.other ? l("ค่าของ ของร้านอื่น", m.other) : ""}${l("ค่าส่ง ของไรเดอร์", m.fee)}</div>
+    ${m.list.length ? `<div class="ldc"><details><summary>รายจ่ายที่จดไว้ ${m.list.length} รายการ ▾</summary>${m.list.map(x => `<div class="rml"><span>${esc(x.d)} ${esc(x.note || x.kind)}</span><span style="white-space:nowrap"><b>${esc(ldNum(x.amt))}</b><button class="ldx" onclick="ldExpDel(this,${Number(x.at)})">ลบ</button></span></div>`).join("")}</details></div>` : ""}`);
+}
+function ldKindSet(b, k){ ldKind = k; b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); }
+async function ldExpSave(btn){
+  const amt = Number($("ldAmt").value), note = $("ldNote").value; if (!(amt > 0)) { snack("ใส่จำนวนเงินก่อนครับ"); $("ldAmt").focus(); return; }
+  busy(btn, true);
+  try{ const j = await rwCall({led: {exp: {kind: ldKind, amt, note}}}); LM = j.month || LM; snack(j.message || "บันทึกแล้ว"); if (ldView === "exp") ldSubClose(); }
+  catch(e){ snack(e.message || "บันทึกไม่สำเร็จ ลองใหม่"); btn.disabled = false; btn.classList.remove("busy"); btn.textContent = "บันทึก"; }
+}
+async function ldExpDel(btn, at){
+  if (btn.dataset.ok !== "1"){ btn.dataset.ok = "1"; btn.textContent = "กดอีกครั้ง ลบ"; return; }
+  btn.disabled = true;
+  try{ const j = await rwCall({led: {expDel: at, month: LM.key}}); LM = j.month || LM; snack(j.message || "ลบแล้ว"); }catch(e){ snack(e.message || "ลบไม่สำเร็จ ลองใหม่"); }
+  if (ldView === "how") ldSubDraw();
 }
 
 // ---------- QR พร้อมเพย์ (ตัวเดียวกับหน้าแผนที่ไรเดอร์ · ไฟล์ pp.js โหลดตอนใช้) ----------
@@ -5154,7 +5251,7 @@ start();
 
 // 10.18.9: อัปเดตอัตโนมัติ — เปิดหน้า/กลับมาที่หน้า จะถามไฟล์ล่าสุดบน GitHub (ไม่ใช้ของที่มือถือจำไว้)
 // ถ้าเวอร์ชันบน GitHub ใหม่กว่า → โหลดหน้าใหม่ 1 ครั้ง (กันวนด้วย sessionStorage) · ไม่โหลดใหม่ตอนเปิดหน้าต่างค้างอยู่ (กำลังกรอก/สั่ง)
-const APP_VER = "10.36.0";
+const APP_VER = "10.37.0";
 function verNum(v){ return String(v || "").split(".").map(n => parseInt(n, 10) || 0); }
 function verNewer(a, b){ const x = verNum(a), y = verNum(b); for (let i = 0; i < Math.max(x.length, y.length); i++){ if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; }
 let updBusy = false, updLast = 0;
@@ -5276,7 +5373,7 @@ function openInbox(){
 function closeInbox(quiet){ $("ibBg").classList.remove("show"); $("ibSheet").classList.remove("show"); }
 // 10.33.0: แจ้งแอดมินที่มีเบอร์ → ปุ่มโทร · งานส่ง → หน้างานส่ง · เรื่องร้าน → หน้าจัดการร้านนั้น
 function ibCall(x){ const m = String(x.text).match(/ช่วยโทรบอกร้าน (0\d{8,9})/); return m ? '<a class="call ibc" href="tel:' + m[1] + '" onclick="event.stopPropagation()">📞 โทรบอกร้าน</a>' : ""; }
-function ibGo(i){ const x = inbox[i] || {}; closeInbox(); if (x.tab === "rider") return openRider(); if (/^shop:/.test(x.tab || "")) { navGo("home"); setTab("rest"); return openManage(x.tab.slice(5)); } openMy(x.tab === "sales" || x.tab === "myshop" ? "sell" : "buy"); }
+function ibGo(i){ const x = inbox[i] || {}; closeInbox(); if (x.tab === "rider") return openRider(); if (x.tab === "ledger") return ldOpen(); if (/^shop:/.test(x.tab || "")) { navGo("home"); setTab("rest"); return openManage(x.tab.slice(5)); } openMy(x.tab === "sales" || x.tab === "myshop" ? "sell" : "buy"); }
 function meDraw(){
   const n = sellNeed(); $("meSellN").textContent = n; $("meSellN").style.display = n ? "" : "none";
   if (OA && /^@/.test(OA)) $("meChat").href = "https://line.me/R/ti/p/" + encodeURIComponent(OA);
@@ -5287,6 +5384,7 @@ const _myApply = myApply;
 myApply = function(j, quiet){
   _myApply(j, quiet);
   if (Array.isArray(j.inbox)) inbox = j.inbox;
+  if (j.owner !== undefined) $("meLed").style.display = j.owner ? "" : "none"; // 10.37.0
   try{ stFloat(); ibBadge(); }catch(e){}
 };
 try{ const c = myCacheLoad(); if (c && Array.isArray(c.j.inbox)) inbox = c.j.inbox; }catch(e){}
